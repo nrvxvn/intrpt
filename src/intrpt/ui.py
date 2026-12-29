@@ -157,14 +157,14 @@ def cell(value: object, style: str = "", limit: int = 0) -> Text:
 
 def saved(paths: list) -> None:
     out.print()
-    out.print(Text("Saved files:", style="bold"))
+    out.print(Text("  Saved files:", style="bold"))
     for p in paths:
         out.print(Text(f"  {p}", style="cyan"), soft_wrap=True)
 
 
 def next_step(*cmds: str) -> None:
     out.print()
-    out.print(Text.assemble(("Next step: ", "bold"), ("\n           ".join(cmds), "cyan")), soft_wrap=True)
+    out.print(Text.assemble(("  Next step: ", "bold"), ("\n             ".join(cmds), "cyan")), soft_wrap=True)
 
 
 def summary(title: str, lines: list[Text], style: str) -> None:
