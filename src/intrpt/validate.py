@@ -250,7 +250,10 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print) -> di
                 if last_note else ""
             )
             inv = Hypothesis(id=re.sub(r"[^a-z0-9_]", "_", cand["id"].lower()), description=cand.get("hypothesis", "")[:120] or cand["id"], hypothesis=idea)
-            res = audit.attack(work, inv, attempt, model, log, run_single, condition=condition, prefix="IntrptPoC")
+            # audit.attack() logs with an "audit: " prefix (it is shared with the real audit turn loop); relabel it
+            # here, or its progress looks identical to a fresh audit of the same hypothesis instead of this
+            # independent rewrite, confusing to read live.
+            res = audit.attack(work, inv, attempt, model, lambda m: log(re.sub(r"^audit: ", "poc: independent ", str(m))), run_single, condition=condition, prefix="IntrptPoC")
             if res["status"] != "hit":
                 suffix = f" (the judge's last rejection: {last_note[:200]})" if last_note else ""
                 return {"status": "failed", "note": res.get("note", "")[:300] + suffix}
