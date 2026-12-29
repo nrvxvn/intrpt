@@ -19,7 +19,7 @@ _spinner = None
 _progress = {"n": 0, "total": 0, "id": "", "turn": 0, "turns": 0}  # driven by log(), rendered into the spinner line
 
 _HYP_RE = re.compile(r"hypothesis (\d+)/(\d+): (\S+)")
-_TURN_RE = re.compile(r"^(?:\S+ )?turn (\d+)/(\d+): ")
+_TURN_RE = re.compile(r"^(?:\S+ )?attempt (\d+)/(\d+): ")
 
 
 def _bar(n: int, total: int, width: int = 16) -> str:
@@ -119,7 +119,7 @@ def log(msg: object) -> None:
         if _progress["total"]:
             bar = f"[{_bar(_progress['n'], _progress['total'])}] {_progress['n']}/{_progress['total']} {_progress['id']}"
             if _progress["turns"]:
-                bar += f"  turn {_progress['turn']}/{_progress['turns']}"
+                bar += f"  attempt {_progress['turn']}/{_progress['turns']}"
             _spinner.update(Text(bar, style="dim"))
         else:
             _spinner.update(Text(clean(stripped, 70), style="dim"))

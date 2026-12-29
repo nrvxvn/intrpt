@@ -233,7 +233,7 @@ def plan(workdir: Path, repo: Path, model: str, k: int, log, notes: str = "", av
                   + "\n".join(f"- {h.id}: {h.description}" for h in avoid) + "\n") if avoid else ""
     for turn in range(1, PLAN_TURNS + 1):
         out = ask(PLAN_PROMPT.format(k=k, turns=PLAN_TURNS, kb=kb_text or "(empty)", index=index, files=files, last=last, notes=notes, avoid=avoid_text), PLAN_SCHEMA, model=model)
-        log(f"audit: plan turn {turn}/{PLAN_TURNS}: {out['action']} {out.get('note', '')[:100]}")
+        log(f"audit: plan attempt {turn}/{PLAN_TURNS}: {out['action']} {out.get('note', '')[:100]}")
         if out["action"] == "plan" or (turn == PLAN_TURNS and out.get("hypotheses")):
             if out.get("checklist_coverage"):
                 log(f"audit: checklist coverage: {out['checklist_coverage'][:500]}")
@@ -372,7 +372,7 @@ def attack(workdir: Path, inv: Hypothesis, n: int, model: str, log, runner=run_s
             hypothesis=inv.hypothesis, classes=", ".join(inv.kb_classes) or "-", index=index, files=files, last=last, given=given,
         )
         out = ask(prompt, SCHEMA, model=model)
-        log(f"audit: {inv.id} turn {turn}/{AUDIT_TURNS}: {out['action']} {out.get('note', '')[:100]}")
+        log(f"audit: {inv.id} attempt {turn}/{AUDIT_TURNS}: {out['action']} {out.get('note', '')[:100]}")
         if out["action"] == "done":
             if ran == 0 and refused_done == 0:  # once: the turn limit and a second `done` still end the hypothesis
                 refused_done += 1

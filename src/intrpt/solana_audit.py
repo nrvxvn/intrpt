@@ -484,7 +484,7 @@ def plan(workdir: Path, root: Path, model: str, k: int, log, notes: str = "", av
                   + "\n".join(f"- {h.id}: {h.description}" for h in avoid) + "\n") if avoid else ""
     for turn in range(1, PLAN_TURNS + 1):
         out = ask(PLAN_PROMPT.format(k=k, turns=PLAN_TURNS, index=index, files=files_, last=last, notes=notes, avoid=avoid_text), PLAN_SCHEMA, model=model)
-        log(f"audit: plan turn {turn}/{PLAN_TURNS}: {out['action']} {out.get('note', '')[:100]}")
+        log(f"audit: plan attempt {turn}/{PLAN_TURNS}: {out['action']} {out.get('note', '')[:100]}")
         if out["action"] == "plan" or (turn == PLAN_TURNS and out.get("hypotheses")):
             if out.get("checklist_coverage"):
                 log(f"audit: checklist coverage: {out['checklist_coverage'][:500]}")
@@ -508,7 +508,7 @@ def attack(workdir: Path, root: Path, programs: list[tuple[str, str, Path]], run
     for turn in range(1, AUDIT_TURNS + 1):
         prompt = PROMPT.format(id=inv.id, description=inv.description, hypothesis=inv.hypothesis, index=index, files=files_, last=last)
         out = ask(prompt, SCHEMA, model=model)
-        log(f"audit: {inv.id} turn {turn}/{AUDIT_TURNS}: {out['action']} {out.get('note', '')[:100]}")
+        log(f"audit: {inv.id} attempt {turn}/{AUDIT_TURNS}: {out['action']} {out.get('note', '')[:100]}")
         if out["action"] == "done":
             if ran == 0 and refused_done == 0:
                 refused_done += 1

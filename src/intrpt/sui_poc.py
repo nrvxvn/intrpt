@@ -208,7 +208,7 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print, hint:
                                           state=state or "(empty)", condition=condition, hypothesis=cand.get("hypothesis", ""), trace=(trace or "(none)")[:8000],
                                           index=index, files=files_, last=last)
             out = ask(prompt, INDEP_SCHEMA, model=model)
-            log(f"poc: independent turn {turn}/{INDEP_TURNS}: {out['action']} {out.get('note', '')[:100]}")
+            log(f"poc: independent attempt {turn}/{INDEP_TURNS}: {out['action']} {out.get('note', '')[:100]}")
             if out["action"] == "done":
                 if ran == 0 and refused_done == 0:
                     refused_done += 1
