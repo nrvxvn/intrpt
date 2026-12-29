@@ -22,9 +22,9 @@ _HYP_RE = re.compile(r"hypothesis (\d+)/(\d+): (\S+)")
 _TURN_RE = re.compile(r"^(?:\S+ )?attempt (\d+)/(\d+): ")
 
 
-def _bar(n: int, total: int, width: int = 16) -> str:
+def _bar(n: int, total: int, width: int = 16) -> Text:
     filled = round(width * n / total) if total else 0
-    return "█" * filled + "░" * (width - filled)
+    return Text.assemble(("█" * filled, "magenta"), ("░" * (width - filled), "dim"))
 
 STATUS_STYLE = {
     "candidate": "bold red", "verified": "bold red", "dismissed": "yellow", "no_hit": "dim", "unconfirmed": "yellow",
@@ -117,10 +117,11 @@ def log(msg: object) -> None:
 
     if _spinner:
         if _progress["total"]:
-            bar = f"[{_bar(_progress['n'], _progress['total'])}] {_progress['n']}/{_progress['total']} {_progress['id']}"
+            tail = f" {_progress['n']}/{_progress['total']} {_progress['id']}"
             if _progress["turns"]:
-                bar += f"  attempt {_progress['turn']}/{_progress['turns']}"
-            _spinner.update(Text(bar, style="dim"))
+                tail += f"  attempt {_progress['turn']}/{_progress['turns']}"
+            bar = Text.assemble("[", _bar(_progress["n"], _progress["total"]), "]", (tail, "dim"))
+            _spinner.update(bar)
         else:
             _spinner.update(Text(clean(stripped, 70), style="dim"))
 

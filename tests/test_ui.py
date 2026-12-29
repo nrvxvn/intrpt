@@ -18,9 +18,9 @@ def test_errors_keep_lines_but_no_escapes(capsys):
 
 
 def test_bar_fills_proportionally_to_progress():
-    assert ui._bar(0, 8, width=16) == "░" * 16
-    assert ui._bar(8, 8, width=16) == "█" * 16
-    assert ui._bar(4, 8, width=16) == "█" * 8 + "░" * 8
+    assert ui._bar(0, 8, width=16).plain == "░" * 16
+    assert ui._bar(8, 8, width=16).plain == "█" * 16
+    assert ui._bar(4, 8, width=16).plain == "█" * 8 + "░" * 8
 
 
 def test_log_prints_attempt_detail_when_not_a_terminal_even_with_a_spinner(capsys, monkeypatch):
