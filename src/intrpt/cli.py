@@ -168,13 +168,13 @@ def _audit_locked(slug: str, meta: dict, model: str, hypotheses: int, replan: bo
     table = ui.table("Result", "Severity", "Hypothesis", "Why")
     for r in results:
         sev = r.get("severity") or ""
-        table.add_row(ui.cell(r["status"], ui.STATUS_STYLE.get(r["status"], "")), ui.cell(sev, ui.SEVERITY_STYLE.get(sev, "")), ui.cell(r["id"]), ui.cell(r.get("rationale") or r.get("note") or "", "bright_black", 110))
+        table.add_row(ui.cell(r["status"], ui.STATUS_STYLE.get(r["status"], "")), ui.cell(sev, ui.SEVERITY_STYLE.get(sev, "")), ui.cell(r["id"]), ui.cell(r.get("rationale") or r.get("note") or "", "dim", 110))
     if results:
         ui.out.print(table)
     cands = sum(r["status"] == "candidate" for r in results)
     ui.summary(
         "Audit finished",
-        [ui.cell(f"{cands} candidates out of {len(results)} hypotheses", "bold red" if cands else "bold green"), ui.cell(f"spent {llm.spend_text()}"), ui.cell("A candidate is NOT a verified finding.", "bright_black")],
+        [ui.cell(f"{cands} candidates out of {len(results)} hypotheses", "bold red" if cands else "bold green"), ui.cell(f"spent {llm.spend_text()}"), ui.cell("A candidate is NOT a verified finding.", "dim")],
         "red" if cands else "green",
     )
     ui.saved([run_dir / "hypotheses.json", run_dir / "audit.md", run_dir / "audit.json"])
@@ -201,7 +201,7 @@ def _print_checks(chk: dict) -> None:
     ui.info("pinned code", chk["pinned_result"], "green" if chk["pinned_result"] == "reproduced" else "red")
     ui.info("upstream HEAD", chk["head_result"])
     if chk["changes"] is None:
-        ui.info("upstream history", "not checked", "bright_black")
+        ui.info("upstream history", "not checked", "dim")
     for f, cs in (chk["changes"] or {}).items():
         ui.warn(f"changed upstream: {f}: {cs[0]}" + (f" (+{len(cs) - 1})" if len(cs) > 1 else ""))
     for w in chk.get("warnings") or []:
@@ -274,7 +274,7 @@ def _poc_locked(slug: str, only: str, validate: bool, model: str) -> None:
     if validate:
         ws.add_spend(slug, "poc", llm.spent)
         ui.say(f"\nSpent {llm.spend_text()}.")
-    ui.say("\nVERIFIED = original proof + independent proof + not seen fixed upstream: not a certainty. Read the code and check scope and known issues. intrpt sends nothing anywhere.", "bright_black")
+    ui.say("\nVERIFIED = original proof + independent proof + not seen fixed upstream: not a certainty. Read the code and check scope and known issues. intrpt sends nothing anywhere.", "dim")
     ui.next_step("read the .md files in poc/", *([] if validate else [f"intrpt poc {slug} --validate   (look for a second proof, uses quota)"]))
 
 
@@ -359,7 +359,7 @@ def status():
         state = ws.local_status(s) or "new"
         table.add_row(ui.cell(s, "bold"), ui.cell(state, "red" if "verified" in state else ""), ui.cell(f"${sp:.2f}" if sp else "-"), ui.cell(ws.next_action(s), "cyan"))
     ui.out.print(table)
-    ui.say(f"{len(slugs)} targets in {ws.HOME}; total spend ${total:.2f}.", "bright_black")
+    ui.say(f"{len(slugs)} targets in {ws.HOME}; total spend ${total:.2f}.", "dim")
     ui.next_step("run the command in the last column", "intrpt scan <reference>   (new target)")
 
 
@@ -381,7 +381,7 @@ def usage(hours: float = typer.Option(24, help="Hours back to include.")):
         tok = [f"{sum(r.get(k, 0) for r in mine):,}" for k in ("input", "cache_write", "cache_read", "output")]
         table.add_row(*map(ui.cell, [b, len(mine), *tok, f"~${sum(r.get('cost_usd', 0) for r in mine):.2f}"]))
     ui.out.print(table)
-    ui.say(f"log: {llm.USAGE_LOG}", "bright_black")
+    ui.say(f"log: {llm.USAGE_LOG}", "dim")
 
 
 @app.command()
