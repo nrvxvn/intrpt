@@ -24,7 +24,7 @@ _TURN_RE = re.compile(r"^(?:\S+ )?attempt (\d+)/(\d+): ")
 
 def _bar(n: int, total: int, width: int = 16) -> Text:
     filled = round(width * n / total) if total else 0
-    return Text.assemble(("█" * filled, "cyan"), ("░" * (width - filled), "dim"))
+    return Text.assemble(("█" * filled, "green"), ("░" * (width - filled), "dim"))
 
 STATUS_STYLE = {
     "candidate": "yellow", "verified": "bold red", "dismissed": "dim", "no_hit": "dim", "unconfirmed": "yellow",
