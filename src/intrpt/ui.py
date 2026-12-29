@@ -24,13 +24,13 @@ _TURN_RE = re.compile(r"^(?:\S+ )?attempt (\d+)/(\d+): ")
 
 def _bar(n: int, total: int, width: int = 16) -> Text:
     filled = round(width * n / total) if total else 0
-    return Text.assemble(("█" * filled, "magenta"), ("░" * (width - filled), "dim"))
+    return Text.assemble(("█" * filled, "cyan"), ("░" * (width - filled), "bright_black"))
 
 STATUS_STYLE = {
-    "candidate": "bold red", "verified": "bold red", "dismissed": "yellow", "no_hit": "dim", "unconfirmed": "yellow",
+    "candidate": "yellow", "verified": "bold red", "dismissed": "bright_black", "no_hit": "bright_black", "unconfirmed": "yellow",
     "error": "magenta", "stopped": "magenta", "fixed": "green",
 }  # fmt: skip
-SEVERITY_STYLE = {"critical": "bold white on red", "high": "bold red", "medium": "yellow", "low": "cyan", "informational": "dim"}
+SEVERITY_STYLE = {"critical": "bold white on red", "high": "bold red", "medium": "yellow", "low": "cyan", "informational": "bright_black"}
 
 # (pattern of a progress message, symbol, style). The engine logs plain strings; this is the only place that styles them.
 _RULES = [
@@ -41,8 +41,8 @@ _RULES = [
     (r"triage: real_bug", "●", "bold red"),
     (r"triage:", "○", "yellow"),
     (r" turn \d+/\d+: test", "  ⚙", "magenta"),
-    (r" turn \d+/\d+: ", "  ·", "dim"),
-    (r"^(deps|sandbox|build):", "  ↓", "dim"),
+    (r" turn \d+/\d+: ", "  ·", "bright_black"),
+    (r"^(deps|sandbox|build):", "  ↓", "bright_black"),
 ]
 
 
@@ -66,7 +66,7 @@ def header(command: str, target: str, **facts: object) -> None:
     out.print()
     out.print(Text.assemble(("▌ ", "bold cyan"), ("intrpt ", "bold cyan"), (command, "bold"), "  ", (clean(target, 80), "bold white")))
     for k, v in facts.items():
-        out.print(Text.assemble((f"  {k.replace('_', ' '):<12}", "dim"), clean(v)), soft_wrap=True)
+        out.print(Text.assemble((f"  {k.replace('_', ' '):<12}", "bright_black"), clean(v)), soft_wrap=True)
 
 
 def step(title: str) -> None:
@@ -83,7 +83,7 @@ def warn(msg: str) -> None:
 
 
 def info(label: str, value: object, style: str = "") -> None:
-    out.print(Text.assemble(("  " + f"{label:<20}", "dim"), (clean(value), style)), soft_wrap=True)
+    out.print(Text.assemble(("  " + f"{label:<20}", "bright_black"), (clean(value), style)), soft_wrap=True)
 
 
 def error(msg: str, hint: str = "") -> None:
@@ -96,7 +96,7 @@ def log(msg: object) -> None:
     """A progress message from the engine."""
     line = clean(msg, 160)
     stripped = re.sub(r"^audit: ", "", line)
-    symbol, style = next(((s, st) for pattern, s, st in _RULES if re.search(pattern, line)), ("  ·", "dim"))
+    symbol, style = next(((s, st) for pattern, s, st in _RULES if re.search(pattern, line)), ("  ·", "bright_black"))
 
     hyp = _HYP_RE.search(stripped)
     turn = _TURN_RE.search(stripped)
@@ -111,7 +111,7 @@ def log(msg: object) -> None:
     # run ends and the spinner leaves no trace in it.
     if hyp and out.is_terminal:
         out.print()
-        out.rule(style="dim")
+        out.rule(style="bright_black")
     if not (turn and _spinner and out.is_terminal):
         out.print(Text.assemble((f"{symbol} ", style), (stripped, style)), soft_wrap=True)
 
@@ -120,10 +120,10 @@ def log(msg: object) -> None:
             tail = f" {_progress['n']}/{_progress['total']} {_progress['id']}"
             if _progress["turns"]:
                 tail += f"  attempt {_progress['turn']}/{_progress['turns']}"
-            bar = Text.assemble("[", _bar(_progress["n"], _progress["total"]), "]", (tail, "dim"))
+            bar = Text.assemble("[", _bar(_progress["n"], _progress["total"]), "]", (tail, "bright_black"))
             _spinner.update(bar)
         else:
-            _spinner.update(Text(clean(stripped, 70), style="dim"))
+            _spinner.update(Text(clean(stripped, 70), style="bright_black"))
 
 
 @contextmanager
@@ -135,18 +135,18 @@ def working(label: str):
         yield
         return
     _progress.update(n=0, total=0, id="", turn=0, turns=0)
-    with out.status(Text(label, style="dim"), spinner="dots") as s:
+    with out.status(Text(label, style="bright_black"), spinner="dots") as s:
         _spinner = s
         try:
             yield
         finally:
             _spinner = None
     seconds = int(time.monotonic() - start)
-    out.print(Text(f"  ⏱ {seconds // 60}m {seconds % 60:02d}s", style="dim"))
+    out.print(Text(f"  ⏱ {seconds // 60}m {seconds % 60:02d}s", style="bright_black"))
 
 
 def table(*columns: str) -> Table:
-    t = Table(header_style="bold", border_style="dim", pad_edge=False)
+    t = Table(header_style="bold", border_style="bright_black", pad_edge=False)
     for c in columns:
         t.add_column(c, overflow="fold")
     return t
