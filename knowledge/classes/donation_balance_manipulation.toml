@@ -1,0 +1,33 @@
+id = "donation_balance_manipulation"
+title = "Accounting read from token balances (donation attacks)"
+status = "active"
+owasp = [
+    "SC02",
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "lending",
+    "amm",
+    "staking",
+    "rewards",
+    "any",
+]
+capabilities = [
+    "donate",
+    "flash_capital",
+]
+root_cause = "Accounting uses balanceOf(this) instead of internally tracked amounts, so anyone can change prices, ratios, health or reward rates by transferring tokens directly to the contract."
+invariants = [
+    "internally tracked totals <= actual token balance and changes in balance outside protocol functions do not change any user's claim",
+    "exchange rate / price derived by the protocol is invariant to direct transfers (donations)",
+]
+hunting_hints = [
+    "balanceOf(address(this)) used in pricing, share math, reward rate, health factor",
+    "sync()/skim()-like functions",
+    "donateToReserves-like functions without health checks",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

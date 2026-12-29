@@ -1,0 +1,31 @@
+id = "reward_debt_checkpoint_missing"
+title = "Reward checkpoint not updated before balance change"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "staking",
+    "rewards",
+    "vault",
+    "governance",
+]
+capabilities = [
+    "multi_actor",
+    "time_warp",
+]
+root_cause = "MasterChef/Synthetix-style rewardPerToken / rewardDebt is not updated on every path that changes a user's balance (transfer, mint, burn, liquidation, emergency withdraw), so users claim rewards for periods/balances they did not hold."
+invariants = [
+    "total rewards claimed by all users <= total rewards emitted",
+    "a user's claimable rewards never increase without time passing or new rewards",
+    "moving a staked position between accounts does not increase total claimable rewards",
+]
+hunting_hints = [
+    "updateReward modifier missing on some balance-changing function",
+    "transferable staking/receipt tokens without _beforeTokenTransfer hooks",
+    "emergencyWithdraw that keeps rewardDebt",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

@@ -1,0 +1,27 @@
+id = "read_only_reentrancy"
+title = "Read-only reentrancy on view functions"
+status = "active"
+owasp = [
+    "SC08",
+]
+swc = []
+protocol_types = [
+    "amm",
+    "lending",
+    "vault",
+]
+capabilities = [
+    "reentrant_receiver",
+    "hook_token",
+]
+root_cause = "A view function (price, virtual price, totalAssets) returns inconsistent values while the contract is mid-operation and has made an external call, and other protocols read it."
+invariants = [
+    "view functions used for pricing return the same value during and after any operation's external calls",
+]
+hunting_hints = [
+    "ETH or token transfers before state updates in remove_liquidity/withdraw",
+    "getter used by integrators",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

@@ -1,0 +1,28 @@
+id = "rebasing_token_assumption"
+title = "Rebasing / balance-changing token assumption"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "lending",
+    "amm",
+    "staking",
+    "any",
+]
+capabilities = [
+    "rebasing_token",
+]
+root_cause = "Cached balances drift from real balances for rebasing or yield-bearing tokens, locking funds or letting users claim others' yield."
+invariants = [
+    "sum of user claims <= actual balance after positive and negative rebases",
+]
+hunting_hints = [
+    "stored amounts of stETH/aTokens/AMPL-like tokens",
+    "only relevant if such tokens are accepted",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

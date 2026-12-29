@@ -1,0 +1,27 @@
+id = "merkle_claim_flaws"
+title = "Merkle / airdrop claim flaws"
+status = "active"
+owasp = [
+    "SC05",
+]
+swc = []
+protocol_types = [
+    "launchpad",
+    "rewards",
+    "governance",
+]
+capabilities = [
+    "multi_actor",
+]
+root_cause = "Claimed flags keyed incorrectly, leaves interpretable as internal nodes, or amounts not bound to the leaf, allowing double or forged claims."
+invariants = [
+    "each leaf can be claimed at most once",
+    "total claimed <= total allocated",
+]
+hunting_hints = [
+    "claimed[index] vs claimed[account]",
+    "leaf = keccak(abi.encodePacked(...)) with ambiguous packing",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

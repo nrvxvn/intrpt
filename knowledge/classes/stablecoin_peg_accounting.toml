@@ -1,0 +1,28 @@
+id = "stablecoin_peg_accounting"
+title = "Mint/redeem accounting of synthetic assets"
+status = "active"
+owasp = [
+    "SC02",
+    "SC03",
+]
+swc = []
+protocol_types = [
+    "stablecoin",
+]
+capabilities = [
+    "oracle_move",
+    "flash_capital",
+    "extreme_values",
+]
+root_cause = "Mint/redeem paths priced inconsistently (different oracles, fees, rounding) allow risk-free arbitrage loops that drain collateral."
+invariants = [
+    "mint followed by redeem never returns more collateral value than deposited",
+    "outstanding supply is always backed by collateral at the protocol price",
+]
+hunting_hints = [
+    "mint vs redeem price sources",
+    "fee asymmetry",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

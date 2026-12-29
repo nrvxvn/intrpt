@@ -1,0 +1,30 @@
+id = "missing_slippage_deadline"
+title = "Missing slippage or deadline protection"
+status = "active"
+owasp = [
+    "SC05",
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "amm",
+    "vault",
+    "lending",
+    "any",
+]
+capabilities = [
+    "flash_capital",
+    "same_block",
+]
+root_cause = "Swaps, deposits, liquidations or migrations executed by the protocol (or for users) accept any output amount, enabling sandwiches."
+invariants = [
+    "protocol-initiated swaps receive at least the oracle-implied amount minus a bounded slippage",
+]
+hunting_hints = [
+    "amountOutMin = 0",
+    "deadline = block.timestamp",
+    "harvest/compound swapping rewards without minOut",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

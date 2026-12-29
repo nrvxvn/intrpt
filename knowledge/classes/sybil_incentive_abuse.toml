@@ -1,0 +1,27 @@
+id = "sybil_incentive_abuse"
+title = "Per-account incentive abuse via multiple identities"
+status = "active"
+owasp = []
+swc = []
+protocol_types = [
+    "rewards",
+    "stablecoin",
+    "staking",
+]
+capabilities = [
+    "multi_actor",
+    "flash_capital",
+]
+root_cause = "Rewards or emissions are granted per address or per action without sybil resistance, so an attacker splitting activity across many fresh accounts or contracts extracts incentives exceeding what the design intends."
+invariants = [
+    "Total incentives claimable by one economic actor must not scale with the number of addresses it controls",
+    "Reward eligibility must not be satisfiable by cheap, repeatable, self-funded actions",
+]
+hunting_hints = [
+    "Look for per-address bonuses, thresholds or one-time rewards that can be repeated from new addresses",
+    "Check whether emission eligibility can be gamed with self-created accounts or contracts",
+]
+sources = [
+    "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/README.md",
+]
+proposed_from = "20260525 WUSD.fi"

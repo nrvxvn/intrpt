@@ -1,0 +1,29 @@
+id = "empty_market_exchange_rate"
+title = "Empty or low-liquidity market exchange-rate manipulation"
+status = "active"
+owasp = [
+    "SC07",
+    "SC04",
+]
+swc = []
+protocol_types = [
+    "lending",
+]
+capabilities = [
+    "donate",
+    "flash_capital",
+    "extreme_values",
+]
+root_cause = "Compound-style markets with tiny totalSupply let an attacker inflate the cToken exchange rate by donation, then borrow against inflated collateral or redeem with rounding that leaves debt uncollateralized."
+invariants = [
+    "exchange rate cannot be inflated by donation",
+    "redeem rounding never leaves the redeemer with more underlying than their share",
+    "borrowing power reflects real collateral",
+]
+hunting_hints = [
+    "exchangeRate = (cash + borrows - reserves)/supply with cash = balanceOf",
+    "markets listed with zero supply",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

@@ -1,0 +1,31 @@
+id = "griefing_dust_blocking"
+title = "Griefing via dust, forced state or front-running"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = [
+    "SWC-132",
+    "SWC-114",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "multi_actor",
+    "same_block",
+    "donate",
+]
+root_cause = "An attacker blocks others with dust deposits, forced ETH, minimal positions or front-run state changes (permit front-run, request front-run)."
+invariants = [
+    "a user's legitimate operation cannot be made to revert by another user's cheap action",
+]
+hunting_hints = [
+    "require(balance == x)",
+    "permit without try/catch",
+    "first-come slots",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

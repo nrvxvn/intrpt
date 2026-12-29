@@ -1,0 +1,37 @@
+[project]
+name = "intrpt"
+version = "0.1.0"
+description = "Smart contract security scanner: attacks proposed by a model, proven by Foundry tests in a Docker sandbox"
+readme = "README.md"
+authors = [
+    { name = "nrvxvn" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14.4",
+    "rich>=13",
+    "tomli-w>=1.2.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+intrpt = "intrpt.cli:app"
+
+[project.optional-dependencies]
+api = [
+    "anthropic>=2.20.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# Only our tests: never collect (= import and run) Python files from cloned/copied target repos.
+testpaths = ["tests"]
+norecursedirs = ["work", "knowledge", ".venv", "*.egg-info"]

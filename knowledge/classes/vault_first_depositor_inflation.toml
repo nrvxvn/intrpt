@@ -1,0 +1,32 @@
+id = "vault_first_depositor_inflation"
+title = "Share inflation by the first depositor"
+status = "active"
+owasp = [
+    "SC07",
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "lending",
+    "staking",
+]
+capabilities = [
+    "donate",
+    "extreme_values",
+    "multi_actor",
+]
+root_cause = "Shares are minted as assets*supply/totalAssets with totalAssets readable from a balance; with an empty or tiny supply an attacker mints 1 share, donates assets, and later depositors round down to 0 (or few) shares."
+invariants = [
+    "a deposit of a non-dust amount always mints > 0 shares",
+    "a victim's redeemable assets right after deposit are >= deposit minus a small bounded rounding loss",
+    "share price cannot be raised by more than a bounded factor by a single actor without proportional deposits",
+]
+hunting_hints = [
+    "convertToShares / previewDeposit with mulDiv rounding down and no virtual shares/offset",
+    "totalAssets() = asset.balanceOf(this)",
+    "no minimum initial deposit or dead shares",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

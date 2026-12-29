@@ -1,0 +1,27 @@
+id = "input_validation_missing"
+title = "Missing input validation"
+status = "active"
+owasp = [
+    "SC05",
+]
+swc = []
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "extreme_values",
+    "multi_actor",
+]
+root_cause = "Zero amounts, zero addresses, same from/to, duplicate array entries, out-of-range ids or mismatched array lengths reach core logic."
+invariants = [
+    "passing duplicate ids/addresses in arrays never yields more than passing them once",
+    "zero-amount operations do not change any state that affects value",
+]
+hunting_hints = [
+    "loops over user arrays",
+    "from == to paths",
+    "id bounds",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

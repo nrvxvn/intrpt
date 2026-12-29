@@ -1,0 +1,31 @@
+id = "overflow_unchecked_cast"
+title = "Overflow / underflow in unchecked code or casts"
+status = "active"
+owasp = [
+    "SC09",
+    "SC07",
+]
+swc = [
+    "SWC-101",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "extreme_values",
+]
+root_cause = "unchecked blocks, assembly, custom overflow checks, or downcasts (uint256->uint128/int) wrap silently."
+invariants = [
+    "values stored in narrower types equal the full-precision values",
+    "balances never wrap",
+]
+hunting_hints = [
+    "unchecked { }",
+    "uint128(x), int256(x)",
+    "custom checked math helpers (verify the bound)",
+    "Solidity < 0.8 code",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

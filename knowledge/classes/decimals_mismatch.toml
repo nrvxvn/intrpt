@@ -1,0 +1,33 @@
+id = "decimals_mismatch"
+title = "Decimals / unit conversion mismatch"
+status = "active"
+owasp = [
+    "SC07",
+    "SC05",
+]
+swc = []
+protocol_types = [
+    "lending",
+    "vault",
+    "launchpad",
+    "stablecoin",
+    "derivatives",
+    "any",
+]
+capabilities = [
+    "low_decimals_token",
+    "extreme_values",
+]
+root_cause = "Amounts in tokens with different decimals (or prices with different scales) are compared or added without normalization, breaking caps, valuations and limits."
+invariants = [
+    "limits and caps hold for tokens with 6, 8 and 18 decimals",
+    "valuations of equal real value are equal regardless of token decimals",
+]
+hunting_hints = [
+    "hardcoded 1e18",
+    "caps compared in mixed units",
+    "price feed decimals assumed 8 or 18",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

@@ -1,0 +1,30 @@
+id = "missing_access_control"
+title = "Missing or wrong access control"
+status = "active"
+owasp = [
+    "SC01",
+]
+swc = [
+    "SWC-105",
+    "SWC-115",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "multi_actor",
+]
+root_cause = "Privileged functions (mint, set price, set roles, sweep, upgrade, pause) are callable by anyone or by the wrong role; modifiers with inverted logic."
+invariants = [
+    "a non-privileged actor cannot change privileged configuration or mint value",
+    "only the owner of a position can reduce it",
+]
+hunting_hints = [
+    "external functions without modifiers",
+    "modifier logic using || vs &&",
+    "tx.origin checks",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

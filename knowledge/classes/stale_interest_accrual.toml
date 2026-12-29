@@ -1,0 +1,28 @@
+id = "stale_interest_accrual"
+title = "Operations executed before interest/index accrual"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "lending",
+    "vault",
+    "derivatives",
+]
+capabilities = [
+    "time_warp",
+    "multi_actor",
+]
+root_cause = "Some entry points read or modify balances using an index that has not been accrued for elapsed time, mispricing deposits, borrows, liquidations or share conversions."
+invariants = [
+    "every user-facing operation uses an index accrued to the current timestamp",
+    "total debt >= sum of individual debts computed with the current index",
+]
+hunting_hints = [
+    "accrueInterest()/updateIndex() missing at the start of some function",
+    "view functions used for pricing without accrual",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

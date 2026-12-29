@@ -1,0 +1,32 @@
+id = "jit_reward_capture"
+title = "Just-in-time deposit captures rewards accrued earlier"
+status = "active"
+owasp = [
+    "SC02",
+    "SC04",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "staking",
+    "rewards",
+]
+capabilities = [
+    "flash_capital",
+    "time_warp",
+    "same_block",
+    "routine_admin",
+]
+root_cause = "Rewards/yield accrued over a period are distributed pro-rata to holders at distribution/harvest time, so capital deposited right before (and withdrawn right after) the distribution captures yield it never earned."
+invariants = [
+    "a user's reward share is proportional to stake * time held, so depositing and withdrawing around a distribution yields ~0 reward",
+    "existing holders' accrued value never decreases due to another user's deposit/withdraw",
+]
+hunting_hints = [
+    "harvest()/compound()/notifyReward callable publicly or predictably",
+    "pending rewards not checkpointed into share price before deposits",
+    "no deposit lock or fee",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

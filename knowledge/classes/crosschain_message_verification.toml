@@ -1,0 +1,29 @@
+id = "crosschain_message_verification"
+title = "Cross-chain message verification flaw"
+status = "active"
+owasp = [
+    "SC01",
+    "SC05",
+]
+swc = []
+protocol_types = [
+    "bridge",
+]
+capabilities = [
+    "signature_replay",
+    "malicious_external_contract",
+]
+root_cause = "Messages accepted with default/zero roots, unchecked source chain/sender, replayable nonces, or forged proofs."
+invariants = [
+    "each message is processed at most once",
+    "only messages from trusted source contracts/chains are processed",
+    "minted amount on destination <= locked amount on source",
+]
+hunting_hints = [
+    "process/execute functions",
+    "trusted remote checks",
+    "proof verification defaults",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

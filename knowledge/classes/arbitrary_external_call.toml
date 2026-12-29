@@ -1,0 +1,31 @@
+id = "arbitrary_external_call"
+title = "Arbitrary call with user-controlled target/calldata"
+status = "active"
+owasp = [
+    "SC06",
+    "SC01",
+]
+swc = [
+    "SWC-112",
+]
+protocol_types = [
+    "amm",
+    "vault",
+    "any",
+]
+capabilities = [
+    "malicious_external_contract",
+]
+root_cause = "Routers, zaps, executors or multicall helpers call user-supplied targets with user-supplied data while holding approvals or funds, allowing transferFrom of victims' approved tokens."
+invariants = [
+    "the contract never moves funds of an address other than msg.sender (or an explicitly authorized owner)",
+    "the contract holds no residual balance after an operation",
+]
+hunting_hints = [
+    "target.call(data) with user data",
+    "approvals to the router left open",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

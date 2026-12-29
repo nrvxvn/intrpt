@@ -1,0 +1,32 @@
+id = "spot_price_oracle_manipulation"
+title = "Spot price used as oracle"
+status = "active"
+owasp = [
+    "SC03",
+    "SC04",
+]
+swc = []
+protocol_types = [
+    "lending",
+    "vault",
+    "derivatives",
+    "stablecoin",
+    "amm",
+    "any",
+]
+capabilities = [
+    "flash_capital",
+    "oracle_move",
+]
+root_cause = "Prices read from AMM reserves, balance ratios or single-block sources can be moved within one transaction with flash capital."
+invariants = [
+    "protocol valuations cannot change by more than a bounded amount within a single transaction / block",
+    "a borrow or mint cannot be made more valuable by a same-transaction swap",
+]
+hunting_hints = [
+    "getReserves(), slot0, balanceOf ratios, getAmountsOut used for valuation",
+    "LP token pricing via reserves",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

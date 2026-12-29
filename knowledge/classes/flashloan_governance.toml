@@ -1,0 +1,28 @@
+id = "flashloan_governance"
+title = "Voting power acquired within the voting block"
+status = "active"
+owasp = [
+    "SC04",
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "governance",
+]
+capabilities = [
+    "flash_capital",
+    "same_block",
+]
+root_cause = "Voting power read at the current block (or not snapshotted) lets flash-borrowed tokens vote or pass proposals."
+invariants = [
+    "voting power used for a proposal is fixed at a snapshot before the proposal started",
+    "tokens moved after voting cannot vote again",
+]
+hunting_hints = [
+    "balanceOf used as votes",
+    "snapshot at block.number",
+    "propose+execute in one tx",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

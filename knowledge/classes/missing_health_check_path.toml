@@ -1,0 +1,29 @@
+id = "missing_health_check_path"
+title = "Balance-changing path without solvency/health check"
+status = "active"
+owasp = [
+    "SC02",
+    "SC05",
+]
+swc = []
+protocol_types = [
+    "lending",
+    "derivatives",
+    "stablecoin",
+]
+capabilities = [
+    "multi_actor",
+    "flash_capital",
+]
+root_cause = "A function that reduces collateral or increases debt (donate, transfer of collateral tokens, withdraw-in-callback, batch actions) skips the account health check."
+invariants = [
+    "after any user action every account that was healthy remains healthy or the action reverts",
+    "no account can end an action with debt > collateral value",
+]
+hunting_hints = [
+    "donate/transfer/burn functions on collateral tokens",
+    "multicall/batch executors with deferred checks",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

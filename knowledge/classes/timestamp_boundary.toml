@@ -1,0 +1,35 @@
+id = "timestamp_boundary"
+title = "Time and block boundary errors"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = [
+    "SWC-116",
+]
+protocol_types = [
+    "staking",
+    "rewards",
+    "lending",
+    "governance",
+    "launchpad",
+    "vault",
+]
+capabilities = [
+    "time_warp",
+    "same_block",
+]
+root_cause = "Off-by-one at epoch/lock/vesting boundaries (< vs <=), zero-duration windows, or same-block deposit+withdraw bypassing locks."
+invariants = [
+    "locked funds cannot be withdrawn before unlock time, including at the exact boundary",
+    "vested amount is monotonic and never exceeds total",
+]
+hunting_hints = [
+    "block.timestamp comparisons",
+    "lockEnd computations",
+    "rounding of weeks/epochs",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

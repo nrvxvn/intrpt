@@ -1,0 +1,25 @@
+id = "precision_loss_ordering"
+title = "Division before multiplication / precision loss"
+status = "active"
+owasp = [
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "extreme_values",
+]
+root_cause = "Intermediate divisions truncate, so fees, rewards, prices or shares round to zero or lose value, which can be amplified by repetition."
+invariants = [
+    "fees charged are never zero for non-dust amounts when a fee rate > 0",
+    "no value is created or destroyed beyond bounded rounding per operation",
+]
+hunting_hints = [
+    "a / b * c patterns",
+    "fee = amount * bps / 10000 on small amounts",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

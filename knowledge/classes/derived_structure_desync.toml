@@ -1,0 +1,31 @@
+id = "derived_structure_desync"
+title = "Derived data structure out of sync"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "staking",
+    "rewards",
+    "governance",
+    "lending",
+    "launchpad",
+    "any",
+]
+capabilities = [
+    "multi_actor",
+    "extreme_values",
+]
+root_cause = "Indexes, sorted lists, trees, heaps, rank/position maps, counters or per-user mirrors are updated on some paths but not others (insert vs remove, boundary moves), so derived values diverge from the source data."
+invariants = [
+    "every derived structure equals what recomputing it from the source data would produce",
+    "counters equal the number of live entries",
+]
+hunting_hints = [
+    "Fenwick/segment trees, linked lists, EnumerableSet mirrors",
+    "boundary recomputation on insert/remove",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

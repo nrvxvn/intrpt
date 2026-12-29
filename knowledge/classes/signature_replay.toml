@@ -1,0 +1,31 @@
+id = "signature_replay"
+title = "Signature replay / malleability / verification flaws"
+status = "active"
+owasp = [
+    "SC01",
+    "SC05",
+]
+swc = [
+    "SWC-117",
+    "SWC-121",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "signature_replay",
+]
+root_cause = "Signatures without nonce, deadline, chainId or contract binding can be replayed; ecrecover returning address(0) accepted; malleable signatures bypass used-signature tracking."
+invariants = [
+    "each signed authorization can be used at most once",
+    "a signature valid on one contract/chain is invalid on another",
+]
+hunting_hints = [
+    "ecrecover without zero check",
+    "missing nonce or EIP-712 domain",
+    "usedSignatures keyed by signature bytes",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

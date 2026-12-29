@@ -1,0 +1,6 @@
+[package]
+name = "oracle"
+version = "0.0.1"
+
+[addresses]
+oracle_addr = "_"

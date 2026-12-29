@@ -1,0 +1,28 @@
+id = "reward_rate_precision_loss"
+title = "Reward accounting precision loss or rate miscalculation"
+status = "active"
+owasp = [
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "staking",
+    "rewards",
+]
+capabilities = [
+    "time_warp",
+    "extreme_values",
+]
+root_cause = "rewardPerToken increments round to zero with large total stake or frequent updates, or reward rate is recomputed with leftover/duration errors, so rewards are lost, stuck or over-distributed."
+invariants = [
+    "sum of claimed + claimable rewards equals emitted rewards up to bounded rounding",
+    "rewards are never emitted beyond the funded amount",
+]
+hunting_hints = [
+    "rewardRate * dt * 1e18 / totalSupply without sufficient precision",
+    "notifyRewardAmount leftover math",
+    "periodFinish handling",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

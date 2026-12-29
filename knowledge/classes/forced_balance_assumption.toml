@@ -1,0 +1,26 @@
+id = "forced_balance_assumption"
+title = "Strict balance equality assumptions"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = [
+    "SWC-132",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "donate",
+]
+root_cause = "Code assumes address(this).balance or token balance equals an internal counter; forced ETH (selfdestruct/coinbase) or direct transfers break it."
+invariants = [
+    "logic does not depend on exact equality between balances and internal counters",
+]
+hunting_hints = [
+    "require(address(this).balance == ...)",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

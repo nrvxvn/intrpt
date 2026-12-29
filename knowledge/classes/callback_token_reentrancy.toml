@@ -1,0 +1,35 @@
+id = "callback_token_reentrancy"
+title = "Reentrancy via token callbacks (ERC777/721/1155/hooks)"
+status = "active"
+owasp = [
+    "SC08",
+    "SC06",
+]
+swc = [
+    "SWC-107",
+]
+protocol_types = [
+    "vault",
+    "lending",
+    "amm",
+    "nft",
+    "launchpad",
+    "any",
+]
+capabilities = [
+    "hook_token",
+    "reentrant_receiver",
+]
+root_cause = "Token transfers invoke receiver hooks (tokensReceived, onERC721Received, onERC1155Received, custom hooks) before state is updated."
+invariants = [
+    "no user can withdraw/claim more than their balance through nested calls",
+    "global totals equal sum of per-user records even when receivers re-enter",
+]
+hunting_hints = [
+    "safeTransfer/safeMint before state update",
+    "ERC777-compatible tokens accepted",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

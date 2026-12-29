@@ -1,0 +1,29 @@
+id = "twap_low_liquidity"
+title = "TWAP or oracle with manipulable inputs"
+status = "active"
+owasp = [
+    "SC03",
+]
+swc = []
+protocol_types = [
+    "lending",
+    "derivatives",
+    "stablecoin",
+    "amm",
+]
+capabilities = [
+    "oracle_move",
+    "flash_capital",
+    "time_warp",
+]
+root_cause = "Short TWAP windows or low-liquidity pools allow multi-block manipulation at bounded cost."
+invariants = [
+    "borrowing/minting capacity cannot be increased by a price move that the protocol could detect against a reference",
+]
+hunting_hints = [
+    "short observation windows",
+    "single-pool oracles",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

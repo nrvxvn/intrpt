@@ -1,0 +1,28 @@
+id = "weak_randomness"
+title = "Predictable on-chain randomness"
+status = "active"
+owasp = []
+swc = []
+protocol_types = [
+    "nft",
+    "launchpad",
+    "any",
+]
+capabilities = [
+    "same_block",
+    "malicious_external_contract",
+    "flash_capital",
+]
+root_cause = "Random outcomes are derived from predictable or manipulable on-chain values (block data, timestamps, caller-controlled inputs), so an attacker can compute or simulate the result in the same transaction and only proceed when it is favorable."
+invariants = [
+    "Outcomes of randomized actions must not be computable or influenceable by the caller before commitment",
+    "Randomness must come from an unpredictable source such as a VRF or commit-reveal scheme",
+]
+hunting_hints = [
+    "Search for blockhash, block.timestamp, block.prevrandao, or block.number used in prize/rarity selection",
+    "Check whether a contract can call the random function and revert if the outcome is unfavorable",
+]
+sources = [
+    "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/README.md",
+]
+proposed_from = "20260319 ATMBlindBox"

@@ -1,0 +1,30 @@
+id = "accrued_liabilities_counted_as_assets"
+title = "Liabilities or reserved amounts counted as distributable assets"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "staking",
+    "lending",
+    "rewards",
+]
+capabilities = [
+    "time_warp",
+    "multi_actor",
+    "routine_admin",
+]
+root_cause = "Amounts already owed to someone (protocol fees, pending withdrawals, unclaimed rewards, escrowed funds) are still counted in totalAssets/price, so share price jumps or drops when they are paid out and users entering/exiting around that moment gain or lose."
+invariants = [
+    "share price does not decrease for remaining holders when an owed amount (fees, queued withdrawals) is paid out",
+    "totalAssets excludes every amount owed to non-holders",
+]
+hunting_hints = [
+    "totalAssets/NAV computed from balances that include fee accumulators or queued withdrawal escrow",
+    "fee variables accumulated but not subtracted",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

@@ -1,0 +1,30 @@
+id = "reserve_balance_desync"
+title = "Pool reserves desynchronized from balances"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "amm",
+    "token",
+]
+capabilities = [
+    "donate",
+    "fee_on_transfer_token",
+    "rebasing_token",
+    "flash_capital",
+]
+root_cause = "Tokens that change balances outside transfers (burn from pair, reflection, rebasing, fees) or public sync/skim let attackers make reserves stale and swap against the difference."
+invariants = [
+    "recorded reserves equal actual balances after every pool operation",
+    "a token cannot reduce the pool's balance without a swap",
+]
+hunting_hints = [
+    "token code that burns or taxes the pair address",
+    "public sync()/skim()",
+    "reflection tokens",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

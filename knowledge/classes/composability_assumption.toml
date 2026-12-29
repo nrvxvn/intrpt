@@ -1,0 +1,28 @@
+id = "composability_assumption"
+title = "Unsafe assumption about external protocols"
+status = "active"
+owasp = [
+    "SC06",
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "malicious_external_contract",
+    "oracle_move",
+    "reentrant_receiver",
+]
+root_cause = "The protocol trusts return values, behavior or state of integrated contracts (vaults, routers, oracles, tokens) that can change, pause, be upgraded or behave adversarially."
+invariants = [
+    "protocol accounting stays consistent if an integrated contract returns less than expected, reverts or re-enters",
+]
+hunting_hints = [
+    "calls to external vaults/strategies",
+    "assumed 1:1 wrappers",
+    "callbacks from integrated protocols",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

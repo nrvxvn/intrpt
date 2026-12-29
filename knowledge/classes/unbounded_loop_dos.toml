@@ -1,0 +1,27 @@
+id = "unbounded_loop_dos"
+title = "Unbounded loops / gas DoS"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = [
+    "SWC-128",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "multi_actor",
+    "extreme_values",
+]
+root_cause = "User-growable arrays iterated in critical paths (withdraw, liquidate, distribute) make them revert permanently."
+invariants = [
+    "withdraw/claim of any user stays executable regardless of how many entries other users created",
+]
+hunting_hints = [
+    "for loops over storage arrays that anyone can extend",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

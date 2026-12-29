@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# intrpt data: targets, checkouts, audits, PoCs (see docs/USAGE.md)
+work/
+
+.env*
+
+# run logs (kept locally under logs/)
+/logs/
+/*.log
+
+# macOS
+.DS_Store

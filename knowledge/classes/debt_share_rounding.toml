@@ -1,0 +1,25 @@
+id = "debt_share_rounding"
+title = "Debt share conversion rounding"
+status = "active"
+owasp = [
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "lending",
+]
+capabilities = [
+    "extreme_values",
+    "multi_actor",
+]
+root_cause = "Borrow and repay convert between debt shares and assets with rounding that lets borrowers repay less than owed or create unbacked debt shares."
+invariants = [
+    "sum of debt converted from shares >= total borrowed assets",
+    "repaying all shares of a user clears their debt and never more",
+]
+hunting_hints = [
+    "toShares/toAssets with same rounding for borrow and repay",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

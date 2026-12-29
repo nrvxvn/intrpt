@@ -1,0 +1,26 @@
+id = "unchecked_transfer_return"
+title = "Unchecked ERC20 return values / non-standard tokens"
+status = "active"
+owasp = [
+    "SC06",
+]
+swc = [
+    "SWC-104",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "malicious_external_contract",
+]
+root_cause = "transfer/transferFrom returning false (or no return) is not checked, crediting users without receiving tokens."
+invariants = [
+    "a credit is only recorded if the token balance actually increased",
+]
+hunting_hints = [
+    "IERC20(token).transfer without SafeERC20",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

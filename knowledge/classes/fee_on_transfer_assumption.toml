@@ -1,0 +1,30 @@
+id = "fee_on_transfer_assumption"
+title = "Fee-on-transfer token assumption"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "lending",
+    "amm",
+    "staking",
+    "launchpad",
+    "any",
+]
+capabilities = [
+    "fee_on_transfer_token",
+]
+root_cause = "The protocol credits the requested amount instead of the received amount, so with fee-on-transfer tokens recorded balances exceed actual balances."
+invariants = [
+    "recorded deposits <= actual token balance held",
+    "credited amount equals balance delta",
+]
+hunting_hints = [
+    "transferFrom(user, this, amount) followed by crediting amount",
+    "only relevant if the protocol accepts arbitrary or such tokens (check docs)",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

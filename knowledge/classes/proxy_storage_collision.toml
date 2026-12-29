@@ -1,0 +1,28 @@
+id = "proxy_storage_collision"
+title = "Proxy storage collision / upgrade flaws"
+status = "active"
+owasp = [
+    "SC10",
+]
+swc = [
+    "SWC-112",
+    "SWC-124",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "multi_actor",
+]
+root_cause = "Implementation and proxy storage layouts overlap, upgrade functions are exposed, or delegatecall into untrusted code changes ownership/state."
+invariants = [
+    "admin/implementation slots cannot be modified by user operations",
+]
+hunting_hints = [
+    "custom proxies without EIP-1967 slots",
+    "delegatecall to user-supplied address",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

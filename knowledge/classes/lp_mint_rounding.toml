@@ -1,0 +1,27 @@
+id = "lp_mint_rounding"
+title = "First LP / liquidity mint rounding"
+status = "active"
+owasp = [
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "amm",
+    "vault",
+]
+capabilities = [
+    "donate",
+    "extreme_values",
+]
+root_cause = "First liquidity provider can set an extreme initial ratio or mint tiny LP supply, making later mints round to zero or be heavily diluted."
+invariants = [
+    "adding liquidity always mints LP > 0 for non-dust amounts",
+    "LP value received is proportional to the value added",
+]
+hunting_hints = [
+    "missing MINIMUM_LIQUIDITY",
+    "sqrt(x*y) first mint",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

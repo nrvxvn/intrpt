@@ -1,0 +1,32 @@
+id = "state_machine_violation"
+title = "Phase / epoch / status state machine violation"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "launchpad",
+    "governance",
+    "vault",
+    "staking",
+    "derivatives",
+]
+capabilities = [
+    "time_warp",
+    "multi_actor",
+    "routine_admin",
+]
+root_cause = "Actions allowed in the wrong phase, transitions skipped or reversed, finalization repeatable, refunds and claims both available."
+invariants = [
+    "status/phase only moves forward",
+    "each payout (refund, claim, withdrawal) happens at most once per entitlement",
+    "funds for one phase cannot be used by another",
+]
+hunting_hints = [
+    "status enums and modifiers",
+    "functions missing phase checks",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

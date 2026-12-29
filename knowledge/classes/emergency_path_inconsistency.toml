@@ -1,0 +1,26 @@
+id = "emergency_path_inconsistency"
+title = "Emergency / alternative exit path skips accounting"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "staking",
+    "rewards",
+    "lending",
+]
+capabilities = [
+    "multi_actor",
+]
+root_cause = "Emergency withdraw, migrate, or exit paths skip updates done by the main path (totals, rewards, debts, locks), leaving inconsistent global state."
+invariants = [
+    "global totals equal the sum of per-user records after any path, including emergency exits",
+]
+hunting_hints = [
+    "emergencyWithdraw, exit, migrate, forceWithdraw functions",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

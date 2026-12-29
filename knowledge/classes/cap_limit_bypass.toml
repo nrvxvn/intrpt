@@ -1,0 +1,32 @@
+id = "cap_limit_bypass"
+title = "Cap or limit bypass"
+status = "active"
+owasp = [
+    "SC02",
+    "SC05",
+]
+swc = []
+protocol_types = [
+    "launchpad",
+    "vault",
+    "lending",
+    "stablecoin",
+    "any",
+]
+capabilities = [
+    "multi_actor",
+    "extreme_values",
+    "low_decimals_token",
+]
+root_cause = "Per-user, per-epoch or global caps are checked on one path but not another (update, transfer, batch), in different units, or before fees/conversions."
+invariants = [
+    "no user's tracked total exceeds the per-user cap through any combination of functions",
+    "global caps hold after any sequence",
+]
+hunting_hints = [
+    "cap checks in deposit but not in update/increase paths",
+    "unit conversions before comparison",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

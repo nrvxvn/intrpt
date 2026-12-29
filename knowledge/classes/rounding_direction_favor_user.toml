@@ -1,0 +1,33 @@
+id = "rounding_direction_favor_user"
+title = "Rounding in favor of the user"
+status = "active"
+owasp = [
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "lending",
+    "amm",
+    "staking",
+    "derivatives",
+    "any",
+]
+capabilities = [
+    "extreme_values",
+    "multi_actor",
+]
+root_cause = "Conversions round toward the caller (up on mint/withdraw-out, down on burn/repay-in), letting repeated tiny operations extract value or create unbacked claims."
+invariants = [
+    "deposit followed by immediate withdraw never returns more than deposited",
+    "sum of user claims <= protocol assets after any sequence of tiny operations",
+    "minting shares for 0 assets or receiving assets for 0 shares is impossible",
+]
+hunting_hints = [
+    "mulDiv without explicit rounding direction",
+    "previewWithdraw/previewMint rounding down",
+    "repay/borrow share conversions using the same rounding",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

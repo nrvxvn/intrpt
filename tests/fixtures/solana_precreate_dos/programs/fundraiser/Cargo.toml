@@ -1,0 +1,9 @@
+[package]
+name = "fundraiser"
+version = "0.1.0"
+edition = "2021"
+[lib]
+crate-type = ["cdylib", "lib"]
+[dependencies]
+anchor-lang = { version = "=1.2.2", features = ["init-if-needed"] }
+anchor-spl = { version = "=1.2.2", features = ["token", "associated_token"] }

@@ -1,0 +1,34 @@
+id = "liquidation_logic_flaw"
+title = "Liquidation math or eligibility flaw"
+status = "active"
+owasp = [
+    "SC02",
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "lending",
+    "derivatives",
+    "stablecoin",
+]
+capabilities = [
+    "oracle_move",
+    "multi_actor",
+    "extreme_values",
+    "flash_capital",
+]
+root_cause = "Liquidation bonus exceeding available collateral, healthy positions liquidatable, unhealthy positions unliquidatable, self-liquidation for profit, partial liquidation leaving dust or bad debt unaccounted."
+invariants = [
+    "a healthy position cannot be liquidated",
+    "after liquidation the position is healthier or closed and bad debt is socialized explicitly",
+    "a liquidator never receives more collateral than the position holds",
+    "self-liquidation is never profitable",
+]
+hunting_hints = [
+    "health factor computation vs liquidation threshold",
+    "close factor and bonus math",
+    "rounding of seized collateral",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

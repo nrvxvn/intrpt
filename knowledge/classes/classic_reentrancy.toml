@@ -1,0 +1,31 @@
+id = "classic_reentrancy"
+title = "Reentrancy (single, cross-function, cross-contract)"
+status = "active"
+owasp = [
+    "SC08",
+]
+swc = [
+    "SWC-107",
+]
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "reentrant_receiver",
+    "hook_token",
+    "malicious_external_contract",
+]
+root_cause = "External calls (ETH transfer, token hooks, callbacks, untrusted contracts) before state updates allow re-entering the same or another function with stale state."
+invariants = [
+    "sum of withdrawals per user <= their deposits plus earnings",
+    "global accounting is consistent after any nested call sequence",
+]
+hunting_hints = [
+    "call{value:} before state update",
+    "nonReentrant applied on some but not all related functions",
+    "shared state across contracts",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+    "https://swcregistry.io/",
+]

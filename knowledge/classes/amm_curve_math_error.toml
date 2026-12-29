@@ -1,0 +1,30 @@
+id = "amm_curve_math_error"
+title = "AMM invariant / curve math error"
+status = "active"
+owasp = [
+    "SC07",
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "amm",
+]
+capabilities = [
+    "extreme_values",
+    "multi_actor",
+    "flash_capital",
+]
+root_cause = "Rounding or boundary errors in swap math, liquidity accounting or tick crossing break the constant-function invariant (k, stableswap D, concentrated liquidity), letting swaps extract value."
+invariants = [
+    "the pool invariant (k or D) never decreases after a swap (excluding fees)",
+    "removing all liquidity never returns more than was added plus fees",
+    "pool reserves always <= token balances",
+]
+hunting_hints = [
+    "custom math libraries",
+    "tick crossing and liquidity net updates",
+    "fee growth accounting",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

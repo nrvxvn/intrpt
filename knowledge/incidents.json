@@ -1,0 +1,9554 @@
+[
+ {
+  "key": "20261202 PeakDeFi",
+  "date": "20261202",
+  "name": "PeakDeFi",
+  "class_ids": [
+   "snapshot_timing",
+   "flashloan_governance"
+  ],
+  "poc": "src/test/2026-12/PeakDeFi_exp.sol",
+  "lost": "$33.8K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261129 EOS",
+  "date": "20261129",
+  "name": "EOS",
+  "class_ids": [
+   "reflection_token_math",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-11/EOS_exp.sol",
+  "lost": "$68.7K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261127 SVT",
+  "date": "20261127",
+  "name": "SVT",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-11/SVT_exp.sol",
+  "lost": "$56.7K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261124 BiswapPoolV3",
+  "date": "20261124",
+  "name": "BiswapPoolV3",
+  "class_ids": [
+   "amm_curve_math_error",
+   "derived_structure_desync",
+   "precision_loss_ordering"
+  ],
+  "poc": "src/test/2026-11/BiswapPoolV3_exp.sol",
+  "lost": "$51K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261121 Aramid",
+  "date": "20261121",
+  "name": "Aramid",
+  "class_ids": [
+   "signature_replay",
+   "crosschain_message_verification"
+  ],
+  "poc": "src/test/2026-11/Aramid_exp.sol",
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261116 MOREDeFi",
+  "date": "20261116",
+  "name": "MOREDeFi",
+  "class_ids": [
+   "missing_health_check_path",
+   "liquidation_logic_flaw"
+  ],
+  "poc": "src/test/2026-11/MOREDeFi_exp.sol",
+  "lost": "$308K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261115 ChainGames",
+  "date": "20261115",
+  "name": "ChainGames",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "self_transfer_double_count"
+  ],
+  "poc": "src/test/2026-11/ChainGames_exp.sol",
+  "lost": "$20K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261110 Unifund",
+  "date": "20261110",
+  "name": "Unifund",
+  "class_ids": [
+   "pnl_funding_accounting",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-11/Unifund_exp.sol",
+  "lost": "4.9941",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261109 GDC",
+  "date": "20261109",
+  "name": "GDC",
+  "class_ids": [
+   "reserve_balance_desync",
+   "callback_token_reentrancy"
+  ],
+  "poc": "src/test/2026-11/GDC_exp.sol",
+  "lost": "$34,649.58",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261104 TENDRIL",
+  "date": "20261104",
+  "name": "TENDRIL",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-11/TENDRIL_exp.sol",
+  "lost": "$555K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261101 Premia",
+  "date": "20261101",
+  "name": "Premia",
+  "class_ids": [
+   "input_validation_missing",
+   "derived_structure_desync"
+  ],
+  "poc": "src/test/2026-11/Premia_exp.sol",
+  "lost": "400.5K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261028 ZkLinkNova",
+  "date": "20261028",
+  "name": "ZkLinkNova",
+  "class_ids": [
+   "crosschain_message_verification",
+   "missing_access_control",
+   "state_machine_violation"
+  ],
+  "poc": "src/test/2026-10/ZkLinkNovaBridge_exp.sol",
+  "lost": "$783K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261027 FenceTranchePool",
+  "date": "20261027",
+  "name": "FenceTranchePool",
+  "class_ids": [
+   "state_machine_violation",
+   "timestamp_boundary",
+   "pnl_funding_accounting"
+  ],
+  "poc": "src/test/2026-10/FenceTranchePool_exp.sol",
+  "lost": "$1.013M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261025 Yapeswap",
+  "date": "20261025",
+  "name": "Yapeswap",
+  "class_ids": [
+   "flashloan_governance",
+   "snapshot_timing",
+   "emergency_path_inconsistency"
+  ],
+  "poc": "src/test/2026-10/Yapeswap_exp.sol",
+  "lost": "$21.9K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261024 X100Senate",
+  "date": "20261024",
+  "name": "X100Senate",
+  "class_ids": [
+   "flashloan_governance",
+   "snapshot_timing",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-10/X100Senate_exp.sol",
+  "lost": "4.75M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261020 SliceFundsModule",
+  "date": "20261020",
+  "name": "SliceFundsModule",
+  "class_ids": [
+   "arbitrary_external_call",
+   "forced_balance_assumption",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-10/SliceFundsModule_exp.sol",
+  "lost": "$41K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261019 Argent",
+  "date": "20261019",
+  "name": "Argent",
+  "class_ids": [
+   "signature_replay",
+   "overflow_unchecked_cast",
+   "timestamp_boundary"
+  ],
+  "poc": "src/test/2026-10/Argent_exp.sol",
+  "lost": "$59.8K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261018 AlpsCon",
+  "date": "20261018",
+  "name": "AlpsCon",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-10/AlpsCon_exp.sol",
+  "lost": "152.8K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261017 TIPMine",
+  "date": "20261017",
+  "name": "TIPMine",
+  "class_ids": [
+   "missing_access_control",
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-10/TIPMine_exp.sol",
+  "lost": "667",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261017 BiFi",
+  "date": "20261017",
+  "name": "BiFi",
+  "class_ids": [
+   "stale_interest_accrual",
+   "pnl_funding_accounting"
+  ],
+  "poc": "src/test/2026-10/BiFi_exp.sol",
+  "lost": "165,574 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261015 KolanHook",
+  "date": "20261015",
+  "name": "KolanHook",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "missing_access_control",
+   "missing_slippage_deadline"
+  ],
+  "poc": "src/test/2026-10/KolanHook_exp.sol",
+  "lost": "1.279453 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261014 UNCXSmartTokenVesting",
+  "date": "20261014",
+  "name": "UNCXSmartTokenVesting",
+  "class_ids": [
+   "derived_structure_desync",
+   "donation_balance_manipulation",
+   "accrued_liabilities_counted_as_assets"
+  ],
+  "poc": "src/test/2026-10/UNCXSmartTokenVesting_exp.sol",
+  "lost": "88",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261009 BitBay",
+  "date": "20261009",
+  "name": "BitBay",
+  "class_ids": [
+   "precision_loss_ordering",
+   "missing_access_control",
+   "accrued_liabilities_counted_as_assets"
+  ],
+  "poc": "src/test/2026-10/BitBay_exp.sol",
+  "lost": "14838.466608989135865711",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261008 X7Finance",
+  "date": "20261008",
+  "name": "X7Finance",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "accrued_liabilities_counted_as_assets",
+   "reward_rate_precision_loss"
+  ],
+  "poc": "src/test/2026-10/X7Finance_exp.sol",
+  "lost": "6.78 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261006 SetProtocol",
+  "date": "20261006",
+  "name": "SetProtocol",
+  "class_ids": [
+   "rounding_direction_favor_user",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-10/SetProtocol_exp.sol",
+  "lost": "5.083725683631735476 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261006 MakerDAOFlipKeeper",
+  "date": "20261006",
+  "name": "MakerDAOFlipKeeper",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-10/MakerDAOFlipKeeper_exp.sol",
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261003 MALT",
+  "date": "20261003",
+  "name": "MALT",
+  "class_ids": [
+   "amm_curve_math_error",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-10/MALT_exp.sol",
+  "lost": "13,440.581562307921517594",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261002 GoldPesa",
+  "date": "20261002",
+  "name": "GoldPesa",
+  "class_ids": [
+   "composability_assumption",
+   "missing_health_check_path"
+  ],
+  "poc": "src/test/2026-10/GoldPesa_exp.sol",
+  "lost": "114,999.999186 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20261001 FlashLoopAdapter",
+  "date": "20261001",
+  "name": "FlashLoopAdapter",
+  "class_ids": [
+   "arbitrary_external_call",
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-10/FlashLoopAdapter_exp.sol",
+  "lost": "114.096151",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260930 SKYDAO",
+  "date": "20260930",
+  "name": "SKYDAO",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-09/SKYDAO_exp.sol",
+  "lost": "59,914.12 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260930 PositionManager",
+  "date": "20260930",
+  "name": "PositionManager",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-09/PositionManager_exp.sol",
+  "lost": "32,080.604282 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260930 MUS",
+  "date": "20260930",
+  "name": "MUS",
+  "class_ids": [
+   "accrued_liabilities_counted_as_assets",
+   "state_machine_violation"
+  ],
+  "poc": "src/test/2026-09/MUS_exp.sol",
+  "lost": "0.400168 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260929 LPBonus",
+  "date": "20260929",
+  "name": "LPBonus",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-09/LPBonus_exp.sol",
+  "lost": "92,607 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260926 DAOstack",
+  "date": "20260926",
+  "name": "DAOstack",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/DAOstack_exp.sol",
+  "lost": "4.025 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260923 PancakeV3SwapHelper",
+  "date": "20260923",
+  "name": "PancakeV3SwapHelper",
+  "class_ids": [
+   "input_validation_missing",
+   "overflow_unchecked_cast"
+  ],
+  "poc": "src/test/2026-09/PancakeV3SwapHelper_exp.sol",
+  "lost": "1.6488688845 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260921 DoinGud",
+  "date": "20260921",
+  "name": "DoinGud",
+  "class_ids": [
+   "state_machine_violation",
+   "signature_replay"
+  ],
+  "poc": "src/test/2026-09/DoinGud_exp.sol",
+  "lost": "35,380.154566 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260921 InternetToken",
+  "date": "20260921",
+  "name": "InternetToken",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/InternetToken_exp.sol",
+  "lost": "764,145,702",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260916 Startale",
+  "date": "20260916",
+  "name": "Startale",
+  "class_ids": [
+   "unprotected_initializer"
+  ],
+  "poc": "src/test/2026-09/Startale_exp.sol",
+  "lost": "427.551160 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260916 Flamincome",
+  "date": "20260916",
+  "name": "Flamincome",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "composability_assumption"
+  ],
+  "poc": "src/test/2026-09/Flamincome_exp.sol",
+  "lost": "$345.9K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260916 PrimeFinance",
+  "date": "20260916",
+  "name": "PrimeFinance",
+  "class_ids": [
+   "oracle_staleness_validation",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-09/PrimeFinance_exp.sol",
+  "lost": "425.5",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260915 RsETHSafeModule",
+  "date": "20260915",
+  "name": "RsETHSafeModule",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/RsETHSafeModule_exp.sol",
+  "lost": "2,900",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260915 BonfireSwap",
+  "date": "20260915",
+  "name": "BonfireSwap",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-09/BonfireSwap_exp.sol",
+  "lost": "66 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260912 SpiralHookV2",
+  "date": "20260912",
+  "name": "SpiralHookV2",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "state_machine_violation"
+  ],
+  "poc": "src/test/2026-09/SpiralHookV2_exp.sol",
+  "lost": "10.70728 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260912 YamFinance",
+  "date": "20260912",
+  "name": "YamFinance",
+  "class_ids": [
+   "flashloan_governance",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-09/YamFinance_exp.sol",
+  "lost": "$121K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260911 ORB",
+  "date": "20260911",
+  "name": "ORB",
+  "class_ids": [
+   "classic_reentrancy",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-09/ORB_exp.sol",
+  "lost": "44.9",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260911 GDC",
+  "date": "20260911",
+  "name": "GDC",
+  "class_ids": [
+   "missing_access_control",
+   "classic_reentrancy",
+   "reserve_balance_desync",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/GDC_exp.sol",
+  "lost": "35.34 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260909 EtherFiAtomicQueue",
+  "date": "20260909",
+  "name": "EtherFiAtomicQueue",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-09/EtherFiAtomicQueue_exp.sol",
+  "lost": "15.45 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260909 OMNI404",
+  "date": "20260909",
+  "name": "OMNI404",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": "src/test/2026-09/OMNI404_exp.sol",
+  "lost": "2.427",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260909 UnifiProtocol",
+  "date": "20260909",
+  "name": "UnifiProtocol",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/UnifiProtocol_exp.sol",
+  "lost": "5.86 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260909 BeatXswap",
+  "date": "20260909",
+  "name": "BeatXswap",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-09/BeatXswap_exp.sol",
+  "lost": "$63.7K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260909 EnsoFinance",
+  "date": "20260909",
+  "name": "EnsoFinance",
+  "class_ids": [
+   "twap_low_liquidity"
+  ],
+  "poc": "src/test/2026-09/EnsoFinance_exp.sol",
+  "lost": "5.6 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260909 ZentraFinance",
+  "date": "20260909",
+  "name": "ZentraFinance",
+  "class_ids": [
+   "input_validation_missing",
+   "derived_structure_desync"
+  ],
+  "poc": "src/test/2026-09/ZentraFinance_exp.sol",
+  "lost": "140,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260908 OrderFactory",
+  "date": "20260908",
+  "name": "OrderFactory",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-09/OrderFactory_exp.sol",
+  "lost": "20.247 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260907 RouterDrain",
+  "date": "20260907",
+  "name": "RouterDrain",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/RouterDrain_exp.sol",
+  "lost": "62.28 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260907 CozyFinance",
+  "date": "20260907",
+  "name": "CozyFinance",
+  "class_ids": [
+   "composability_assumption",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/CozyFinance_exp.sol",
+  "lost": "160,776 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260905 DHC",
+  "date": "20260905",
+  "name": "DHC",
+  "class_ids": [
+   "state_machine_violation"
+  ],
+  "poc": "src/test/2026-09/DHC_exp.sol",
+  "lost": "$71.8K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260905 Reddio",
+  "date": "20260905",
+  "name": "Reddio",
+  "class_ids": [
+   "missing_access_control",
+   "derived_structure_desync",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-09/Reddio_exp.sol",
+  "lost": "9.25 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260905 SecuredFi",
+  "date": "20260905",
+  "name": "SecuredFi",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-09/SecuredFi_exp.sol",
+  "lost": "0.9",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260903 NotionalFinance",
+  "date": "20260903",
+  "name": "NotionalFinance",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": "src/test/2026-09/NotionalFinance_exp.sol",
+  "lost": "69,257.37",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260901 ReflexerGEB",
+  "date": "20260901",
+  "name": "ReflexerGEB",
+  "class_ids": [
+   "missing_access_control",
+   "composability_assumption"
+  ],
+  "poc": "src/test/2026-08/ReflexerGEB_exp.sol",
+  "lost": "5.9436 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260831 FloatProtocol",
+  "date": "20260831",
+  "name": "FloatProtocol",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-08/FloatProtocol_exp.sol",
+  "lost": "$28,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260831 BalancerV1BPool",
+  "date": "20260831",
+  "name": "BalancerV1BPool",
+  "class_ids": [
+   "rounding_direction_favor_user",
+   "amm_curve_math_error"
+  ],
+  "poc": "src/test/2026-08/BalancerV1BPool_exp.sol",
+  "lost": "$110,839",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260828 AjnaFinance",
+  "date": "20260828",
+  "name": "AjnaFinance",
+  "class_ids": [
+   "liquidation_logic_flaw",
+   "pnl_funding_accounting"
+  ],
+  "poc": "src/test/2026-08/AjnaFinance_exp.sol",
+  "lost": "$124.8K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260827 CashCowCoin",
+  "date": "20260827",
+  "name": "CashCowCoin",
+  "class_ids": [
+   "missing_access_control",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-08/CashCowCoin_exp.sol",
+  "lost": "165.47 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260826 EnjinCryptoItems",
+  "date": "20260826",
+  "name": "EnjinCryptoItems",
+  "class_ids": [
+   "unprotected_initializer"
+  ],
+  "poc": "src/test/2026-08/EnjinCryptoItems_exp.sol",
+  "lost": "5,231,353",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260825 FHToken",
+  "date": "20260825",
+  "name": "FHToken",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-08/FHToken_exp.sol",
+  "lost": "19,999.018106552928530404 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260823 ArrakisGUNI",
+  "date": "20260823",
+  "name": "ArrakisGUNI",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-08/ArrakisGUNI_exp.sol",
+  "lost": "2.9414 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260823 TermFinance",
+  "date": "20260823",
+  "name": "TermFinance",
+  "class_ids": [
+   "flashloan_governance"
+  ],
+  "poc": "src/test/2026-08/TermFinance_exp.sol",
+  "lost": "2,841.743535791961701401",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260822 SandboxOFT",
+  "date": "20260822",
+  "name": "SandboxOFT",
+  "class_ids": [
+   "missing_access_control",
+   "crosschain_message_verification"
+  ],
+  "poc": "src/test/2026-08/SandboxOFT_exp.sol",
+  "lost": "10,000,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260819 AllbridgeCCTP",
+  "date": "20260819",
+  "name": "AllbridgeCCTP",
+  "class_ids": [
+   "crosschain_message_verification"
+  ],
+  "poc": "src/test/2026-08/AllbridgeCCTP_exp.sol",
+  "lost": "189,751.554381 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260809 USM",
+  "date": "20260809",
+  "name": "USM",
+  "class_ids": [
+   "rounding_direction_favor_user",
+   "precision_loss_ordering",
+   "stablecoin_peg_accounting"
+  ],
+  "poc": "src/test/2026-08/USM_exp.sol",
+  "lost": "70.83 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260806 UnistreetLaunchpad",
+  "date": "20260806",
+  "name": "UnistreetLaunchpad",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-08/UnistreetLaunchpad_exp.sol",
+  "lost": "17,743.91 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260805 StrongBlock",
+  "date": "20260805",
+  "name": "StrongBlock",
+  "class_ids": [
+   "flashloan_governance",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-08/StrongBlock_exp.sol",
+  "lost": "32,695.761681",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260803 AIC",
+  "date": "20260803",
+  "name": "AIC",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-08/AIC_exp.sol",
+  "lost": "32.36 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260802 MOKE",
+  "date": "20260802",
+  "name": "MOKE",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "state_machine_violation",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-10/MOKE_exp.sol",
+  "lost": "1546.54 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260728 LULA",
+  "date": "20260728",
+  "name": "LULA",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-07/LULA_exp.sol",
+  "lost": "578.3K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260716 CrowdRingCircle",
+  "date": "20260716",
+  "name": "CrowdRingCircle",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-10/CrowdRingCircle_exp.sol",
+  "lost": "201.36K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260716 PerpetualProtocol",
+  "date": "20260716",
+  "name": "PerpetualProtocol",
+  "class_ids": [
+   "missing_access_control",
+   "pnl_funding_accounting"
+  ],
+  "poc": "src/test/2026-10/PerpetualProtocol_exp.sol",
+  "lost": "3,062.21 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260706 SummerFi",
+  "date": "20260706",
+  "name": "SummerFi",
+  "class_ids": [
+   "stablecoin_peg_accounting",
+   "composability_assumption",
+   "oracle_staleness_validation"
+  ],
+  "poc": "src/test/2026-07/SummerFi_exp.sol",
+  "lost": "$6M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260701 edel-xstock",
+  "date": "20260701",
+  "name": "edel-xstock",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-07/edel-xstock_exp.sol",
+  "lost": "204,215.57 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260629 Vault4626",
+  "date": "20260629",
+  "name": "Vault4626",
+  "class_ids": [
+   "vault_first_depositor_inflation"
+  ],
+  "poc": "src/test/2026-06/Vault4626_exp.sol",
+  "lost": "13.53",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260627 CookFinanceIssuance",
+  "date": "20260627",
+  "name": "CookFinanceIssuance",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-06/CookFinanceIssuance_exp.sol",
+  "lost": "$50K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260625 LixirPermitDrain",
+  "date": "20260625",
+  "name": "LixirPermitDrain",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": "src/test/2026-06/LixirPermitDrain_exp.sol",
+  "lost": "2.60 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260625 OceanBPoolSideStaking",
+  "date": "20260625",
+  "name": "OceanBPoolSideStaking",
+  "class_ids": [
+   "amm_curve_math_error",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-06/OceanBPoolSideStaking_exp.sol",
+  "lost": "127.86K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260624 DLMC",
+  "date": "20260624",
+  "name": "DLMC",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-06/DLMC_exp.sol",
+  "lost": "222,560.22 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260623 RoyalRoyalties",
+  "date": "20260623",
+  "name": "RoyalRoyalties",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "input_validation_missing",
+   "derived_structure_desync"
+  ],
+  "poc": "src/test/2026-06/RoyalRoyalties_exp.sol",
+  "lost": "261,162.93 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260622 Aztec Escape Hatch",
+  "date": "20260622",
+  "name": "Aztec Escape Hatch",
+  "class_ids": [
+   "input_validation_missing",
+   "crosschain_message_verification"
+  ],
+  "poc": "src/test/2026-06/AztecEscapeHatch_exp2.sol",
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260622 ATM",
+  "date": "20260622",
+  "name": "ATM",
+  "class_ids": [
+   "reserve_balance_desync",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-06/ATM_LP_Burn_exp.sol",
+  "lost": "1,603.99 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260620 OLPC",
+  "date": "20260620",
+  "name": "OLPC",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-06/OLPC_exp.sol",
+  "lost": "1,115,903.66 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260618 JB",
+  "date": "20260618",
+  "name": "JB",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-06/JB_exp.sol",
+  "lost": "49,958.06 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260617 Aztec V1",
+  "date": "20260617",
+  "name": "Aztec V1",
+  "class_ids": [
+   "input_validation_missing",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-06/AztecEscapeHatch_exp.sol",
+  "lost": "$2.2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260617 WHALE",
+  "date": "20260617",
+  "name": "WHALE",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-06/WHALE_exp.sol",
+  "lost": "3,460.41 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260617 LBP",
+  "date": "20260617",
+  "name": "LBP",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": "src/test/2026-06/LBP_exp.sol",
+  "lost": "610.56 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260616 DIP",
+  "date": "20260616",
+  "name": "DIP",
+  "class_ids": [
+   "fee_on_transfer_assumption",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-06/DIP_exp.sol",
+  "lost": "111,097.59 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260615 Thetanuts",
+  "date": "20260615",
+  "name": "Thetanuts",
+  "class_ids": [
+   "derived_structure_desync",
+   "rounding_direction_favor_user"
+  ],
+  "poc": "src/test/2026-06/Thetanuts_exp.sol",
+  "lost": "105471.50 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260614 Aztec Connect",
+  "date": "20260614",
+  "name": "Aztec Connect",
+  "class_ids": [
+   "input_validation_missing",
+   "derived_structure_desync"
+  ],
+  "poc": "src/test/2026-06/AztecConnect_exp.sol",
+  "lost": "$2.19M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260609 TOPBPool",
+  "date": "20260609",
+  "name": "TOPBPool",
+  "class_ids": [
+   "missing_access_control",
+   "composability_assumption"
+  ],
+  "poc": "src/test/2026-06/TOPBPool_exp.sol",
+  "lost": "944.20",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260609 NovaBox",
+  "date": "20260609",
+  "name": "NovaBox",
+  "class_ids": [
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": "src/test/2026-06/NovaBox_exp.sol",
+  "lost": "56.73 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260607 AmbientCrocSwapDex",
+  "date": "20260607",
+  "name": "AmbientCrocSwapDex",
+  "class_ids": [
+   "forced_balance_assumption",
+   "donation_balance_manipulation"
+  ],
+  "poc": "src/test/2026-06/AmbientCrocSwapDex_exp.sol",
+  "lost": "67.85 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260606 BOSS",
+  "date": "20260606",
+  "name": "BOSS",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-06/BOSS_exp.sol",
+  "lost": "10,207.54 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260605 DTXT",
+  "date": "20260605",
+  "name": "DTXT",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-06/DTXT_exp.sol",
+  "lost": "35,041.11 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260605 AISOTHPresale",
+  "date": "20260605",
+  "name": "AISOTHPresale",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-06/AISOTHPresale_exp.sol",
+  "lost": "30,314.76 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260604 BYToken",
+  "date": "20260604",
+  "name": "BYToken",
+  "class_ids": [
+   "missing_access_control",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-06/BYToken_exp.sol",
+  "lost": "$87,402",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260604 ATM Token",
+  "date": "20260604",
+  "name": "ATM Token",
+  "class_ids": [
+   "missing_access_control",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-06/ATM_exp.sol",
+  "lost": "$243,543 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260530 AROS",
+  "date": "20260530",
+  "name": "AROS",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": "src/test/2026-05/AROS_exp.sol",
+  "lost": "$295K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260529 YSDAO",
+  "date": "20260529",
+  "name": "YSDAO",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-05/YSDAO_exp.sol",
+  "lost": "19.49K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260528 LegendaryMoneyMonNft",
+  "date": "20260528",
+  "name": "LegendaryMoneyMonNft",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": "src/test/2026-05/LegendaryMoneyMonNft_exp.sol",
+  "lost": "$85.5K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260528 DxSale",
+  "date": "20260528",
+  "name": "DxSale",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-05/DxSale_exp.sol",
+  "lost": "7.3M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260527 Joe Agent",
+  "date": "20260527",
+  "name": "Joe Agent",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": "src/test/2026-05/JoeAgent_exp.sol",
+  "lost": "$45K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260526 SKP Token",
+  "date": "20260526",
+  "name": "SKP Token",
+  "class_ids": [
+   "missing_access_control",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-05/SKP_exp2.sol",
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260525 SquidRouterModule",
+  "date": "20260525",
+  "name": "SquidRouterModule",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-05/SquidRouterModule_exp.sol",
+  "lost": "0.25",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260525 New Market Trading",
+  "date": "20260525",
+  "name": "New Market Trading",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-05/NewMarketTrading_exp.sol",
+  "lost": "$3.98M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260525 WUSD.fi",
+  "date": "20260525",
+  "name": "WUSD.fi",
+  "class_ids": [
+   "cap_limit_bypass"
+  ],
+  "poc": "src/test/2026-05/WUSD_exp.sol",
+  "lost": "$200K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260521 MureDistribution",
+  "date": "20260521",
+  "name": "MureDistribution",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": "src/test/2026-05/MureDistribution_exp.sol",
+  "lost": "5.45 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260520 MAPProtocol",
+  "date": "20260520",
+  "name": "MAPProtocol",
+  "class_ids": [
+   "missing_access_control",
+   "crosschain_message_verification"
+  ],
+  "poc": "src/test/2026-05/MAPProtocol_exp.sol",
+  "lost": "$180K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260519 ElevateFi",
+  "date": "20260519",
+  "name": "ElevateFi",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-05/ElevateFi_exp.sol",
+  "lost": "16,000 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260518 TesseraSwap",
+  "date": "20260518",
+  "name": "TesseraSwap",
+  "class_ids": [
+   "composability_assumption",
+   "amm_curve_math_error"
+  ],
+  "poc": "src/test/2026-05/TesseraSwap_exp.sol",
+  "lost": "$20K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260517 VerusBridge",
+  "date": "20260517",
+  "name": "VerusBridge",
+  "class_ids": [
+   "crosschain_message_verification",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-05/VerusBridge_exp.sol",
+  "lost": "$11.58M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260517 SEAToken",
+  "date": "20260517",
+  "name": "SEAToken",
+  "class_ids": [
+   "accrued_liabilities_counted_as_assets"
+  ],
+  "poc": "src/test/2026-05/SEAToken_exp.sol",
+  "lost": "$110K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260515 AdsharesBridge",
+  "date": "20260515",
+  "name": "AdsharesBridge",
+  "class_ids": [
+   "crosschain_message_verification",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-05/AdsharesBridge_exp.sol",
+  "lost": "$628K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260512 SQTokenStaking",
+  "date": "20260512",
+  "name": "SQTokenStaking",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-05/SQTokenStaking_exp.sol",
+  "lost": "$346.1K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260511 INKFinance",
+  "date": "20260511",
+  "name": "INKFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-05/INKFinance_exp.sol",
+  "lost": "$140K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260510 Renegade",
+  "date": "20260510",
+  "name": "Renegade",
+  "class_ids": [
+   "unprotected_initializer"
+  ],
+  "poc": "src/test/2026-05/Renegade_exp.sol",
+  "lost": "$209K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260507 TrustedVolumes",
+  "date": "20260507",
+  "name": "TrustedVolumes",
+  "class_ids": [
+   "signature_replay",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-05/TrustedVolumes_exp.sol",
+  "lost": "$5.87M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260505 Ekubo",
+  "date": "20260505",
+  "name": "Ekubo",
+  "class_ids": [
+   "amm_curve_math_error"
+  ],
+  "poc": "src/test/2026-05/Ekubo_exp.sol",
+  "lost": "$1.4M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260501 SharwaMarginTrading",
+  "date": "20260501",
+  "name": "SharwaMarginTrading",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-05/SharwaMarginTrading_exp.sol",
+  "lost": "32.85K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260428 RWAVault",
+  "date": "20260428",
+  "name": "RWAVault",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-04/RWAVault_exp.sol",
+  "lost": "398,655.47 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260428 JUDAO",
+  "date": "20260428",
+  "name": "JUDAO",
+  "class_ids": [
+   "reserve_balance_desync",
+   "amm_curve_math_error"
+  ],
+  "poc": "src/test/2026-04/JUDAO_exp.sol",
+  "lost": "205K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260425 SingularityDynaVault",
+  "date": "20260425",
+  "name": "SingularityDynaVault",
+  "class_ids": [
+   "vault_first_depositor_inflation",
+   "oracle_staleness_validation"
+  ],
+  "poc": "src/test/2026-04/SingularityDynaVault_exp.sol",
+  "lost": "413.13K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260423 GiddyVaultV3",
+  "date": "20260423",
+  "name": "GiddyVaultV3",
+  "class_ids": [
+   "signature_replay",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-04/giddyvaultv3_compound_auth_exp.sol",
+  "lost": "$1.3M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260421 KipseliPropAMM",
+  "date": "20260421",
+  "name": "KipseliPropAMM",
+  "class_ids": [
+   "decimals_mismatch"
+  ],
+  "poc": "src/test/2026-04/KipseliPropAMM_exp.sol",
+  "lost": "0.93",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260420 JuiceboxREVLoans",
+  "date": "20260420",
+  "name": "JuiceboxREVLoans",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": "src/test/2026-04/JuiceboxREVLoans_exp.sol",
+  "lost": "21.77 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260420 ThetanutsVaultShareRounding",
+  "date": "20260420",
+  "name": "ThetanutsVaultShareRounding",
+  "class_ids": [
+   "rounding_direction_favor_user",
+   "vault_first_depositor_inflation"
+  ],
+  "poc": "src/test/2026-04/ThetanutsVaultShareRounding_exp.sol",
+  "lost": "0.15",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260419 AaveRebalancerCreditDelegation",
+  "date": "20260419",
+  "name": "AaveRebalancerCreditDelegation",
+  "class_ids": [
+   "arbitrary_external_call",
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-04/AaveRebalancerCreditDelegation_exp.sol",
+  "lost": "6,999.91",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260415 XLootStaking",
+  "date": "20260415",
+  "name": "XLootStaking",
+  "class_ids": [
+   "state_machine_violation",
+   "derived_structure_desync"
+  ],
+  "poc": "src/test/2026-04/XLootStaking_exp.sol",
+  "lost": "6.21 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260414 MONA LisaVault",
+  "date": "20260414",
+  "name": "MONA LisaVault",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "derived_structure_desync"
+  ],
+  "poc": "src/test/2026-04/MONA_LisaVault_exp.sol",
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260414 Saturn Protocol",
+  "date": "20260414",
+  "name": "Saturn Protocol",
+  "class_ids": [
+   "overflow_unchecked_cast",
+   "precision_loss_ordering"
+  ],
+  "poc": "src/test/2026-04/SaturnProtocol_exp.sol",
+  "lost": "0",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260412 SubQuerySettings",
+  "date": "20260412",
+  "name": "SubQuerySettings",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-04/SubQuerySettings_exp.sol",
+  "lost": "218.07M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260405 PerpPair",
+  "date": "20260405",
+  "name": "PerpPair",
+  "class_ids": [
+   "pnl_funding_accounting",
+   "amm_curve_math_error"
+  ],
+  "poc": "src/test/2026-04/PerpPair_exp.sol",
+  "lost": "165K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260331 WhalebitOracleManipulation",
+  "date": "20260331",
+  "name": "WhalebitOracleManipulation",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-03/WhalebitOracleManipulation_exp.sol",
+  "lost": "824K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260328 VTSwapHook",
+  "date": "20260328",
+  "name": "VTSwapHook",
+  "class_ids": [
+   "amm_curve_math_error"
+  ],
+  "poc": "src/test/2026-03/VTSwapHook_exp.sol",
+  "lost": "4,507,034.03",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260327 EST Token",
+  "date": "20260327",
+  "name": "EST Token",
+  "class_ids": [
+   "reserve_balance_desync",
+   "reflection_token_math"
+  ],
+  "poc": "src/test/2026-03/EST_exp.sol",
+  "lost": "150.2 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260324 XocolatlLiquidator",
+  "date": "20260324",
+  "name": "XocolatlLiquidator",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": "src/test/2026-03/XocolatlLiquidator_exp.sol",
+  "lost": "3.25",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260324 Univ3CollateralToken",
+  "date": "20260324",
+  "name": "Univ3CollateralToken",
+  "class_ids": [
+   "derived_structure_desync",
+   "accrued_liabilities_counted_as_assets"
+  ],
+  "poc": "src/test/2026-03/Univ3CollateralToken_exp.sol",
+  "lost": "57K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260323 BCE",
+  "date": "20260323",
+  "name": "BCE",
+  "class_ids": [
+   "reserve_balance_desync",
+   "reflection_token_math"
+  ],
+  "poc": "src/test/2026-03/bce_exp.sol",
+  "lost": "800,000 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260319 Revamp",
+  "date": "20260319",
+  "name": "Revamp",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "reward_rate_precision_loss"
+  ],
+  "poc": "src/test/2026-03/Revamp_exp.sol",
+  "lost": "2.99 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260317 dTRINITY dLEND",
+  "date": "20260317",
+  "name": "dTRINITY dLEND",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation"
+  ],
+  "poc": "src/test/2026-03/dTRINITYdLEND_exp.sol",
+  "lost": "257K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260316 unverified",
+  "date": "20260316",
+  "name": "unverified",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": "src/test/2026-03/unverified_1304_exp.sol",
+  "lost": "85,730 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260315 Venus THE",
+  "date": "20260315",
+  "name": "Venus THE",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "cap_limit_bypass",
+   "empty_market_exchange_rate"
+  ],
+  "poc": "src/test/2026-03/Venus_THE_exp.sol",
+  "lost": "913,858.263360521396654198",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260315 StakeOnMe",
+  "date": "20260315",
+  "name": "StakeOnMe",
+  "class_ids": [
+   "missing_access_control",
+   "reserve_balance_desync"
+  ],
+  "poc": "src/test/2026-03/unverified_237d_exp.sol",
+  "lost": "0.28 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260310 AlkemiEarn",
+  "date": "20260310",
+  "name": "AlkemiEarn",
+  "class_ids": [
+   "missing_health_check_path",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-03/AlkemiEarn_exp.sol",
+  "lost": "43.45 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260302 Curve LlamaLend",
+  "date": "20260302",
+  "name": "Curve LlamaLend",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "empty_market_exchange_rate"
+  ],
+  "poc": "src/test/2026-03/Curve_LlamaLend_exp.sol",
+  "lost": "240,000 US$",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260222 LAXO Token",
+  "date": "20260222",
+  "name": "LAXO Token",
+  "class_ids": [
+   "reserve_balance_desync",
+   "reflection_token_math"
+  ],
+  "poc": "src/test/2026-02/LAXO_Token_exp.sol",
+  "lost": "137,000 US$",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260216 XDKRecycle",
+  "date": "20260216",
+  "name": "XDKRecycle",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-02/XDKRecycle_exp.sol",
+  "lost": "6.84 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260215 Moonwell",
+  "date": "20260215",
+  "name": "Moonwell",
+  "class_ids": [
+   "oracle_staleness_validation",
+   "decimals_mismatch"
+  ],
+  "poc": "src/test/2026-02/Moonwell_exp.sol",
+  "lost": "1.78M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260120 SynapLogic",
+  "date": "20260120",
+  "name": "SynapLogic",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-01/SynapLogic_exp.sol",
+  "lost": "27.6 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260120 Makina",
+  "date": "20260120",
+  "name": "Makina",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": "src/test/2026-01/makina_exp.sol",
+  "lost": "5.1M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260112 MTToken",
+  "date": "20260112",
+  "name": "MTToken",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": "src/test/2026-01/MTToken_exp.sol",
+  "lost": "37K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260110 FutureSwap",
+  "date": "20260110",
+  "name": "FutureSwap",
+  "class_ids": [
+   "decimals_mismatch"
+  ],
+  "poc": "src/test/2026-01/futureswap_exp.sol",
+  "lost": "433K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260109 Truebit",
+  "date": "20260109",
+  "name": "Truebit",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": "src/test/2026-01/Truebit_exp.sol",
+  "lost": "8540ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20260101 PRXVT",
+  "date": "20260101",
+  "name": "PRXVT",
+  "class_ids": [
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": "src/test/2026-01/PRXVT_exp.sol",
+  "lost": "32.8 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251201 yETH",
+  "date": "20251201",
+  "name": "yETH",
+  "class_ids": [
+   "amm_curve_math_error",
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": "9M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251110 DRLVaultV3",
+  "date": "20251110",
+  "name": "DRLVaultV3",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "100k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251104 Moonwell",
+  "date": "20251104",
+  "name": "Moonwell",
+  "class_ids": [
+   "oracle_staleness_validation"
+  ],
+  "poc": null,
+  "lost": "1M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251103 BalancerV2",
+  "date": "20251103",
+  "name": "BalancerV2",
+  "class_ids": [
+   "amm_curve_math_error",
+   "rounding_direction_favor_user",
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": "120M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251020 SharwaFinance",
+  "date": "20251020",
+  "name": "SharwaFinance",
+  "class_ids": [
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "146,000 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251007 TokenHolder",
+  "date": "20251007",
+  "name": "TokenHolder",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "20 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251004 Abracadabra",
+  "date": "20251004",
+  "name": "Abracadabra",
+  "class_ids": [
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "1.8M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20251004 MIMSpell3",
+  "date": "20251004",
+  "name": "MIMSpell3",
+  "class_ids": [
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "1.7M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250918 NGP",
+  "date": "20250918",
+  "name": "NGP",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "2M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250913 Kame",
+  "date": "20250913",
+  "name": "Kame",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "18167.8 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250831 Hexotic",
+  "date": "20250831",
+  "name": "Hexotic",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "500 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250830 EverValueCoin",
+  "date": "20250830",
+  "name": "EverValueCoin",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "100k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250827 0xf340",
+  "date": "20250827",
+  "name": "0xf340",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "4k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250823 EquilibriaEPendle",
+  "date": "20250823",
+  "name": "EquilibriaEPendle",
+  "class_ids": [
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "62,661.57 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250823 ABCCApp",
+  "date": "20250823",
+  "name": "ABCCApp",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$10.1K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250822 Unverified_6f7a",
+  "date": "20250822",
+  "name": "Unverified_6f7a",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "7,630.46 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250820 MulticallWithXera",
+  "date": "20250820",
+  "name": "MulticallWithXera",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "17k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250820 0x8d2e",
+  "date": "20250820",
+  "name": "0x8d2e",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "40k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250819 PresaleV5",
+  "date": "20250819",
+  "name": "PresaleV5",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "9,769.23 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250817 AutoPooledTradingBot",
+  "date": "20250817",
+  "name": "AutoPooledTradingBot",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "0.15198 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250816 unverified",
+  "date": "20250816",
+  "name": "unverified",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "3,131.11",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250816 d3xai",
+  "date": "20250816",
+  "name": "d3xai",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "190 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250815 SizeFlashLoanLooping",
+  "date": "20250815",
+  "name": "SizeFlashLoanLooping",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "533.05 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250815 PDZ",
+  "date": "20250815",
+  "name": "PDZ",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "3.3 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250815 SizeCredit",
+  "date": "20250815",
+  "name": "SizeCredit",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "19.7k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250813 BeefyZapRouter",
+  "date": "20250813",
+  "name": "BeefyZapRouter",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "6,584.95 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250813 YuliAI",
+  "date": "20250813",
+  "name": "YuliAI",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "78k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250813 coinbase",
+  "date": "20250813",
+  "name": "coinbase",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "300k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250813 Grizzifi",
+  "date": "20250813",
+  "name": "Grizzifi",
+  "class_ids": [
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "61k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250812 BaseBebopSettlement",
+  "date": "20250812",
+  "name": "BaseBebopSettlement",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "3,875.46 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250812 Bebop",
+  "date": "20250812",
+  "name": "Bebop",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "21k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250811 WXC",
+  "date": "20250811",
+  "name": "WXC",
+  "class_ids": [
+   "reflection_token_math",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "37.5 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250808 ArbitrumBaseSwapper",
+  "date": "20250808",
+  "name": "ArbitrumBaseSwapper",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "1,847.33 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250805 MyCoinMaster",
+  "date": "20250805",
+  "name": "MyCoinMaster",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "653.49 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250804 BscInitcodeToken",
+  "date": "20250804",
+  "name": "BscInitcodeToken",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "700.32 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250801 PendleReflector",
+  "date": "20250801",
+  "name": "PendleReflector",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "2304.18 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250729 AnyswapWETHPermit",
+  "date": "20250729",
+  "name": "AnyswapWETHPermit",
+  "class_ids": [
+   "signature_replay",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "200",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250728 SuperRare",
+  "date": "20250728",
+  "name": "SuperRare",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "730K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250728 AvaxBIFKNPair",
+  "date": "20250728",
+  "name": "AvaxBIFKNPair",
+  "class_ids": [
+   "amm_curve_math_error",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "2.4K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250726 Unverified670471",
+  "date": "20250726",
+  "name": "Unverified670471",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$1,818.33",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250726 Unverified6883",
+  "date": "20250726",
+  "name": "Unverified6883",
+  "class_ids": [
+   "input_validation_missing",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$1,006.89",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250726 MulticallWithETH",
+  "date": "20250726",
+  "name": "MulticallWithETH",
+  "class_ids": [
+   "arbitrary_external_call",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "10K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250725 WhereIsMyDragonTreasure",
+  "date": "20250725",
+  "name": "WhereIsMyDragonTreasure",
+  "class_ids": [
+   "input_validation_missing",
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "$47,461.35",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250724 SWAPPStaking",
+  "date": "20250724",
+  "name": "SWAPPStaking",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "reward_rate_precision_loss"
+  ],
+  "poc": null,
+  "lost": "$32,196.28",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250724 EmptySetReserve",
+  "date": "20250724",
+  "name": "EmptySetReserve",
+  "class_ids": [
+   "input_validation_missing",
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$1,509.78",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250721 BoJLeverageMarket",
+  "date": "20250721",
+  "name": "BoJLeverageMarket",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "stale_interest_accrual"
+  ],
+  "poc": null,
+  "lost": "$7,227.59 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250720 Stepp2p",
+  "date": "20250720",
+  "name": "Stepp2p",
+  "class_ids": [
+   "input_validation_missing",
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "43k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250717 unverified",
+  "date": "20250717",
+  "name": "unverified",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "502.42 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250717 WETC",
+  "date": "20250717",
+  "name": "WETC",
+  "class_ids": [
+   "reflection_token_math",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "101k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250716 StrategyLlamaLendConvex",
+  "date": "20250716",
+  "name": "StrategyLlamaLendConvex",
+  "class_ids": [
+   "vault_first_depositor_inflation",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "563.12 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250716 VDS",
+  "date": "20250716",
+  "name": "VDS",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "13k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250713 UPENG",
+  "date": "20250713",
+  "name": "UPENG",
+  "class_ids": [
+   "reserve_balance_desync",
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$1,035.06",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250709 GMX",
+  "date": "20250709",
+  "name": "GMX",
+  "class_ids": [
+   "pnl_funding_accounting",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "41M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250705 ActivePoolScrvUsd",
+  "date": "20250705",
+  "name": "ActivePoolScrvUsd",
+  "class_ids": [
+   "emergency_path_inconsistency"
+  ],
+  "poc": null,
+  "lost": "$4,204.55",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250705 Unverified",
+  "date": "20250705",
+  "name": "Unverified",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$285.7K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250705 RANT",
+  "date": "20250705",
+  "name": "RANT",
+  "class_ids": [
+   "reflection_token_math",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$204K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250702 FPC",
+  "date": "20250702",
+  "name": "FPC",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "4.7M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250702 ActivePoolUrgentRedemption",
+  "date": "20250702",
+  "name": "ActivePoolUrgentRedemption",
+  "class_ids": [
+   "emergency_path_inconsistency"
+  ],
+  "poc": null,
+  "lost": "2,696.49 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250629 Stead",
+  "date": "20250629",
+  "name": "Stead",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "14.5k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250628 InitcodeFactoryFees",
+  "date": "20250628",
+  "name": "InitcodeFactoryFees",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "2,383.25 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250626 ResupplyFi",
+  "date": "20250626",
+  "name": "ResupplyFi",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation",
+   "vault_first_depositor_inflation"
+  ],
+  "poc": null,
+  "lost": "9.6M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250625 Unverified_b5cb",
+  "date": "20250625",
+  "name": "Unverified_b5cb",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "2M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250625 SiloFinance",
+  "date": "20250625",
+  "name": "SiloFinance",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "500,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250623 GradientMakerPool",
+  "date": "20250623",
+  "name": "GradientMakerPool",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "5k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250620 TokenVault",
+  "date": "20250620",
+  "name": "TokenVault",
+  "class_ids": [
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "3,226.51 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250620 HoldSafe",
+  "date": "20250620",
+  "name": "HoldSafe",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "4,824.96 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250620 Gangsterfinance",
+  "date": "20250620",
+  "name": "Gangsterfinance",
+  "class_ids": [
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "16.5k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250619 SinstakeZombie",
+  "date": "20250619",
+  "name": "SinstakeZombie",
+  "class_ids": [
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "705.13 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250619 BasePricePool",
+  "date": "20250619",
+  "name": "BasePricePool",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "802.57 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250619 BankrollStack",
+  "date": "20250619",
+  "name": "BankrollStack",
+  "class_ids": [
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "5k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250619 BankrollNetwork",
+  "date": "20250619",
+  "name": "BankrollNetwork",
+  "class_ids": [
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "24.5 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250618 BankrollStackPlus",
+  "date": "20250618",
+  "name": "BankrollStackPlus",
+  "class_ids": [
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "12,234.48 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250617 MetaPool",
+  "date": "20250617",
+  "name": "MetaPool",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "25k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250615 WaleCoin",
+  "date": "20250615",
+  "name": "WaleCoin",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "918.83 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250615 FixedTokenBSwap",
+  "date": "20250615",
+  "name": "FixedTokenBSwap",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "2.2K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250614 TSAggregatorGeneric",
+  "date": "20250614",
+  "name": "TSAggregatorGeneric",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "1300 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250612 AAVEBoost",
+  "date": "20250612",
+  "name": "AAVEBoost",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "14.8K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250610 Unverified_8490",
+  "date": "20250610",
+  "name": "Unverified_8490",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "48.3K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250609 BitCrown",
+  "date": "20250609",
+  "name": "BitCrown",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "7939.27 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250608 TokenFactory",
+  "date": "20250608",
+  "name": "TokenFactory",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "657.17 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250603 PegaBall",
+  "date": "20250603",
+  "name": "PegaBall",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "1512.85 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250531 DogeAlliance",
+  "date": "20250531",
+  "name": "DogeAlliance",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "990.33 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250528 Corkprotocol",
+  "date": "20250528",
+  "name": "Corkprotocol",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "12M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250528 Unverified_91a1",
+  "date": "20250528",
+  "name": "Unverified_91a1",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "551.22 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250527 UsualMoney",
+  "date": "20250527",
+  "name": "UsualMoney",
+  "class_ids": [
+   "stablecoin_peg_accounting"
+  ],
+  "poc": null,
+  "lost": "43k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250526 YDT",
+  "date": "20250526",
+  "name": "YDT",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "41k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250525 Unverified_0000",
+  "date": "20250525",
+  "name": "Unverified_0000",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "5,658.46 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250525 Dumbo",
+  "date": "20250525",
+  "name": "Dumbo",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "628.45 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250524 RICE",
+  "date": "20250524",
+  "name": "RICE",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$88.1K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250520 IRYSAI",
+  "date": "20250520",
+  "name": "IRYSAI",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "69.6K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250519 BetaPresale",
+  "date": "20250519",
+  "name": "BetaPresale",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1.921686798824852706 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250518 KRC",
+  "date": "20250518",
+  "name": "KRC",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "7k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250516 Bitallx",
+  "date": "20250516",
+  "name": "Bitallx",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "2,029.47 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250514 Unwarp",
+  "date": "20250514",
+  "name": "Unwarp",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "9K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250511 MBUToken",
+  "date": "20250511",
+  "name": "MBUToken",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "2.16 M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250509 Nalakuvara_LotteryTicket50",
+  "date": "20250509",
+  "name": "Nalakuvara_LotteryTicket50",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "105.5K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250506 Crosswise",
+  "date": "20250506",
+  "name": "Crosswise",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "4.16 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250429 FlyLong",
+  "date": "20250429",
+  "name": "FlyLong",
+  "class_ids": [
+   "input_validation_missing",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "1.73 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250428 tcdp",
+  "date": "20250428",
+  "name": "tcdp",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "2.02 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250427 bitdog",
+  "date": "20250427",
+  "name": "bitdog",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "2.10 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250427 multitransferswap",
+  "date": "20250427",
+  "name": "multitransferswap",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "0.34 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250427 AventaRewardClaim",
+  "date": "20250427",
+  "name": "AventaRewardClaim",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "16,019,528",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250426 Lifeprotocol",
+  "date": "20250426",
+  "name": "Lifeprotocol",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "15114 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250426 ImpermaxV3",
+  "date": "20250426",
+  "name": "ImpermaxV3",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "twap_low_liquidity"
+  ],
+  "poc": null,
+  "lost": "62,628.66 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250418 BTNFT",
+  "date": "20250418",
+  "name": "BTNFT",
+  "class_ids": [
+   "missing_access_control",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "19025.9193312786235214 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250416 YVToken",
+  "date": "20250416",
+  "name": "YVToken",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "15261.68240413121964707 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250416 Roar",
+  "date": "20250416",
+  "name": "Roar",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$777k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250411 Unverified 0x6077",
+  "date": "20250411",
+  "name": "Unverified 0x6077",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$62.3K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250408 Laundromat",
+  "date": "20250408",
+  "name": "Laundromat",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "1.5K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250407 AmpKashi",
+  "date": "20250407",
+  "name": "AmpKashi",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$572.31",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250404 AIRWA",
+  "date": "20250404",
+  "name": "AIRWA",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$33.6K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250330 LeverageSIR",
+  "date": "20250330",
+  "name": "LeverageSIR",
+  "class_ids": [
+   "proxy_storage_collision",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "353.8 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250328 Alkimiya_IO",
+  "date": "20250328",
+  "name": "Alkimiya_IO",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "95.5 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250327 YziAI",
+  "date": "20250327",
+  "name": "YziAI",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$239.4K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250320 BBXToken",
+  "date": "20250320",
+  "name": "BBXToken",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "11902 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250318 DCFToken",
+  "date": "20250318",
+  "name": "DCFToken",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "442k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250318 unverified",
+  "date": "20250318",
+  "name": "unverified",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "0.40",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250316 wKeyDAO",
+  "date": "20250316",
+  "name": "wKeyDAO",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "737,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250311 ZeroExSettler",
+  "date": "20250311",
+  "name": "ZeroExSettler",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "3,008 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250311 DUCKVADER",
+  "date": "20250311",
+  "name": "DUCKVADER",
+  "class_ids": [
+   "input_validation_missing",
+   "cap_limit_bypass"
+  ],
+  "poc": null,
+  "lost": "$9.6K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250307 StackMarket",
+  "date": "20250307",
+  "name": "StackMarket",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "0.56",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250307 UNI",
+  "date": "20250307",
+  "name": "UNI",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$14K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250307 SBR Token",
+  "date": "20250307",
+  "name": "SBR Token",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$18.4K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250306 unverified",
+  "date": "20250306",
+  "name": "unverified",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "980.32 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250306 RnsPay",
+  "date": "20250306",
+  "name": "RnsPay",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "1050 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250306 PTM",
+  "date": "20250306",
+  "name": "PTM",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "552.63 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250305 1inch FusionV1 Settlement",
+  "date": "20250305",
+  "name": "1inch FusionV1 Settlement",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "4.5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250304 Pump",
+  "date": "20250304",
+  "name": "Pump",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$6.4K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250227 Venus_ZKSync",
+  "date": "20250227",
+  "name": "Venus_ZKSync",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "empty_market_exchange_rate"
+  ],
+  "poc": null,
+  "lost": "86.72",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250226 HenloKart",
+  "date": "20250226",
+  "name": "HenloKart",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "0.59 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250224 INVISTECH",
+  "date": "20250224",
+  "name": "INVISTECH",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "5.14 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250223 HegicOptions",
+  "date": "20250223",
+  "name": "HegicOptions",
+  "class_ids": [
+   "input_validation_missing",
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "104M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250222 Unverified_35bc",
+  "date": "20250222",
+  "name": "Unverified_35bc",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250221 StepHeroNFTs",
+  "date": "20250221",
+  "name": "StepHeroNFTs",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250215 unverified_d4f1",
+  "date": "20250215",
+  "name": "unverified_d4f1",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "15.2k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250211 FourMeme",
+  "date": "20250211",
+  "name": "FourMeme",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "186k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250211 Scorch",
+  "date": "20250211",
+  "name": "Scorch",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "0.14 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250211 LimitOrderProtocol",
+  "date": "20250211",
+  "name": "LimitOrderProtocol",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "2800000 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250208 Peapods Finance",
+  "date": "20250208",
+  "name": "Peapods Finance",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$3,500",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250208 GMT7",
+  "date": "20250208",
+  "name": "GMT7",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "16.75 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250201 GoldReserve",
+  "date": "20250201",
+  "name": "GoldReserve",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "12.74 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250128 MCAI",
+  "date": "20250128",
+  "name": "MCAI",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "12.03",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250126 AIXBTForcedSwap",
+  "date": "20250126",
+  "name": "AIXBTForcedSwap",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "13,597.36 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250123 ODOS",
+  "date": "20250123",
+  "name": "ODOS",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "50k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250121 Ast",
+  "date": "20250121",
+  "name": "Ast",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "65K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250118 Paribus",
+  "date": "20250118",
+  "name": "Paribus",
+  "class_ids": [
+   "oracle_staleness_validation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "86k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250114 IdolsNFT",
+  "date": "20250114",
+  "name": "IdolsNFT",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "97",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250113 Mosca2",
+  "date": "20250113",
+  "name": "Mosca2",
+  "class_ids": [
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "37.6K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250112 Unilend",
+  "date": "20250112",
+  "name": "Unilend",
+  "class_ids": [
+   "missing_health_check_path",
+   "liquidation_logic_flaw"
+  ],
+  "poc": null,
+  "lost": "60",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250111 RoulettePotV2",
+  "date": "20250111",
+  "name": "RoulettePotV2",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "28K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250110 JPulsepot",
+  "date": "20250110",
+  "name": "JPulsepot",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "21.5K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250108 HORS",
+  "date": "20250108",
+  "name": "HORS",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "14.8 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250108 LPMine",
+  "date": "20250108",
+  "name": "LPMine",
+  "class_ids": [
+   "reward_rate_precision_loss",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "24k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250107 IPC Incorrect burn pairs",
+  "date": "20250107",
+  "name": "IPC Incorrect burn pairs",
+  "class_ids": [
+   "reserve_balance_desync",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250106 Mosca",
+  "date": "20250106",
+  "name": "Mosca",
+  "class_ids": [
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "19K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250104 SorStaking",
+  "date": "20250104",
+  "name": "SorStaking",
+  "class_ids": [
+   "reward_rate_precision_loss"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250104 98Token",
+  "date": "20250104",
+  "name": "98Token",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "28K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20250101 LAURAToken",
+  "date": "20250101",
+  "name": "LAURAToken",
+  "class_ids": [
+   "reserve_balance_desync",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "12.34 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241227 Bizness",
+  "date": "20241227",
+  "name": "Bizness",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "15.7k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241223 Moonhacker",
+  "date": "20241223",
+  "name": "Moonhacker",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "318.9 k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241210 CloberDEX",
+  "date": "20241210",
+  "name": "CloberDEX",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "501K US$",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241203 Pledge",
+  "date": "20241203",
+  "name": "Pledge",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "15K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241126 NFTG",
+  "date": "20241126",
+  "name": "NFTG",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "10k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241123 Ak1111",
+  "date": "20241123",
+  "name": "Ak1111",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "31.5K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241121 Matez",
+  "date": "20241121",
+  "name": "Matez",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "80k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241120 MainnetSettler",
+  "date": "20241120",
+  "name": "MainnetSettler",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$66K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241119 PolterFinance",
+  "date": "20241119",
+  "name": "PolterFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "oracle_staleness_validation"
+  ],
+  "poc": null,
+  "lost": "$7M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241114 vETH",
+  "date": "20241114",
+  "name": "vETH",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "447k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241111 DeltaPrime",
+  "date": "20241111",
+  "name": "DeltaPrime",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$12.9 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241109 X319",
+  "date": "20241109",
+  "name": "X319",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$12.9 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241107 CoW",
+  "date": "20241107",
+  "name": "CoW",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$59 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241107 VRug",
+  "date": "20241107",
+  "name": "VRug",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$8.4 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241029 BUBAI",
+  "date": "20241029",
+  "name": "BUBAI",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$131K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241026 CompoundFork",
+  "date": "20241026",
+  "name": "CompoundFork",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "$1M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241022 Erc20transfer",
+  "date": "20241022",
+  "name": "Erc20transfer",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$14,773.35",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241022 Vista",
+  "date": "20241022",
+  "name": "Vista",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$28,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241013 MorphoBlue",
+  "date": "20241013",
+  "name": "MorphoBlue",
+  "class_ids": [
+   "composability_assumption",
+   "oracle_staleness_validation"
+  ],
+  "poc": null,
+  "lost": "$230,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241011 P719Token",
+  "date": "20241011",
+  "name": "P719Token",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241010 HYDT",
+  "date": "20241010",
+  "name": "HYDT",
+  "class_ids": [
+   "oracle_staleness_validation",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241006 SASHAToken",
+  "date": "20241006",
+  "name": "SASHAToken",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241005 AIZPTToken",
+  "date": "20241005",
+  "name": "AIZPTToken",
+  "class_ids": [
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241002 LavaLending",
+  "date": "20241002",
+  "name": "LavaLending",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "1 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20241001 FireToken",
+  "date": "20241001",
+  "name": "FireToken",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "8.45 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240926 OnyxDAO",
+  "date": "20240926",
+  "name": "OnyxDAO",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "precision_loss_ordering",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "4.1M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240926 Bedrock_DeFi",
+  "date": "20240926",
+  "name": "Bedrock_DeFi",
+  "class_ids": [
+   "stablecoin_peg_accounting"
+  ],
+  "poc": null,
+  "lost": "27.83925883 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240923 Bankroll_Network",
+  "date": "20240923",
+  "name": "Bankroll_Network",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "404 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240923 PestoToken",
+  "date": "20240923",
+  "name": "PestoToken",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "1.4K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240920 Shezmu",
+  "date": "20240920",
+  "name": "Shezmu",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "4.9M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240918 Unverified_766a",
+  "date": "20240918",
+  "name": "Unverified_766a",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "100 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240913 Unverified_5697",
+  "date": "20240913",
+  "name": "Unverified_5697",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "12K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240912 Unverified_03f9",
+  "date": "20240912",
+  "name": "Unverified_03f9",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1.7k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240911 INUMI",
+  "date": "20240911",
+  "name": "INUMI",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "11.7k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240911 INUMI_db27",
+  "date": "20240911",
+  "name": "INUMI_db27",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "4.7k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240911 AIRBTC_exp",
+  "date": "20240911",
+  "name": "AIRBTC_exp",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "6.8k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240910 Caterpillar_Coin_CUT",
+  "date": "20240910",
+  "name": "Caterpillar_Coin_CUT",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "1.4M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240905 Unverified_a89f",
+  "date": "20240905",
+  "name": "Unverified_a89f",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1.5k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240905 PLN",
+  "date": "20240905",
+  "name": "PLN",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "400K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240905 HANAToken",
+  "date": "20240905",
+  "name": "HANAToken",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "283 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240904 Unverified_16d0",
+  "date": "20240904",
+  "name": "Unverified_16d0",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "329 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240903 Penpiexyz_io",
+  "date": "20240903",
+  "name": "Penpiexyz_io",
+  "class_ids": [
+   "classic_reentrancy",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "11,113.6 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240902 Pythia",
+  "date": "20240902",
+  "name": "Pythia",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "21 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240828 Unverified_667d",
+  "date": "20240828",
+  "name": "Unverified_667d",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$10k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240828 AAVE",
+  "date": "20240828",
+  "name": "AAVE",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "52000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240820 Coco",
+  "date": "20240820",
+  "name": "Coco",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "280B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240816 Zenterest",
+  "date": "20240816",
+  "name": "Zenterest",
+  "class_ids": [
+   "oracle_staleness_validation"
+  ],
+  "poc": null,
+  "lost": "21000 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240816 OMPx Contract",
+  "date": "20240816",
+  "name": "OMPx Contract",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "4.37 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240814 YodlRouter",
+  "date": "20240814",
+  "name": "YodlRouter",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "5k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240813 VOW",
+  "date": "20240813",
+  "name": "VOW",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240812 iVest",
+  "date": "20240812",
+  "name": "iVest",
+  "class_ids": [
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "338 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240806 Novax",
+  "date": "20240806",
+  "name": "Novax",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "25K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240801 Convergence",
+  "date": "20240801",
+  "name": "Convergence",
+  "class_ids": [
+   "input_validation_missing",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "200K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240724 Spectra_finance",
+  "date": "20240724",
+  "name": "Spectra_finance",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "73K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240723 MEVbot_0xdd7c",
+  "date": "20240723",
+  "name": "MEVbot_0xdd7c",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "18k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240716 Lifiprotocol",
+  "date": "20240716",
+  "name": "Lifiprotocol",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "10M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240714 Minterest",
+  "date": "20240714",
+  "name": "Minterest",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "427 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240712 DoughFina",
+  "date": "20240712",
+  "name": "DoughFina",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "1.8M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240711 SBT",
+  "date": "20240711",
+  "name": "SBT",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "56K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240711 GAX",
+  "date": "20240711",
+  "name": "GAX",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "50K $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240708 LW",
+  "date": "20240708",
+  "name": "LW",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "7K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240705 DeFiPlaza",
+  "date": "20240705",
+  "name": "DeFiPlaza",
+  "class_ids": [
+   "precision_loss_ordering",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "200K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240703 UnverifiedContr_0x452E25",
+  "date": "20240703",
+  "name": "UnverifiedContr_0x452E25",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "27 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240702 MRP",
+  "date": "20240702",
+  "name": "MRP",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "17 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240627 APEMAGA",
+  "date": "20240627",
+  "name": "APEMAGA",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "9 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240617 Dyson_money",
+  "date": "20240617",
+  "name": "Dyson_money",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "52 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240616 WIFCOIN_ETH",
+  "date": "20240616",
+  "name": "WIFCOIN_ETH",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "3.4 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240611 JokInTheBox",
+  "date": "20240611",
+  "name": "JokInTheBox",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "9.2 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240610 UwULend",
+  "date": "20240610",
+  "name": "UwULend",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "19.3M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240610 Bazaar",
+  "date": "20240610",
+  "name": "Bazaar",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1.4M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240601 VeloCore",
+  "date": "20240601",
+  "name": "VeloCore",
+  "class_ids": [
+   "missing_access_control",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$6.88M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240531 MixedSwapRouter",
+  "date": "20240531",
+  "name": "MixedSwapRouter",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240529 SCROLL",
+  "date": "20240529",
+  "name": "SCROLL",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "76 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240529 MetaDragon",
+  "date": "20240529",
+  "name": "MetaDragon",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$180k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240526 NORMIE",
+  "date": "20240526",
+  "name": "NORMIE",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$490K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240522 Burner",
+  "date": "20240522",
+  "name": "Burner",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "1.7 eth",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240516 TCH",
+  "date": "20240516",
+  "name": "TCH",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "$18K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240514 Sonne Finance",
+  "date": "20240514",
+  "name": "Sonne Finance",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "precision_loss_ordering",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$20M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240514 PredyFinance",
+  "date": "20240514",
+  "name": "PredyFinance",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$464K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240510 GFOX",
+  "date": "20240510",
+  "name": "GFOX",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "330K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240510 TSURU",
+  "date": "20240510",
+  "name": "TSURU",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "140K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240508 GPU",
+  "date": "20240508",
+  "name": "GPU",
+  "class_ids": [
+   "self_transfer_double_count"
+  ],
+  "poc": null,
+  "lost": "32K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240507 SATURN",
+  "date": "20240507",
+  "name": "SATURN",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "15 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240506 OSN",
+  "date": "20240506",
+  "name": "OSN",
+  "class_ids": [
+   "reward_rate_precision_loss"
+  ],
+  "poc": null,
+  "lost": "109K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240430 Yield",
+  "date": "20240430",
+  "name": "Yield",
+  "class_ids": [
+   "input_validation_missing",
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "181K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240430 PikeFinance",
+  "date": "20240430",
+  "name": "PikeFinance",
+  "class_ids": [
+   "unprotected_initializer",
+   "proxy_storage_collision"
+  ],
+  "poc": null,
+  "lost": "1.4M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240427 BNBX",
+  "date": "20240427",
+  "name": "BNBX",
+  "class_ids": [
+   "precision_loss_ordering",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "75 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240425 NGFS",
+  "date": "20240425",
+  "name": "NGFS",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "190K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240424 XBridge",
+  "date": "20240424",
+  "name": "XBridge",
+  "class_ids": [
+   "crosschain_message_verification",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240424 YIEDL",
+  "date": "20240424",
+  "name": "YIEDL",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "150k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240422 Z123",
+  "date": "20240422",
+  "name": "Z123",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "136k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240420 Rico",
+  "date": "20240420",
+  "name": "Rico",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "36K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240419 HedgeyFinance",
+  "date": "20240419",
+  "name": "HedgeyFinance",
+  "class_ids": [
+   "input_validation_missing",
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "48M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240417 UnverifiedContr_0x00C409",
+  "date": "20240417",
+  "name": "UnverifiedContr_0x00C409",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "18 eth",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240416 MARS",
+  "date": "20240416",
+  "name": "MARS",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240415 ChaingeFinance",
+  "date": "20240415",
+  "name": "ChaingeFinance",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "560K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240412 FIL314",
+  "date": "20240412",
+  "name": "FIL314",
+  "class_ids": [
+   "input_validation_missing",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "14 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240412 SumerMoney",
+  "date": "20240412",
+  "name": "SumerMoney",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "350K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240412 GROKD",
+  "date": "20240412",
+  "name": "GROKD",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240410 BigBangSwap",
+  "date": "20240410",
+  "name": "BigBangSwap",
+  "class_ids": [
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240408 SQUID",
+  "date": "20240408",
+  "name": "SQUID",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240404 wsm",
+  "date": "20240404",
+  "name": "wsm",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240401 OpenLeverage",
+  "date": "20240401",
+  "name": "OpenLeverage",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "234K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240329 ETHFIN",
+  "date": "20240329",
+  "name": "ETHFIN",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$1.24K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240329 PrismaFi",
+  "date": "20240329",
+  "name": "PrismaFi",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240328 LavaLending",
+  "date": "20240328",
+  "name": "LavaLending",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "340K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240325 ZongZi",
+  "date": "20240325",
+  "name": "ZongZi",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "223K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240323 CGT",
+  "date": "20240323",
+  "name": "CGT",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "996B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240321 SSS",
+  "date": "20240321",
+  "name": "SSS",
+  "class_ids": [
+   "self_transfer_double_count",
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "4.8M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240320 Paraswap",
+  "date": "20240320",
+  "name": "Paraswap",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "24K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240311 Binemon",
+  "date": "20240311",
+  "name": "Binemon",
+  "class_ids": [
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": "0.2 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240309 Juice",
+  "date": "20240309",
+  "name": "Juice",
+  "class_ids": [
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "54 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240309 UnizenIO",
+  "date": "20240309",
+  "name": "UnizenIO",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240306 ALP",
+  "date": "20240306",
+  "name": "ALP",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "10K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240306 TGBS",
+  "date": "20240306",
+  "name": "TGBS",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "150K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240305 Woofi",
+  "date": "20240305",
+  "name": "Woofi",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "8M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240228 Seneca",
+  "date": "20240228",
+  "name": "Seneca",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "6M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240228 SMOOFSStaking",
+  "date": "20240228",
+  "name": "SMOOFSStaking",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240223 CompoundUni",
+  "date": "20240223",
+  "name": "CompoundUni",
+  "class_ids": [
+   "oracle_staleness_validation",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "439,537 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240223 BlueberryProtocol",
+  "date": "20240223",
+  "name": "BlueberryProtocol",
+  "class_ids": [
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "1,400,000 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240222 SwarmMarkets",
+  "date": "20240222",
+  "name": "SwarmMarkets",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "7k $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240221 DeezNutz 404",
+  "date": "20240221",
+  "name": "DeezNutz 404",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "170k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240220 EGGX",
+  "date": "20240220",
+  "name": "EGGX",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "2 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240219 RuggedArt",
+  "date": "20240219",
+  "name": "RuggedArt",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "10k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240216 ParticleTrade",
+  "date": "20240216",
+  "name": "ParticleTrade",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "50k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240215 DualPools",
+  "date": "20240215",
+  "name": "DualPools",
+  "class_ids": [
+   "precision_loss_ordering",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "42k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240215 Babyloogn",
+  "date": "20240215",
+  "name": "Babyloogn",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "2 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240215 Miner",
+  "date": "20240215",
+  "name": "Miner",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "150k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240213 MINER",
+  "date": "20240213",
+  "name": "MINER",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "3.5 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240211 Game",
+  "date": "20240211",
+  "name": "Game",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "20 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240210 FILX DN404",
+  "date": "20240210",
+  "name": "FILX DN404",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "200K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240208 Pandora",
+  "date": "20240208",
+  "name": "Pandora",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "17K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240205 BurnsDefi",
+  "date": "20240205",
+  "name": "BurnsDefi",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "67K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240202 ADC",
+  "date": "20240202",
+  "name": "ADC",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "20 eth",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240201 AffineDeFi",
+  "date": "20240201",
+  "name": "AffineDeFi",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "88K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240130 MIMSpell",
+  "date": "20240130",
+  "name": "MIMSpell",
+  "class_ids": [
+   "debt_share_rounding",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "6,5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240129 PeapodsFinance",
+  "date": "20240129",
+  "name": "PeapodsFinance",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "1K $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240128 BarleyFinance",
+  "date": "20240128",
+  "name": "BarleyFinance",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "130K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240127 CitadelFinance",
+  "date": "20240127",
+  "name": "CitadelFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "93K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240125 NBLGAME",
+  "date": "20240125",
+  "name": "NBLGAME",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "180K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240122 DAO_SoulMate",
+  "date": "20240122",
+  "name": "DAO_SoulMate",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "319K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240117 BmiZapper",
+  "date": "20240117",
+  "name": "BmiZapper",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "114K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240115 Shell_MEV_0xa898",
+  "date": "20240115",
+  "name": "Shell_MEV_0xa898",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1K $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240112 SocketGateway",
+  "date": "20240112",
+  "name": "SocketGateway",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "3.3M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240112 WiseLending",
+  "date": "20240112",
+  "name": "WiseLending",
+  "class_ids": [
+   "missing_health_check_path",
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "464K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240110 Freedom",
+  "date": "20240110",
+  "name": "Freedom",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "74 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240110 LQDX",
+  "date": "20240110",
+  "name": "LQDX",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240104 Gamma",
+  "date": "20240104",
+  "name": "Gamma",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "6.3M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240102 RadiantCapital",
+  "date": "20240102",
+  "name": "RadiantCapital",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "precision_loss_ordering",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "4,5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20240101 OrbitChain",
+  "date": "20240101",
+  "name": "OrbitChain",
+  "class_ids": [
+   "input_validation_missing",
+   "crosschain_message_verification"
+  ],
+  "poc": null,
+  "lost": "81M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231231 Channels",
+  "date": "20231231",
+  "name": "Channels",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "$4.4K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231230 ChannelsFinance",
+  "date": "20231230",
+  "name": "ChannelsFinance",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "320K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231228 CCV",
+  "date": "20231228",
+  "name": "CCV",
+  "class_ids": [
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": "3.2K $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231228 DominoTT",
+  "date": "20231228",
+  "name": "DominoTT",
+  "class_ids": [
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": "5 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231225 Telcoin",
+  "date": "20231225",
+  "name": "Telcoin",
+  "class_ids": [
+   "proxy_storage_collision"
+  ],
+  "poc": null,
+  "lost": "1,24M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231222 PineProtocol",
+  "date": "20231222",
+  "name": "PineProtocol",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "90k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231220 TransitFinance",
+  "date": "20231220",
+  "name": "TransitFinance",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "110k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231217 Bob",
+  "date": "20231217",
+  "name": "Bob",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "3B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231217 FloorProtocol",
+  "date": "20231217",
+  "name": "FloorProtocol",
+  "class_ids": [
+   "state_machine_violation",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$1,6M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231216 GoodDollar",
+  "date": "20231216",
+  "name": "GoodDollar",
+  "class_ids": [
+   "input_validation_missing",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231216 KEST",
+  "date": "20231216",
+  "name": "KEST",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$2.3K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231216 NFTTrader",
+  "date": "20231216",
+  "name": "NFTTrader",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$3M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231214 PHIL",
+  "date": "20231214",
+  "name": "PHIL",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$2 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231213 HYPR",
+  "date": "20231213",
+  "name": "HYPR",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$200k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231211 GoodCompound",
+  "date": "20231211",
+  "name": "GoodCompound",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$13K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231209 BCT",
+  "date": "20231209",
+  "name": "BCT",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "10.2B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231206 TIME",
+  "date": "20231206",
+  "name": "TIME",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "84.59 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231206 ElephantStatus",
+  "date": "20231206",
+  "name": "ElephantStatus",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$165k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231205 MAMO",
+  "date": "20231205",
+  "name": "MAMO",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$3.3K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231202 bZxProtocol",
+  "date": "20231202",
+  "name": "bZxProtocol",
+  "class_ids": [
+   "vault_first_depositor_inflation",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "$208k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231130 EEE",
+  "date": "20231130",
+  "name": "EEE",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$22.8K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231130 CAROLProtocol",
+  "date": "20231130",
+  "name": "CAROLProtocol",
+  "class_ids": [
+   "read_only_reentrancy",
+   "classic_reentrancy",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$53k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231129 Burntbubba",
+  "date": "20231129",
+  "name": "Burntbubba",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$3K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231129 AIS",
+  "date": "20231129",
+  "name": "AIS",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$61k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231128 FiberRouter",
+  "date": "20231128",
+  "name": "FiberRouter",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "18 eth",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231125 MetaLend",
+  "date": "20231125",
+  "name": "MetaLend",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$4K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231122 KyberSwap",
+  "date": "20231122",
+  "name": "KyberSwap",
+  "class_ids": [
+   "amm_curve_math_error",
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": "$48M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231117 Token8633_9419",
+  "date": "20231117",
+  "name": "Token8633_9419",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$52K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231115 EHX",
+  "date": "20231115",
+  "name": "EHX",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231115 LinkDAO",
+  "date": "20231115",
+  "name": "LinkDAO",
+  "class_ids": [
+   "amm_curve_math_error",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$30K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231114 OKC Project",
+  "date": "20231114",
+  "name": "OKC Project",
+  "class_ids": [
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "$6268",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231112 MEVBot_0x8c2d",
+  "date": "20231112",
+  "name": "MEVBot_0x8c2d",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$365K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231112 MEVBot_0xa247",
+  "date": "20231112",
+  "name": "MEVBot_0xa247",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$150K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231111 MahaLend",
+  "date": "20231111",
+  "name": "MahaLend",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$20 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231110 Raft_fi",
+  "date": "20231110",
+  "name": "Raft_fi",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user",
+   "debt_share_rounding"
+  ],
+  "poc": null,
+  "lost": "$3.2 M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231110 grok",
+  "date": "20231110",
+  "name": "grok",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "26 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231107 MEVbot",
+  "date": "20231107",
+  "name": "MEVbot",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231106 TrustPad",
+  "date": "20231106",
+  "name": "TrustPad",
+  "class_ids": [
+   "input_validation_missing",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$155K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231106 KR",
+  "date": "20231106",
+  "name": "KR",
+  "class_ids": [
+   "precision_loss_ordering"
+  ],
+  "poc": null,
+  "lost": "$15K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231106 TheStandard_io",
+  "date": "20231106",
+  "name": "TheStandard_io",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$290K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231102 BRAND",
+  "date": "20231102",
+  "name": "BRAND",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "23 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231102 3913Token",
+  "date": "20231102",
+  "name": "3913Token",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$31354 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231101 OnyxProtocol",
+  "date": "20231101",
+  "name": "OnyxProtocol",
+  "class_ids": [
+   "precision_loss_ordering",
+   "empty_market_exchange_rate",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231031 UniBotRouter",
+  "date": "20231031",
+  "name": "UniBotRouter",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$83,944 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231030 LaEeb",
+  "date": "20231030",
+  "name": "LaEeb",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "1.8 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231028 AstridProtocol",
+  "date": "20231028",
+  "name": "AstridProtocol",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$127ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231024 MaestroRouter2",
+  "date": "20231024",
+  "name": "MaestroRouter2",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$280ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231022 OpenLeverage",
+  "date": "20231022",
+  "name": "OpenLeverage",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$8K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231019 kTAF",
+  "date": "20231019",
+  "name": "kTAF",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "$8K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231018 Hopelend",
+  "date": "20231018",
+  "name": "Hopelend",
+  "class_ids": [
+   "precision_loss_ordering",
+   "empty_market_exchange_rate",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$825K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231018 MicDao",
+  "date": "20231018",
+  "name": "MicDao",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$13K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231013 BelugaDex",
+  "date": "20231013",
+  "name": "BelugaDex",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$175K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231013 WiseLending",
+  "date": "20231013",
+  "name": "WiseLending",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user",
+   "empty_market_exchange_rate"
+  ],
+  "poc": null,
+  "lost": "$260K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231012 Platypus",
+  "date": "20231012",
+  "name": "Platypus",
+  "class_ids": [
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "$2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231011 BH",
+  "date": "20231011",
+  "name": "BH",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$1.27M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231008 ZS",
+  "date": "20231008",
+  "name": "ZS",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$14K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231008 pSeudoEth",
+  "date": "20231008",
+  "name": "pSeudoEth",
+  "class_ids": [
+   "reserve_balance_desync",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "$2.3K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231007 StarsArena",
+  "date": "20231007",
+  "name": "StarsArena",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$3M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20231005 DePayRouter",
+  "date": "20231005",
+  "name": "DePayRouter",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230930 FireBirdPair",
+  "date": "20230930",
+  "name": "FireBirdPair",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$3.2K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230929 DEXRouter",
+  "date": "20230929",
+  "name": "DEXRouter",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$4K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230926 XSDWETHpool",
+  "date": "20230926",
+  "name": "XSDWETHpool",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$56.9B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230924 KubSplit",
+  "date": "20230924",
+  "name": "KubSplit",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$78K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230921 CEXISWAP",
+  "date": "20230921",
+  "name": "CEXISWAP",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$30K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230916 uniclyNFT",
+  "date": "20230916",
+  "name": "uniclyNFT",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "1",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230911 0x0DEX",
+  "date": "20230911",
+  "name": "0x0DEX",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$61K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230909 BFCToken",
+  "date": "20230909",
+  "name": "BFCToken",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$38K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230908 APIG",
+  "date": "20230908",
+  "name": "APIG",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$169K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230907 HCT",
+  "date": "20230907",
+  "name": "HCT",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$30.5B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230905 QuantumWN",
+  "date": "20230905",
+  "name": "QuantumWN",
+  "class_ids": [
+   "rebasing_token_assumption"
+  ],
+  "poc": null,
+  "lost": "$0.5 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230905 JumpFarm",
+  "date": "20230905",
+  "name": "JumpFarm",
+  "class_ids": [
+   "rebasing_token_assumption"
+  ],
+  "poc": null,
+  "lost": "$2.4ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230905 HeavensGate",
+  "date": "20230905",
+  "name": "HeavensGate",
+  "class_ids": [
+   "rebasing_token_assumption"
+  ],
+  "poc": null,
+  "lost": "$8ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230905 FloorDAO",
+  "date": "20230905",
+  "name": "FloorDAO",
+  "class_ids": [
+   "rebasing_token_assumption"
+  ],
+  "poc": null,
+  "lost": "$40ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230902 DAppSocial",
+  "date": "20230902",
+  "name": "DAppSocial",
+  "class_ids": [
+   "accrued_liabilities_counted_as_assets"
+  ],
+  "poc": null,
+  "lost": "$16K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230829 EAC",
+  "date": "20230829",
+  "name": "EAC",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$29B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230827 Balancer",
+  "date": "20230827",
+  "name": "Balancer",
+  "class_ids": [
+   "precision_loss_ordering",
+   "rounding_direction_favor_user",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230826 SVT",
+  "date": "20230826",
+  "name": "SVT",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "$400K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230824 GSS",
+  "date": "20230824",
+  "name": "GSS",
+  "class_ids": [
+   "reserve_balance_desync",
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$25K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230821 EHIVE",
+  "date": "20230821",
+  "name": "EHIVE",
+  "class_ids": [
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "$15K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230819 BTC20",
+  "date": "20230819",
+  "name": "BTC20",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$18ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230818 ExactlyProtocol",
+  "date": "20230818",
+  "name": "ExactlyProtocol",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$7M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230814 ZunamiProtocol",
+  "date": "20230814",
+  "name": "ZunamiProtocol",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "$2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230809 EarningFram",
+  "date": "20230809",
+  "name": "EarningFram",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$286k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230802 CurveBurner",
+  "date": "20230802",
+  "name": "CurveBurner",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$36K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230802 Uwerx",
+  "date": "20230802",
+  "name": "Uwerx",
+  "class_ids": [
+   "input_validation_missing",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$176ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230801 NeutraFinance",
+  "date": "20230801",
+  "name": "NeutraFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$23ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230801 LeetSwap",
+  "date": "20230801",
+  "name": "LeetSwap",
+  "class_ids": [
+   "missing_access_control",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$630K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230731 GYMNET",
+  "date": "20230731",
+  "name": "GYMNET",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230730 Curve",
+  "date": "20230730",
+  "name": "Curve",
+  "class_ids": [
+   "classic_reentrancy",
+   "proxy_storage_collision"
+  ],
+  "poc": null,
+  "lost": "$41M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230726 Carson",
+  "date": "20230726",
+  "name": "Carson",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$150K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230724 Palmswap",
+  "date": "20230724",
+  "name": "Palmswap",
+  "class_ids": [
+   "stablecoin_peg_accounting",
+   "pnl_funding_accounting"
+  ],
+  "poc": null,
+  "lost": "$900K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230723 MintoFinance",
+  "date": "20230723",
+  "name": "MintoFinance",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "$9K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230722 Conic Finance 02",
+  "date": "20230722",
+  "name": "Conic Finance 02",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$934K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230721 Conic Finance",
+  "date": "20230721",
+  "name": "Conic Finance",
+  "class_ids": [
+   "read_only_reentrancy",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$3.25M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230720 FFIST",
+  "date": "20230720",
+  "name": "FFIST",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$110k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230718 BNO",
+  "date": "20230718",
+  "name": "BNO",
+  "class_ids": [
+   "emergency_path_inconsistency"
+  ],
+  "poc": null,
+  "lost": "$505K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230717 NewFi",
+  "date": "20230717",
+  "name": "NewFi",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$31K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230715 USDTStakingContract28",
+  "date": "20230715",
+  "name": "USDTStakingContract28",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "20999 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230712 Platypus",
+  "date": "20230712",
+  "name": "Platypus",
+  "class_ids": [
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "$51K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230711 RodeoFinance",
+  "date": "20230711",
+  "name": "RodeoFinance",
+  "class_ids": [
+   "twap_low_liquidity"
+  ],
+  "poc": null,
+  "lost": "$888k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230711 Libertify",
+  "date": "20230711",
+  "name": "Libertify",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$452k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230710 ArcadiaFi",
+  "date": "20230710",
+  "name": "ArcadiaFi",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$400k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230708 CIVNFT",
+  "date": "20230708",
+  "name": "CIVNFT",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$180k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230708 Civfund",
+  "date": "20230708",
+  "name": "Civfund",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$165k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230707 LUSD",
+  "date": "20230707",
+  "name": "LUSD",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "9464USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230704 BambooIA",
+  "date": "20230704",
+  "name": "BambooIA",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "200B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230704 BaoCommunity",
+  "date": "20230704",
+  "name": "BaoCommunity",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$46k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230703 AzukiDAO",
+  "date": "20230703",
+  "name": "AzukiDAO",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "$69k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230630 Biswap",
+  "date": "20230630",
+  "name": "Biswap",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$72k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230628 Themis",
+  "date": "20230628",
+  "name": "Themis",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$370k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230621 BabyDogeCoin02",
+  "date": "20230621",
+  "name": "BabyDogeCoin02",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "441 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230621 BUNN",
+  "date": "20230621",
+  "name": "BUNN",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "52B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230620 MIMSpell",
+  "date": "20230620",
+  "name": "MIMSpell",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$17k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230618 ARA",
+  "date": "20230618",
+  "name": "ARA",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$125k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230617 MidasCapitalXYZ",
+  "date": "20230617",
+  "name": "MidasCapitalXYZ",
+  "class_ids": [
+   "precision_loss_ordering",
+   "empty_market_exchange_rate"
+  ],
+  "poc": null,
+  "lost": "$600K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230615 CFC",
+  "date": "20230615",
+  "name": "CFC",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$16k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230615 DEPUSDT_LEVUSDC",
+  "date": "20230615",
+  "name": "DEPUSDT_LEVUSDC",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$105k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230612 Sturdy Finance",
+  "date": "20230612",
+  "name": "Sturdy Finance",
+  "class_ids": [
+   "read_only_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$800k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230611 SellToken04",
+  "date": "20230611",
+  "name": "SellToken04",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$109k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230607 CompounderFinance",
+  "date": "20230607",
+  "name": "CompounderFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$27,174",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230606 VINU",
+  "date": "20230606",
+  "name": "VINU",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$6k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230606 UN",
+  "date": "20230606",
+  "name": "UN",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$26k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230601 DDCoin",
+  "date": "20230601",
+  "name": "DDCoin",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$300k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230601 Cellframenet",
+  "date": "20230601",
+  "name": "Cellframenet",
+  "class_ids": [
+   "amm_curve_math_error",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$76k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230531 ERC20TokenBank",
+  "date": "20230531",
+  "name": "ERC20TokenBank",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$111k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230529 Jimbo",
+  "date": "20230529",
+  "name": "Jimbo",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$8M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230529 BabyDogeCoin",
+  "date": "20230529",
+  "name": "BabyDogeCoin",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "$135k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230529 FAPEN",
+  "date": "20230529",
+  "name": "FAPEN",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$600",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230529 NOON (NO)",
+  "date": "20230529",
+  "name": "NOON (NO)",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$2K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230525 GPT Token",
+  "date": "20230525",
+  "name": "GPT Token",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$42k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230524 Local Trade LCT",
+  "date": "20230524",
+  "name": "Local Trade LCT",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "384 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230524 CS Token",
+  "date": "20230524",
+  "name": "CS Token",
+  "class_ids": [
+   "derived_structure_desync",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "714K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230523 LFI Token",
+  "date": "20230523",
+  "name": "LFI Token",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "36K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230514 landNFT",
+  "date": "20230514",
+  "name": "landNFT",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "149,616 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230514 SellToken03",
+  "date": "20230514",
+  "name": "SellToken03",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230513 Bitpaidio",
+  "date": "20230513",
+  "name": "Bitpaidio",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$30K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230513 SellToken02",
+  "date": "20230513",
+  "name": "SellToken02",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$197k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230512 LW",
+  "date": "20230512",
+  "name": "LW",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$50k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230511 SellToken01",
+  "date": "20230511",
+  "name": "SellToken01",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$95k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230510 SNK",
+  "date": "20230510",
+  "name": "SNK",
+  "class_ids": [
+   "reward_rate_precision_loss",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "$197k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230509 MCC",
+  "date": "20230509",
+  "name": "MCC",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$10 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230509 HODL",
+  "date": "20230509",
+  "name": "HODL",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$2.3 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230506 Melo",
+  "date": "20230506",
+  "name": "Melo",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$90k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230505 DEI",
+  "date": "20230505",
+  "name": "DEI",
+  "class_ids": [
+   "input_validation_missing",
+   "self_transfer_double_count"
+  ],
+  "poc": null,
+  "lost": "5.4M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230503 NeverFall",
+  "date": "20230503",
+  "name": "NeverFall",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "74K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230502 Level",
+  "date": "20230502",
+  "name": "Level",
+  "class_ids": [
+   "input_validation_missing",
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "$1M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230428 0vix",
+  "date": "20230428",
+  "name": "0vix",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$2M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230427 Silo finance",
+  "date": "20230427",
+  "name": "Silo finance",
+  "class_ids": [
+   "liquidation_logic_flaw",
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230424 Axioma",
+  "date": "20230424",
+  "name": "Axioma",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "21 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230419 OLIFE",
+  "date": "20230419",
+  "name": "OLIFE",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "32 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230416 Swapos V2",
+  "date": "20230416",
+  "name": "Swapos V2",
+  "class_ids": [
+   "amm_curve_math_error",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$468k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230415 HundredFinance",
+  "date": "20230415",
+  "name": "HundredFinance",
+  "class_ids": [
+   "empty_market_exchange_rate",
+   "donation_balance_manipulation",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$7M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230413 yearnFinance",
+  "date": "20230413",
+  "name": "yearnFinance",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$11.6M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230411 Paribus",
+  "date": "20230411",
+  "name": "Paribus",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$100k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230409 SushiSwap",
+  "date": "20230409",
+  "name": "SushiSwap",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230405 Sentiment",
+  "date": "20230405",
+  "name": "Sentiment",
+  "class_ids": [
+   "read_only_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$1M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230402 Allbridge",
+  "date": "20230402",
+  "name": "Allbridge",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$550k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230328 SafeMoon Hack",
+  "date": "20230328",
+  "name": "SafeMoon Hack",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$8.9M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230322 - BIGFI",
+  "date": "20230322",
+  "name": "- BIGFI",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$30k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230317 - ParaSpace NFT",
+  "date": "20230317",
+  "name": "- ParaSpace NFT",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230315 - Poolz",
+  "date": "20230315",
+  "name": "- Poolz",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "$390K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230313 - EulerFinance",
+  "date": "20230313",
+  "name": "- EulerFinance",
+  "class_ids": [
+   "missing_health_check_path",
+   "liquidation_logic_flaw"
+  ],
+  "poc": null,
+  "lost": "$200M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230308 - DKP",
+  "date": "20230308",
+  "name": "- DKP",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$80K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230307 - Phoenix",
+  "date": "20230307",
+  "name": "- Phoenix",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$100k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230227 - LaunchZone",
+  "date": "20230227",
+  "name": "- LaunchZone",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$320,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230227 - swapX",
+  "date": "20230227",
+  "name": "- swapX",
+  "class_ids": [
+   "missing_access_control",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$1M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230224 - EFVault",
+  "date": "20230224",
+  "name": "- EFVault",
+  "class_ids": [
+   "proxy_storage_collision"
+  ],
+  "poc": null,
+  "lost": "$5.1M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230218 - RevertFinance",
+  "date": "20230218",
+  "name": "- RevertFinance",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$30k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230217 - Dexible",
+  "date": "20230217",
+  "name": "- Dexible",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$1.5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230217 - Platypusdefi",
+  "date": "20230217",
+  "name": "- Platypusdefi",
+  "class_ids": [
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "$8.5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230210 - Sheep",
+  "date": "20230210",
+  "name": "- Sheep",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$3K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230210 - dForce",
+  "date": "20230210",
+  "name": "- dForce",
+  "class_ids": [
+   "read_only_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$3.65M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230207 - CowSwap",
+  "date": "20230207",
+  "name": "- CowSwap",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$120k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230206 - FDP",
+  "date": "20230206",
+  "name": "- FDP",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "16 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230203 - Spherax USDs",
+  "date": "20230203",
+  "name": "- Spherax USDs",
+  "class_ids": [
+   "forced_balance_assumption",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": "309k USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230203 - Orion Protocol",
+  "date": "20230203",
+  "name": "- Orion Protocol",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$3M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230202 - BonqDAO",
+  "date": "20230202",
+  "name": "- BonqDAO",
+  "class_ids": [
+   "twap_low_liquidity",
+   "spot_price_oracle_manipulation",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230130 - BEVO",
+  "date": "20230130",
+  "name": "- BEVO",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "144 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230126 - TINU",
+  "date": "20230126",
+  "name": "- TINU",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "22 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230119 - SHOCO",
+  "date": "20230119",
+  "name": "- SHOCO",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "4ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230117 - OmniEstate",
+  "date": "20230117",
+  "name": "- OmniEstate",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$70k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230116 - MidasCapital",
+  "date": "20230116",
+  "name": "- MidasCapital",
+  "class_ids": [
+   "read_only_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$650k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230111 - UFDao",
+  "date": "20230111",
+  "name": "- UFDao",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$90k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20230111 - RoeFinance",
+  "date": "20230111",
+  "name": "- RoeFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "stale_interest_accrual"
+  ],
+  "poc": null,
+  "lost": "$80k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221230 - DFS",
+  "date": "20221230",
+  "name": "- DFS",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$1450",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221229 - JAY",
+  "date": "20221229",
+  "name": "- JAY",
+  "class_ids": [
+   "input_validation_missing",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "15.32 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221225 - Rubic",
+  "date": "20221225",
+  "name": "- Rubic",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$1.5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221223 - Defrost",
+  "date": "20221223",
+  "name": "- Defrost",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$170k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221214 - Nmbplatform",
+  "date": "20221214",
+  "name": "- Nmbplatform",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "76k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221214 - FPR",
+  "date": "20221214",
+  "name": "- FPR",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$29k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221213 - ElasticSwap",
+  "date": "20221213",
+  "name": "- ElasticSwap",
+  "class_ids": [
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$845k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221212 - BGLD (Deflationary token)",
+  "date": "20221212",
+  "name": "- BGLD (Deflationary token)",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "$18k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221211 - Lodestar",
+  "date": "20221211",
+  "name": "- Lodestar",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$4M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221211 - MEVbot_0x28d9",
+  "date": "20221211",
+  "name": "- MEVbot_0x28d9",
+  "class_ids": [
+   "input_validation_missing",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$2k $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221210 - MU&MUG",
+  "date": "20221210",
+  "name": "- MU&MUG",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$57k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221210 - TIFIToken",
+  "date": "20221210",
+  "name": "- TIFIToken",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "87 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221209 - NOVAToken",
+  "date": "20221209",
+  "name": "- NOVAToken",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "330 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221207 - AES (Deflationary token)",
+  "date": "20221207",
+  "name": "- AES (Deflationary token)",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$60k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221205 - BBOX",
+  "date": "20221205",
+  "name": "- BBOX",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "12k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221202 - OverNight",
+  "date": "20221202",
+  "name": "- OverNight",
+  "class_ids": [
+   "composability_assumption",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "170k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221201 - APC",
+  "date": "20221201",
+  "name": "- APC",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$6k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221129 - MBC & ZZSH",
+  "date": "20221129",
+  "name": "- MBC & ZZSH",
+  "class_ids": [
+   "missing_access_control",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221129 - SEAMAN",
+  "date": "20221129",
+  "name": "- SEAMAN",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221123 - NUM",
+  "date": "20221123",
+  "name": "- NUM",
+  "class_ids": [
+   "composability_assumption",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221122 - AUR",
+  "date": "20221122",
+  "name": "- AUR",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$13k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221121 - sDAO",
+  "date": "20221121",
+  "name": "- sDAO",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "reward_rate_precision_loss"
+  ],
+  "poc": null,
+  "lost": "$13k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221119 - AnnexFinance",
+  "date": "20221119",
+  "name": "- AnnexFinance",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$3k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221118 - Polynomial",
+  "date": "20221118",
+  "name": "- Polynomial",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "1.4K USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221117 - UEarnPool",
+  "date": "20221117",
+  "name": "- UEarnPool",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$24k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221116 - SheepFarm",
+  "date": "20221116",
+  "name": "- SheepFarm",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "1B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221110 - DFXFinance",
+  "date": "20221110",
+  "name": "- DFXFinance",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$4M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221109 BrahTOPG",
+  "date": "20221109",
+  "name": "BrahTOPG",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$89k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221108 MEV_0ad8",
+  "date": "20221108",
+  "name": "MEV_0ad8",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$282k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221108 Kashi",
+  "date": "20221108",
+  "name": "Kashi",
+  "class_ids": [
+   "stale_interest_accrual",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$110k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221107 MooCAKECTX",
+  "date": "20221107",
+  "name": "MooCAKECTX",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$140k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221105 BDEX",
+  "date": "20221105",
+  "name": "BDEX",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "16WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221027 VTF Token",
+  "date": "20221027",
+  "name": "VTF Token",
+  "class_ids": [
+   "reward_rate_precision_loss"
+  ],
+  "poc": null,
+  "lost": "$50k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221027 Team Finance",
+  "date": "20221027",
+  "name": "Team Finance",
+  "class_ids": [
+   "input_validation_missing",
+   "emergency_path_inconsistency"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221026 N00d Token",
+  "date": "20221026",
+  "name": "N00d Token",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221025 ULME",
+  "date": "20221025",
+  "name": "ULME",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221024 Market",
+  "date": "20221024",
+  "name": "Market",
+  "class_ids": [
+   "read_only_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$220k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221024 MulticallWithoutCheck",
+  "date": "20221024",
+  "name": "MulticallWithoutCheck",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221021 OlympusDAO",
+  "date": "20221021",
+  "name": "OlympusDAO",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221020 HEALTH",
+  "date": "20221020",
+  "name": "HEALTH",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221020 BEGO",
+  "date": "20221020",
+  "name": "BEGO",
+  "class_ids": [
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221018 HPAY",
+  "date": "20221018",
+  "name": "HPAY",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "115 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221018 PLTD",
+  "date": "20221018",
+  "name": "PLTD",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221017 Uerii Token",
+  "date": "20221017",
+  "name": "Uerii Token",
+  "class_ids": [
+   "missing_access_control",
+   "unprotected_initializer"
+  ],
+  "poc": null,
+  "lost": "$2.4 k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221014 INUKO",
+  "date": "20221014",
+  "name": "INUKO",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$50k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221014 EFLeverVault",
+  "date": "20221014",
+  "name": "EFLeverVault",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "750 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221014 MEVBOTa47b",
+  "date": "20221014",
+  "name": "MEVBOTa47b",
+  "class_ids": [
+   "arbitrary_external_call",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "187.75",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221012 ATK",
+  "date": "20221012",
+  "name": "ATK",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "127K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221011 Rabby Wallet SwapRouter",
+  "date": "20221011",
+  "name": "Rabby Wallet SwapRouter",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "200,000 US$",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221011 Templedao",
+  "date": "20221011",
+  "name": "Templedao",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$2.3 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221010 Carrot",
+  "date": "20221010",
+  "name": "Carrot",
+  "class_ids": [
+   "arbitrary_external_call",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "31,318 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221009 Xave Finance",
+  "date": "20221009",
+  "name": "Xave Finance",
+  "class_ids": [
+   "missing_access_control",
+   "flashloan_governance"
+  ],
+  "poc": null,
+  "lost": "100,000,000,000,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221006 RES-Token",
+  "date": "20221006",
+  "name": "RES-Token",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221002 Transit Swap",
+  "date": "20221002",
+  "name": "Transit Swap",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221001 BabySwap",
+  "date": "20221001",
+  "name": "BabySwap",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221001 RL Token",
+  "date": "20221001",
+  "name": "RL Token",
+  "class_ids": [
+   "reward_rate_precision_loss",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20221001 Thunder Brawl",
+  "date": "20221001",
+  "name": "Thunder Brawl",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220928 BXH",
+  "date": "20220928",
+  "name": "BXH",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$40,305",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220928 MEVBOT",
+  "date": "20220928",
+  "name": "MEVBOT",
+  "class_ids": [
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$1,469,700",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220923 RADT-DAO",
+  "date": "20220923",
+  "name": "RADT-DAO",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "94,304 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220913 MevBot private tx",
+  "date": "20220913",
+  "name": "MevBot private tx",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$140 K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220909 DPC",
+  "date": "20220909",
+  "name": "DPC",
+  "class_ids": [
+   "reward_rate_precision_loss"
+  ],
+  "poc": null,
+  "lost": "$103,755",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220908 YYDS",
+  "date": "20220908",
+  "name": "YYDS",
+  "class_ids": [
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "742,286.27 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220908 Ragnarok Online Invasion",
+  "date": "20220908",
+  "name": "Ragnarok Online Invasion",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "157.98 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220908 NewFreeDAO",
+  "date": "20220908",
+  "name": "NewFreeDAO",
+  "class_ids": [
+   "composability_assumption",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "1M US$",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220906 NXUSD",
+  "date": "20220906",
+  "name": "NXUSD",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220905 ZoomproFinance",
+  "date": "20220905",
+  "name": "ZoomproFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "61,160 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220902 ShadowFi",
+  "date": "20220902",
+  "name": "ShadowFi",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1,078 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220902 Bad Guys by RPF",
+  "date": "20220902",
+  "name": "Bad Guys by RPF",
+  "class_ids": [
+   "input_validation_missing",
+   "cap_limit_bypass"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220828 DDC",
+  "date": "20220828",
+  "name": "DDC",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220816 Circle",
+  "date": "20220816",
+  "name": "Circle",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$151.6K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220813 Circle",
+  "date": "20220813",
+  "name": "Circle",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$50.5K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220810 XSTABLE Protocol",
+  "date": "20220810",
+  "name": "XSTABLE Protocol",
+  "class_ids": [
+   "input_validation_missing",
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220809 ANCH",
+  "date": "20220809",
+  "name": "ANCH",
+  "class_ids": [
+   "reserve_balance_desync",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220807 EGD Finance",
+  "date": "20220807",
+  "name": "EGD Finance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reward_debt_checkpoint_missing"
+  ],
+  "poc": null,
+  "lost": "36,044 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220804 EtnProduct",
+  "date": "20220804",
+  "name": "EtnProduct",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "3074 USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220803 Qixi",
+  "date": "20220803",
+  "name": "Qixi",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "6.08 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220802 Nomad Bridge",
+  "date": "20220802",
+  "name": "Nomad Bridge",
+  "class_ids": [
+   "crosschain_message_verification",
+   "merkle_claim_flaws",
+   "unprotected_initializer"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220801 Reaper Farm",
+  "date": "20220801",
+  "name": "Reaper Farm",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220725 LPC",
+  "date": "20220725",
+  "name": "LPC",
+  "class_ids": [
+   "self_transfer_double_count"
+  ],
+  "poc": null,
+  "lost": "178 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220723 Audius",
+  "date": "20220723",
+  "name": "Audius",
+  "class_ids": [
+   "proxy_storage_collision",
+   "unprotected_initializer"
+  ],
+  "poc": null,
+  "lost": "704 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220713 SpaceGodzilla",
+  "date": "20220713",
+  "name": "SpaceGodzilla",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "25,378 BUSD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220710 Omni NFT",
+  "date": "20220710",
+  "name": "Omni NFT",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$1.4M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220706 FlippazOne NFT",
+  "date": "20220706",
+  "name": "FlippazOne NFT",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220701 Quixotic",
+  "date": "20220701",
+  "name": "Quixotic",
+  "class_ids": [
+   "signature_replay",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$100K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220626 XCarnival",
+  "date": "20220626",
+  "name": "XCarnival",
+  "class_ids": [
+   "missing_health_check_path",
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "3087 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220618 SNOOD",
+  "date": "20220618",
+  "name": "SNOOD",
+  "class_ids": [
+   "reflection_token_math"
+  ],
+  "poc": null,
+  "lost": "104 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220616 InverseFinance",
+  "date": "20220616",
+  "name": "InverseFinance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "twap_low_liquidity"
+  ],
+  "poc": null,
+  "lost": "53.2445",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220608 GYMNetwork",
+  "date": "20220608",
+  "name": "GYMNetwork",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$2.1 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220608 Optimism",
+  "date": "20220608",
+  "name": "Optimism",
+  "class_ids": [
+   "state_machine_violation",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "20 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220606 Discover",
+  "date": "20220606",
+  "name": "Discover",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "49 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220529 NOVO Protocol",
+  "date": "20220529",
+  "name": "NOVO Protocol",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "279 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220524 HackDao",
+  "date": "20220524",
+  "name": "HackDao",
+  "class_ids": [
+   "reserve_balance_desync",
+   "donation_balance_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220517 ApeCoin (APE)",
+  "date": "20220517",
+  "name": "ApeCoin (APE)",
+  "class_ids": [
+   "flashloan_governance",
+   "snapshot_timing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$1.1 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220508 Fortress Loans",
+  "date": "20220508",
+  "name": "Fortress Loans",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "1,048.1 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220430 Saddle Finance",
+  "date": "20220430",
+  "name": "Saddle Finance",
+  "class_ids": [
+   "amm_curve_math_error",
+   "rounding_direction_favor_user"
+  ],
+  "poc": null,
+  "lost": "$10 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220430 Rari CapitalFei Protocol",
+  "date": "20220430",
+  "name": "Rari CapitalFei Protocol",
+  "class_ids": [
+   "classic_reentrancy",
+   "missing_health_check_path"
+  ],
+  "poc": null,
+  "lost": "$80 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220428 DEUS DAO",
+  "date": "20220428",
+  "name": "DEUS DAO",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$13 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220424 Wiener DOGE",
+  "date": "20220424",
+  "name": "Wiener DOGE",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "78 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220423 Akutar NFT",
+  "date": "20220423",
+  "name": "Akutar NFT",
+  "class_ids": [
+   "griefing_dust_blocking",
+   "unbounded_loop_dos",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "34M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220421 Zeed Finance",
+  "date": "20220421",
+  "name": "Zeed Finance",
+  "class_ids": [
+   "input_validation_missing",
+   "accrued_liabilities_counted_as_assets"
+  ],
+  "poc": null,
+  "lost": "$1 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220416 BeanstalkFarms",
+  "date": "20220416",
+  "name": "BeanstalkFarms",
+  "class_ids": [
+   "flashloan_governance"
+  ],
+  "poc": null,
+  "lost": "$182 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220415 Rikkei Finance",
+  "date": "20220415",
+  "name": "Rikkei Finance",
+  "class_ids": [
+   "missing_access_control",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$1.1 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220412 ElephantMoney",
+  "date": "20220412",
+  "name": "ElephantMoney",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "stablecoin_peg_accounting"
+  ],
+  "poc": null,
+  "lost": "$11.2 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220411 Creat Future",
+  "date": "20220411",
+  "name": "Creat Future",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "$1.9 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220409 GYMNetwork",
+  "date": "20220409",
+  "name": "GYMNetwork",
+  "class_ids": [
+   "input_validation_missing",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "1,327 WBNB",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220329 Ronin Network",
+  "date": "20220329",
+  "name": "Ronin Network",
+  "class_ids": [
+   "crosschain_message_verification"
+  ],
+  "poc": null,
+  "lost": "$624 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220327 Revest Finance",
+  "date": "20220327",
+  "name": "Revest Finance",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy",
+   "state_machine_violation"
+  ],
+  "poc": null,
+  "lost": "$11.2 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220326 Auctus",
+  "date": "20220326",
+  "name": "Auctus",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$726 k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220322 CompoundTUSDSweepTokenBypass",
+  "date": "20220322",
+  "name": "CompoundTUSDSweepTokenBypass",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220321 OneRing Finance",
+  "date": "20220321",
+  "name": "OneRing Finance",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$1.45 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220320 Li.Fi",
+  "date": "20220320",
+  "name": "Li.Fi",
+  "class_ids": [
+   "arbitrary_external_call",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$570K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220320 Umbrella Network",
+  "date": "20220320",
+  "name": "Umbrella Network",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220315 Agave Finance",
+  "date": "20220315",
+  "name": "Agave Finance",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$1.5 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220313 Hundred Finance",
+  "date": "20220313",
+  "name": "Hundred Finance",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$1.7 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220313 Paraluni",
+  "date": "20220313",
+  "name": "Paraluni",
+  "class_ids": [
+   "classic_reentrancy",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$1.7 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220309 Fantasm Finance",
+  "date": "20220309",
+  "name": "Fantasm Finance",
+  "class_ids": [
+   "stablecoin_peg_accounting"
+  ],
+  "poc": null,
+  "lost": "$2.6 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220305 Bacon Protocol",
+  "date": "20220305",
+  "name": "Bacon Protocol",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$1 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220303 TreasureDAO",
+  "date": "20220303",
+  "name": "TreasureDAO",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$1 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220214 BuildFinance",
+  "date": "20220214",
+  "name": "BuildFinance",
+  "class_ids": [
+   "flashloan_governance"
+  ],
+  "poc": null,
+  "lost": "$470k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220208 Sandbox LAND",
+  "date": "20220208",
+  "name": "Sandbox LAND",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220206 Meter",
+  "date": "20220206",
+  "name": "Meter",
+  "class_ids": [
+   "crosschain_message_verification",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$4.3 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220204 TecraSpace",
+  "date": "20220204",
+  "name": "TecraSpace",
+  "class_ids": [
+   "missing_access_control",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "63k $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220128 Qubit Finance",
+  "date": "20220128",
+  "name": "Qubit Finance",
+  "class_ids": [
+   "crosschain_message_verification",
+   "unchecked_transfer_return",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$80 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20220118 Multichain (Anyswap)",
+  "date": "20220118",
+  "name": "Multichain (Anyswap)",
+  "class_ids": [
+   "input_validation_missing",
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "$1.4 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20211221 Visor Finance",
+  "date": "20211221",
+  "name": "Visor Finance",
+  "class_ids": [
+   "classic_reentrancy",
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": "$8.2 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20211218 Grim Finance",
+  "date": "20211218",
+  "name": "Grim Finance",
+  "class_ids": [
+   "classic_reentrancy",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$30 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20211214 Nerve Bridge",
+  "date": "20211214",
+  "name": "Nerve Bridge",
+  "class_ids": [
+   "amm_curve_math_error",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "900 B",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20211130 MonoX Finance",
+  "date": "20211130",
+  "name": "MonoX Finance",
+  "class_ids": [
+   "self_transfer_double_count",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$31 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20211123 Ploutoz",
+  "date": "20211123",
+  "name": "Ploutoz",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "365K",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20211027 CreamFinance",
+  "date": "20211027",
+  "name": "CreamFinance",
+  "class_ids": [
+   "donation_balance_manipulation",
+   "spot_price_oracle_manipulation",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$130M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20211015 Indexed Finance",
+  "date": "20211015",
+  "name": "Indexed Finance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$16M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210916 SushiSwap Miso",
+  "date": "20210916",
+  "name": "SushiSwap Miso",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210915 Nimbus Platform",
+  "date": "20210915",
+  "name": "Nimbus Platform",
+  "class_ids": [
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "1.45 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210915 NowSwap Platform",
+  "date": "20210915",
+  "name": "NowSwap Platform",
+  "class_ids": [
+   "amm_curve_math_error",
+   "fee_on_transfer_assumption"
+  ],
+  "poc": null,
+  "lost": "158.28",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210912 ZABU Finance",
+  "date": "20210912",
+  "name": "ZABU Finance",
+  "class_ids": [
+   "fee_on_transfer_assumption"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210903 DAO Maker",
+  "date": "20210903",
+  "name": "DAO Maker",
+  "class_ids": [
+   "missing_access_control",
+   "unprotected_initializer"
+  ],
+  "poc": null,
+  "lost": "$4 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210830 Cream Finance",
+  "date": "20210830",
+  "name": "Cream Finance",
+  "class_ids": [
+   "classic_reentrancy",
+   "callback_token_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$18 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210817 XSURGE",
+  "date": "20210817",
+  "name": "XSURGE",
+  "class_ids": [
+   "classic_reentrancy",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "$5 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210811 Poly Network",
+  "date": "20210811",
+  "name": "Poly Network",
+  "class_ids": [
+   "crosschain_message_verification",
+   "arbitrary_external_call",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$611 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210804 WaultFinace",
+  "date": "20210804",
+  "name": "WaultFinace",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "390 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210804 Popsicle",
+  "date": "20210804",
+  "name": "Popsicle",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "self_transfer_double_count"
+  ],
+  "poc": null,
+  "lost": "20M USD",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210728 Levyathan Finance",
+  "date": "20210728",
+  "name": "Levyathan Finance",
+  "class_ids": [
+   "emergency_path_inconsistency",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$1.5 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210710 Chainswap",
+  "date": "20210710",
+  "name": "Chainswap",
+  "class_ids": [
+   "crosschain_message_verification",
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "$4.4 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210702 Chainswap",
+  "date": "20210702",
+  "name": "Chainswap",
+  "class_ids": [
+   "crosschain_message_verification",
+   "signature_replay"
+  ],
+  "poc": null,
+  "lost": "$.8 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210628 SafeDollar",
+  "date": "20210628",
+  "name": "SafeDollar",
+  "class_ids": [
+   "fee_on_transfer_assumption"
+  ],
+  "poc": null,
+  "lost": "$.2 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210625 xWin Finance",
+  "date": "20210625",
+  "name": "xWin Finance",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "$300k",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210622 Eleven Finance",
+  "date": "20210622",
+  "name": "Eleven Finance",
+  "class_ids": [
+   "emergency_path_inconsistency"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210607 88mph NFT",
+  "date": "20210607",
+  "name": "88mph NFT",
+  "class_ids": [
+   "unprotected_initializer",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210603 PancakeHunny",
+  "date": "20210603",
+  "name": "PancakeHunny",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "reward_rate_precision_loss"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210527 JulSwap",
+  "date": "20210527",
+  "name": "JulSwap",
+  "class_ids": [
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "1.5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210527 BurgerSwap",
+  "date": "20210527",
+  "name": "BurgerSwap",
+  "class_ids": [
+   "classic_reentrancy",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210519 PancakeBunny",
+  "date": "20210519",
+  "name": "PancakeBunny",
+  "class_ids": [
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210516 bEarn",
+  "date": "20210516",
+  "name": "bEarn",
+  "class_ids": [
+   "input_validation_missing",
+   "composability_assumption"
+  ],
+  "poc": null,
+  "lost": "11M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210509 RariCapital",
+  "date": "20210509",
+  "name": "RariCapital",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210508 Value Defi",
+  "date": "20210508",
+  "name": "Value Defi",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210502 Spartan",
+  "date": "20210502",
+  "name": "Spartan",
+  "class_ids": [
+   "amm_curve_math_error",
+   "lp_mint_rounding"
+  ],
+  "poc": null,
+  "lost": "$30.5M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210428 Uranium",
+  "date": "20210428",
+  "name": "Uranium",
+  "class_ids": [
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$50 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210308 DODO",
+  "date": "20210308",
+  "name": "DODO",
+  "class_ids": [
+   "input_validation_missing",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": "$700,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210305 Paid Network",
+  "date": "20210305",
+  "name": "Paid Network",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "$3 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210204 Yearn YDai",
+  "date": "20210204",
+  "name": "Yearn YDai",
+  "class_ids": [
+   "missing_slippage_deadline",
+   "spot_price_oracle_manipulation"
+  ],
+  "poc": null,
+  "lost": "11 M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20210125 Sushi Badger Digg",
+  "date": "20210125",
+  "name": "Sushi Badger Digg",
+  "class_ids": [
+   "missing_slippage_deadline"
+  ],
+  "poc": null,
+  "lost": "81.68 ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20201229 Cover Protocol",
+  "date": "20201229",
+  "name": "Cover Protocol",
+  "class_ids": [
+   "reward_debt_checkpoint_missing",
+   "derived_structure_desync"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20201121 Pickle Finance",
+  "date": "20201121",
+  "name": "Pickle Finance",
+  "class_ids": [
+   "input_validation_missing",
+   "arbitrary_external_call"
+  ],
+  "poc": null,
+  "lost": "$20 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20201026 Harvest Finance",
+  "date": "20201026",
+  "name": "Harvest Finance",
+  "class_ids": [
+   "spot_price_oracle_manipulation",
+   "amm_curve_math_error"
+  ],
+  "poc": null,
+  "lost": "$33.8 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20200912 bzx",
+  "date": "20200912",
+  "name": "bzx",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20200804 Opyn Protocol",
+  "date": "20200804",
+  "name": "Opyn Protocol",
+  "class_ids": [
+   "input_validation_missing"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20200628 Balancer Protocol",
+  "date": "20200628",
+  "name": "Balancer Protocol",
+  "class_ids": [
+   "fee_on_transfer_assumption",
+   "reserve_balance_desync"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20200618 Bancor Protocol",
+  "date": "20200618",
+  "name": "Bancor Protocol",
+  "class_ids": [
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": null,
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20200419 LendfMe",
+  "date": "20200419",
+  "name": "LendfMe",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$25,000,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20200418 UniSwapV1",
+  "date": "20200418",
+  "name": "UniSwapV1",
+  "class_ids": [
+   "callback_token_reentrancy",
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "$220,000",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20181007 SpankChain",
+  "date": "20181007",
+  "name": "SpankChain",
+  "class_ids": [
+   "classic_reentrancy"
+  ],
+  "poc": null,
+  "lost": "155 $",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20180424 SmartMesh",
+  "date": "20180424",
+  "name": "SmartMesh",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "140M",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20180422 Beauty Chain",
+  "date": "20180422",
+  "name": "Beauty Chain",
+  "class_ids": [
+   "overflow_unchecked_cast"
+  ],
+  "poc": null,
+  "lost": "$900 m",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20171106 Parity",
+  "date": "20171106",
+  "name": "Parity",
+  "class_ids": [
+   "unprotected_initializer",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "514k ETH",
+  "source": "DeFiHackLabs"
+ },
+ {
+  "key": "20170719 Parity Multisig",
+  "date": "20170719",
+  "name": "Parity Multisig",
+  "class_ids": [
+   "unprotected_initializer",
+   "missing_access_control"
+  ],
+  "poc": null,
+  "lost": "153,037 ETH",
+  "source": "DeFiHackLabs"
+ }
+]

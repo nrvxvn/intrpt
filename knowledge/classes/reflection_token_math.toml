@@ -1,0 +1,27 @@
+id = "reflection_token_math"
+title = "Reflection / dual-space token math"
+status = "active"
+owasp = [
+    "SC07",
+    "SC09",
+]
+swc = []
+protocol_types = [
+    "token",
+    "amm",
+]
+capabilities = [
+    "extreme_values",
+    "flash_capital",
+]
+root_cause = "Tokens that keep balances in a scaled space (r-space/t-space) mix the two spaces in burn/transfer/exclude paths, letting holders collapse supply or pool balances."
+invariants = [
+    "totalSupply equals sum of balances",
+    "a holder cannot reduce another address's balance",
+]
+hunting_hints = [
+    "_rOwned/_tOwned, reflection rate, excluded accounts",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

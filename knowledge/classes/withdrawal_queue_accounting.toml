@@ -1,0 +1,31 @@
+id = "withdrawal_queue_accounting"
+title = "Withdrawal queue / epoch accounting errors"
+status = "active"
+owasp = [
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "vault",
+    "staking",
+    "lending",
+]
+capabilities = [
+    "time_warp",
+    "multi_actor",
+    "routine_admin",
+]
+root_cause = "Requests locked at one price but paid at another, double claims, requests counted in both pending and active supply, or epoch finalization skipping requests."
+invariants = [
+    "each withdrawal request is paid exactly once",
+    "assets reserved for finalized requests are not used for anything else",
+    "locked shares + circulating shares == total supply",
+]
+hunting_hints = [
+    "requestWithdraw/redeem/claim with epoch ids",
+    "status flags per epoch",
+    "share burn timing vs price snapshot",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

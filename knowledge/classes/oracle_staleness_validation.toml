@@ -1,0 +1,29 @@
+id = "oracle_staleness_validation"
+title = "Oracle answer not validated"
+status = "active"
+owasp = [
+    "SC03",
+    "SC05",
+]
+swc = []
+protocol_types = [
+    "lending",
+    "derivatives",
+    "stablecoin",
+    "vault",
+]
+capabilities = [
+    "oracle_move",
+    "time_warp",
+]
+root_cause = "Chainlink-style answers used without checking staleness, zero/negative values, min/max answer bounds, round completeness or L2 sequencer uptime."
+invariants = [
+    "the protocol never values assets with a price older than its heartbeat or <= 0",
+]
+hunting_hints = [
+    "latestRoundData without updatedAt check",
+    "answer cast to uint without sign check",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

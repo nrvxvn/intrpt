@@ -1,0 +1,28 @@
+id = "self_transfer_double_count"
+title = "Self-transfer or aliasing double counting"
+status = "active"
+owasp = [
+    "SC05",
+    "SC02",
+]
+swc = []
+protocol_types = [
+    "token",
+    "staking",
+    "rewards",
+    "nft",
+]
+capabilities = [
+    "multi_actor",
+]
+root_cause = "Transfers where sender == receiver (or two aliases of the same position) read balances before writing both sides, creating tokens or rewards."
+invariants = [
+    "totalSupply equals sum of balances after self-transfers",
+    "self-transfer does not change any balance or reward",
+]
+hunting_hints = [
+    "cached balances fromBal/toBal written in sequence",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

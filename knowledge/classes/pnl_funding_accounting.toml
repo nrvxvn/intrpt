@@ -1,0 +1,28 @@
+id = "pnl_funding_accounting"
+title = "PnL / funding / margin accounting error"
+status = "active"
+owasp = [
+    "SC02",
+    "SC07",
+]
+swc = []
+protocol_types = [
+    "derivatives",
+]
+capabilities = [
+    "oracle_move",
+    "time_warp",
+    "multi_actor",
+]
+root_cause = "Funding, fees or PnL settled with wrong sign, stale index or rounding, letting traders withdraw more than the pool can pay or avoid losses."
+invariants = [
+    "sum of trader claims + LP claims <= collateral held",
+    "closing a position at the entry price returns collateral minus fees",
+]
+hunting_hints = [
+    "position open/close paths",
+    "funding index updates",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

@@ -1,0 +1,24 @@
+id = "compiler_bug_miscompilation"
+title = "Compiler bug breaks security primitive"
+status = "active"
+owasp = []
+swc = []
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "reentrant_receiver",
+]
+root_cause = "A defect in the language compiler (e.g. faulty reentrancy-lock slot allocation) makes a protection such as a reentrancy guard ineffective even though the source code looks correct."
+invariants = [
+    "Security primitives such as reentrancy guards compile to effective, consistent storage locks across all functions",
+    "Compiler version used must not have known bugs affecting guards",
+]
+hunting_hints = [
+    "Check compiler version against known bug lists",
+    "Verify reentrancy lock slots are shared across functions in compiled output",
+]
+sources = [
+    "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/README.md",
+]
+proposed_from = "20230730 Curve"

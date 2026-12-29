@@ -1,0 +1,26 @@
+id = "unprotected_initializer"
+title = "Unprotected or repeatable initializer"
+status = "active"
+owasp = [
+    "SC10",
+    "SC01",
+]
+swc = []
+protocol_types = [
+    "any",
+]
+capabilities = [
+    "multi_actor",
+]
+root_cause = "initialize() callable by anyone, more than once, or on the implementation contract; constructor logic in upgradeable contracts."
+invariants = [
+    "initializer can run only once and only before use",
+    "implementation contracts are initialized or disabled",
+]
+hunting_hints = [
+    "initialize without initializer modifier",
+    "_disableInitializers missing",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]

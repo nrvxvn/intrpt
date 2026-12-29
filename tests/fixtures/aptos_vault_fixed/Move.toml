@@ -1,0 +1,9 @@
+[package]
+name = "vault"
+version = "0.0.1"
+
+[addresses]
+vault_addr = "0x100"
+
+[dependencies]
+AptosFramework = { git = "https://github.com/aptos-labs/aptos-framework.git", rev = "4f0d278f806da6d7006f98f43a66f774f07e4d37", subdir = "aptos-framework" }

@@ -1,0 +1,29 @@
+id = "snapshot_timing"
+title = "Snapshot taken at the current block"
+status = "active"
+owasp = [
+    "SC02",
+    "SC04",
+]
+swc = []
+protocol_types = [
+    "governance",
+    "rewards",
+    "staking",
+]
+capabilities = [
+    "same_block",
+    "flash_capital",
+]
+root_cause = "Rewards, commissions or votes for a closed period are weighted by balances read at the current block, so a same-block deposit counts toward the past period."
+invariants = [
+    "weights for a closed period cannot change after it closes",
+    "deposits after a period ends do not increase rewards for that period",
+]
+hunting_hints = [
+    "balanceOfAt(block.number)",
+    "period end = current block",
+]
+sources = [
+    "https://owasp.org/www-project-smart-contract-top-10/",
+]
