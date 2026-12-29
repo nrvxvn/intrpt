@@ -30,7 +30,7 @@ STATUS_STYLE = {
     "candidate": "yellow", "verified": "bold red", "dismissed": "dim", "no_hit": "dim", "unconfirmed": "yellow",
     "error": "magenta", "stopped": "magenta", "fixed": "green",
 }  # fmt: skip
-SEVERITY_STYLE = {"critical": "bold white on red", "high": "bold red", "medium": "yellow", "low": "cyan", "informational": "dim"}
+SEVERITY_STYLE = {"critical": "bold white on dark_red", "high": "bold red", "medium": "yellow", "low": "cyan", "informational": "dim"}
 
 # (pattern of a progress message, symbol, style). The engine logs plain strings; this is the only place that styles them.
 _RULES = [
