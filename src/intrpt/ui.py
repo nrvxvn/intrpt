@@ -19,7 +19,7 @@ _spinner = None
 _progress = {"n": 0, "total": 0, "id": "", "turn": 0, "turns": 0}  # driven by log(), rendered into the spinner line
 
 _HYP_RE = re.compile(r"hypothesis (\d+)/(\d+): (\S+)")
-_TURN_RE = re.compile(r"^(?:\S+ )?attempt (\d+)/(\d+): ")
+_TURN_RE = re.compile(r"^(?:\S+ )*attempt (\d+)/(\d+): ")
 
 
 def _bar(n: int, total: int, width: int = 16) -> Text:
@@ -30,11 +30,11 @@ STATUS_STYLE = {
     "candidate": "yellow", "verified": "bold red", "dismissed": "dim", "no_hit": "dim", "unconfirmed": "yellow",
     "error": "magenta", "stopped": "magenta", "fixed": "green",
 }  # fmt: skip
-SEVERITY_STYLE = {"critical": "bold white on dark_red", "high": "bold red", "medium": "yellow", "low": "cyan", "informational": "dim"}
+SEVERITY_STYLE = {"critical": "bold bright_red", "high": "red", "medium": "yellow", "low": "blue", "informational": "dim"}
 
 # (pattern of a progress message, symbol, style). The engine logs plain strings; this is the only place that styles them.
 _RULES = [
-    (r"^audit: hypothesis ", "▶", "bold cyan"),
+    (r"^audit: hypothesis ", "▶", "bold magenta"),
     (r"^audit: plan", "◇", "blue"),
     (r"test passed", "✔", "bold green"),
     (r"test failed|rejected|refused", "✖", "red"),
@@ -64,14 +64,14 @@ def say(msg: str = "", style: str = "") -> None:
 
 def header(command: str, target: str, **facts: object) -> None:
     out.print()
-    out.print(Text.assemble(("▌ ", "bold cyan"), ("intrpt ", "bold cyan"), (command, "bold"), "  ", (clean(target, 80), "bold white")))
+    out.print(Text.assemble(("▌ ", "bold magenta"), ("intrpt ", "bold cyan"), (command, "bold"), "  ", (clean(target, 80), "bold white")))
     for k, v in facts.items():
         out.print(Text.assemble((f"  {k.replace('_', ' '):<12}", "dim"), clean(v)), soft_wrap=True)
 
 
 def step(title: str) -> None:
     out.print()
-    out.print(Text(f" ▸ {title}", style="bold blue"))
+    out.print(Text(f"  {title}", style="bold blue"))
 
 
 def ok(msg: str) -> None:
@@ -89,7 +89,7 @@ def info(label: str, value: object, style: str = "") -> None:
 def error(msg: str, hint: str = "") -> None:
     err.print(Text.assemble(("error: ", "bold red"), block(msg)), soft_wrap=True)
     if hint:
-        err.print(Text.assemble(("\nNext step: ", "bold"), (block(hint), "cyan")), soft_wrap=True)
+        err.print(Text.assemble(("\nNext step: ", "bold"), block(hint)), soft_wrap=True)
 
 
 def log(msg: object) -> None:
@@ -160,12 +160,12 @@ def saved(paths: list) -> None:
     out.print()
     out.print(Text("  Saved files:", style="bold"))
     for p in paths:
-        out.print(Text(f"  {p}", style="cyan"), soft_wrap=True)
+        out.print(Text(f"  {p}"), soft_wrap=True)
 
 
 def next_step(*cmds: str) -> None:
     out.print()
-    out.print(Text.assemble(("  Next step: ", "bold"), ("\n             ".join(cmds), "cyan")), soft_wrap=True)
+    out.print(Text.assemble(("  Next step: ", "bold"), "\n             ".join(cmds)), soft_wrap=True)
 
 
 def summary(title: str, lines: list[Text], style: str) -> None:

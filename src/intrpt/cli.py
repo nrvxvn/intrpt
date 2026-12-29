@@ -357,7 +357,7 @@ def status():
         sp = sum(ws.spent(s).values())
         total += sp
         state = ws.local_status(s) or "new"
-        table.add_row(ui.cell(s, "bold"), ui.cell(state, "red" if "verified" in state else ""), ui.cell(f"${sp:.2f}" if sp else "-"), ui.cell(ws.next_action(s), "cyan"))
+        table.add_row(ui.cell(s, "bold"), ui.cell(state, "red" if "verified" in state else ""), ui.cell(f"${sp:.2f}" if sp else "-"), ui.cell(ws.next_action(s), "dim"))
     ui.out.print(table)
     ui.say(f"{len(slugs)} targets in {ws.HOME}; total spend ${total:.2f}.", "dim")
     ui.next_step("run the command in the last column", "intrpt scan <reference>   (new target)")
