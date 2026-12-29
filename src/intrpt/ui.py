@@ -71,7 +71,7 @@ def header(command: str, target: str, **facts: object) -> None:
 
 def step(title: str) -> None:
     out.print()
-    out.print(Text(f"▌ {title}", style="bold blue"))
+    out.print(Text(f" ▸ {title}", style="bold blue"))
 
 
 def ok(msg: str) -> None:
