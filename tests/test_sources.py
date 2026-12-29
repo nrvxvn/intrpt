@@ -192,9 +192,38 @@ def test_rm_all_deletes_every_target_and_reaps_each_one_s_containers(home, monke
     workspace.save_meta("b", {"slug": "b"})
     killed = []
     monkeypatch.setattr(sandbox, "cleanup", lambda name: killed.append(name))
+    monkeypatch.setattr(sandbox, "cleanup_all", lambda keep: 0)
     assert run(app, ["rm", "--all", "--yes"]).exit_code == 0
     assert sorted(killed) == ["a", "b"]
     assert not workspace.tdir("a").exists() and not workspace.tdir("b").exists()
+
+
+def test_rm_all_deletes_half_fetched_folders_and_skips_busy_ones(home, monkeypatch):
+    from intrpt import sandbox
+
+    (workspace.tdir("half") / "repo").mkdir(parents=True)
+    (workspace.HOME / ".tmp").mkdir()
+    workspace.save_meta("busy", {"slug": "busy"})
+    monkeypatch.setattr(sandbox, "cleanup", lambda name: None)
+    kept = []
+    monkeypatch.setattr(sandbox, "cleanup_all", lambda keep: kept.append(keep) or 0)
+    with workspace.lock("busy"):
+        assert run(app, ["rm", "--all", "--yes"]).exit_code == 0
+    assert kept == [{"busy"}] and not workspace.tdir("half").exists()
+    assert workspace.tdir("busy").exists() and (workspace.HOME / ".tmp").exists()
+
+
+def test_poc_and_a_failed_fetch_leave_no_folder_behind(home, monkeypatch):
+    def boom(*a, **k):
+        with pytest.raises(workspace.TargetBusy), workspace.lock("proj"):
+            pass
+        raise RuntimeError("download failed")
+
+    (home.parent / "proj").mkdir()
+    monkeypatch.setattr(sources, "fetch", boom)
+    assert run(app, ["fetch", str(home.parent / "proj")]).exit_code == 1
+    assert run(app, ["poc", "ghost"]).exit_code == 1
+    assert not workspace.tdir("proj").exists() and not workspace.tdir("ghost").exists()
 
 
 def test_rm_without_a_name_or_all_fails_clearly(home):

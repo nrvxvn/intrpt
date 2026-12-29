@@ -128,6 +128,13 @@ def local_slugs() -> list[str]:
     return sorted(p.parent.name for p in HOME.glob("*/target.json")) if HOME.is_dir() else []
 
 
+def all_dirs() -> list[str]:
+    """Every target folder, `target.json` or not: an interrupted `fetch` leaves one `status` cannot show."""
+    if not HOME.is_dir():
+        return []
+    return sorted(p.name for p in HOME.iterdir() if p.is_dir() and not p.is_symlink() and re.fullmatch(r"[a-z0-9][a-z0-9._-]*", p.name))
+
+
 def spent(slug: str) -> dict:
     p = tdir(slug) / "spend.json"
     return json.loads(p.read_text()) if p.exists() else {}

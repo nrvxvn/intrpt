@@ -106,7 +106,7 @@ Files in `poc/`: `<id>.t.sol`, `<id>.independent.t.sol` (+ `<id>.independent.jud
 
 ## `status`, `usage`, `rm` and `purge`
 
-`status`: one line per target in `work/` with state, spend and next command. `usage --hours 24`: LLM calls, tokens and cost. `rm <name>`: delete a target (everything under `work/<name>`, plus any of its containers still around after a crash). `rm --all`: delete every target in `work/` the same way. `purge`: remove every intrpt sandbox Docker image and the compiler-download volume. That is the shared environment itself (rebuilt/redownloaded on next use), not any target's data; does not touch `work/`. `--yes` skips the confirmation.
+`status`: one line per target in `work/` with state, spend and next command. `usage --hours 24`: LLM calls, tokens and cost. `rm <name>`: delete a target (everything under `work/<name>`, plus any of its containers still around after a crash). `rm --all`: delete every target folder in `work/` the same way and remove every intrpt container, also those with no target (e.g. left by a killed test run; a test run still going loses its containers), including those left without `target.json` by an interrupted `fetch` (which `status` does not list); a target with a `fetch`, `audit` or `poc` running is skipped. `purge`: remove every intrpt sandbox Docker image and the compiler-download volume. That is the shared environment itself (rebuilt/redownloaded on next use), not any target's data; does not touch `work/`. `--yes` skips the confirmation.
 
 ## Choosing the LLM backend
 

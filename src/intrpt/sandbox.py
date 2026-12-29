@@ -137,6 +137,17 @@ def cleanup(target: str) -> None:
         subprocess.run(["docker", "rm", "-f", *ids], capture_output=True, timeout=60)
 
 
+def cleanup_all(keep: set[str]) -> int:
+    """Force-remove every intrpt container, also those with no target (a killed test run), except those of the `keep` targets."""
+    if not shutil.which("docker"):
+        return 0
+    r = subprocess.run(["docker", "ps", "-a", "--filter", "label=intrpt=1", "--format", '{{.ID}} {{.Label "intrpt.target"}}'], capture_output=True, text=True, timeout=30)
+    ids = [p[0] for line in r.stdout.splitlines() if (p := line.split()) and not (len(p) > 1 and p[1] in keep)]
+    if ids:
+        subprocess.run(["docker", "rm", "-f", *ids], capture_output=True, timeout=60)
+    return len(ids)
+
+
 def run(cmd: list[str], workdir: Path, network: bool = False, timeout: int = 1800, dockerfile: Path = DOCKERFILE, extra_mounts: list[str] = (), workdir_ro: bool = False) -> subprocess.CompletedProcess[str]:
     """`workdir_ro`: mount `workdir` read-only at a fixed container path (`/w`), not at its own path — see
     `command()`'s docstring for why. `cmd` must use `/w` for anything under `workdir` when this is set."""

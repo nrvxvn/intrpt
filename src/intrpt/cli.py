@@ -65,9 +65,27 @@ def repo_root(slug: str, meta: dict) -> Path:
 
 def _fetch(reference: str, commit: str, note: Path | None) -> tuple[str, bool]:
     """Returns (target name, whether the free checks passed)."""
-    from intrpt import aptos, preflight, solana, sources, sui
+    from intrpt import sources
 
     ui.header("fetch", reference)
+    try:
+        slug = sources.parse(reference)["slug"]
+    except (ValueError, RuntimeError, OSError) as e:
+        fail(str(e))
+    try:
+        with ws.lock(slug):
+            try:
+                return _fetch_locked(reference, commit, note)
+            finally:  # a failed download must not leave a folder holding only the lock
+                if [p.name for p in ws.tdir(slug).iterdir()] == [".lock"]:
+                    shutil.rmtree(ws.tdir(slug))
+    except ws.TargetBusy as e:
+        fail(str(e))
+
+
+def _fetch_locked(reference: str, commit: str, note: Path | None) -> tuple[str, bool]:
+    from intrpt import aptos, preflight, solana, sources, sui
+
     ui.step("Get the code")
     try:
         with ui.working("downloading ..."):
@@ -218,6 +236,7 @@ def _print_checks(chk: dict) -> None:
 
 
 def _poc(slug: str, only: str, validate: bool, model: str) -> None:
+    load(slug)  # before the lock, which creates the target folder
     try:
         with ws.lock(slug):
             _poc_locked(slug, only, validate, model)
@@ -317,19 +336,25 @@ def rm(
     all_: bool = typer.Option(False, "--all", help="Delete every target in work/, not just one."),
 ):
     """Delete a target: everything under work/<name> and any of its containers still around after a crash.
-    With --all, every target in work/ (each target's own containers cleaned up the same way)."""
+    With --all, every target in work/ and every intrpt container, except those of a target with a job running."""
     from intrpt import sandbox
 
     if all_:
-        slugs = ws.local_slugs()
-        if not slugs:
-            fail("no target in work/", "intrpt scan <reference>")
-        if not yes and not typer.confirm(f"Delete all {len(slugs)} targets in {ws.HOME}?"):
+        slugs = ws.all_dirs()
+        if not yes and not typer.confirm(f"Delete all {len(slugs)} targets in {ws.HOME} and stop every intrpt container?"):
             raise typer.Exit(1)
+        deleted, busy = 0, set()
         for s in slugs:
-            sandbox.cleanup(s)
-            shutil.rmtree(ws.tdir(s), ignore_errors=True)
-        ui.ok(f"deleted {len(slugs)} targets from {ws.HOME}")
+            try:
+                with ws.lock(s):
+                    sandbox.cleanup(s)
+                    shutil.rmtree(ws.tdir(s), ignore_errors=True)
+                    deleted += 1
+            except ws.TargetBusy as e:
+                busy.add(s)
+                ui.warn(f"skipped: {e}")
+        stopped = sandbox.cleanup_all(busy)
+        ui.ok(f"deleted {deleted} targets from {ws.HOME}" + (f", removed {stopped} leftover containers" if stopped else ""))
         ui.next_step("intrpt scan <reference>   (new target)")
         return
     if not name:

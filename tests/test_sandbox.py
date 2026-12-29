@@ -39,3 +39,16 @@ def test_purge_skips_the_volume_when_it_was_never_created(monkeypatch):
 
     monkeypatch.setattr(sandbox.subprocess, "run", fake_run)
     assert sandbox.purge() == []
+
+
+def test_cleanup_all_removes_every_container_but_those_of_busy_targets(monkeypatch):
+    calls = []
+
+    def fake(cmd, **kw):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, "aaa \nbbb busy\nccc gone\n", "")
+
+    monkeypatch.setattr(sandbox.shutil, "which", lambda _: "docker")
+    monkeypatch.setattr(sandbox.subprocess, "run", fake)
+    assert sandbox.cleanup_all({"busy"}) == 2
+    assert calls[-1] == ["docker", "rm", "-f", "aaa", "ccc"]
