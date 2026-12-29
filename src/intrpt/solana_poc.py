@@ -34,8 +34,8 @@ INDEP_SCHEMA = {
 }
 
 # ponytail: duplicates solana_audit.PROMPT's harness-API text instead of importing a shared constant, so a future
-# change to that file's prompt (CLAUDE.md gates it behind re-running all four negative controls) never silently
-# changes this one too, and so touching this file never owes those controls either.
+# change to that file's prompt (the project rule is to re-run all four negative controls after any such change)
+# never silently changes this one too, and so touching this file never owes those controls either.
 INDEP_PROMPT = """\
 Another auditor already broke this Solana/Anchor program's invariant with a test you cannot see. Read the code
 yourself and write your own, independent proof: a different route to the same broken invariant counts fully, a

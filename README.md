@@ -187,16 +187,14 @@ The analysed code is **untrusted**. It is compiled and executed only inside thro
 - A cloned or copied repo can ship a malicious symlink pointing outside itself; it's stripped right after the snapshot lands on disk, before anything else reads the tree.
 - Generated test files are scanned for smuggled attributes, scripts, or privilege-escalation attempts before they're ever compiled or run.
 
-Full details and the project's non-negotiable rules: `CLAUDE.md`.
-
 ## Project layout
 
 ```
-src/intrpt/        the CLI and all ecosystem logic (see CLAUDE.md for the full module map)
+src/intrpt/        the CLI and all ecosystem logic
 tests/             pytest suite + the fixtures (planted-bug/fixed pairs) used as negative controls
 knowledge/         the hand-curated checklist of vulnerability classes, rendered into the EVM prompt
 work/              gitignored; everything fetch/audit/poc write, one folder per target
-docs/              USAGE.md (full command reference), ROADMAP.md (plan + findings log), SETUP.md
+docs/              USAGE.md, the full command reference
 ```
 
 ```
@@ -242,7 +240,7 @@ work/<name>/
 | `call cap reached` | Raise `INTRPT_MAX_CALLS` or lower `--hypotheses`. |
 | `<program>: build fails` (Solana/Anchor) | A real compile error, an Anchor-version API change the project hasn't migrated, or an Anchor release too old for the sandbox's Rust toolchain. The message names the actual cause. |
 
-Full command reference: `docs/USAGE.md`. Findings log and plan: `docs/ROADMAP.md`. Architecture and safety rules: `CLAUDE.md`.
+Full command reference: `docs/USAGE.md`.
 
 ## License
 

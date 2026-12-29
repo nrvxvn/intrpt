@@ -113,11 +113,17 @@ Rules, checked before compiling (even inside a comment):
   admin/victim/attacker always come in as the driver's own parameters, never something you compute.
 - `setup`/`condition` may never mention `intrpt_attack` by name: `attack` is the only place that runs the attack.
 - `attack` can only ever act as the sender it was handed (`ctx.sender()`): it cannot forge a victim's or the admin's
-  identity, and cannot call a `public(package)`/private function of the target -- it is a separate package, not "the
-  same package" or a declared friend, exactly like a real external caller would see it. A private (non-`public`,
-  non-`public(package)`) function or a `public(package)` one is attack surface a real transaction COULD still reach
-  (an `entry fun` is callable from a transaction even when not `public`) that this harness cannot exercise yet --
-  skip a hypothesis that depends only on calling one directly from `attack`.
+  identity, and cannot call a NON-`entry` private/`public(package)`/`public(friend)` function of the target -- it is
+  a separate package, not "the same package" or a declared friend, exactly like a real external caller would see
+  it, and such a function is genuinely unreachable by anyone outside the target's own package. A private/
+  `public(package)`/`public(friend)` function that IS `entry` is different: intrpt already rewrote it to plain
+  `public` for you (the index tags it "rewritten `public` by intrpt for testing"), so you CAN call it directly from
+  `attack`, exactly like calling any other function, including using its return value in later statements of
+  `attack` -- `attack`'s own generated Move function stands in for the real attacker's whole PTB, one or more
+  commands, so this IS the faithful way to simulate sending it. What is NOT realistic: passing it an argument
+  still entangled with an outstanding hot potato (a value with neither `store` nor `drop`, e.g. an unrepaid flash
+  loan) left over from an earlier step -- a real non-public `entry fun` cannot take that argument. If the finding
+  depends on that, flag the assumption in the result.
 - intrpt already `use`s EVERY module the target declares under its BARE name (e.g. `use 0xABCDEF::vault;`), in every
   one of `state`/`setup`/`condition`/`attack` -- not just a module you named in `inputs`. Call every target function
   as `module_name::function(...)`, NEVER fully qualified as `0xABCDEF::module_name::function(...)`: the compiler
@@ -224,9 +230,20 @@ should have required a capability object or a stored-owner comparison); a shared
 forgeable by an ordinary caller, or returned by a public getter instead of only ever held privately; dynamic fields or
 a `Table`/`Bag` keyed in a way a caller can collide with another user's entry; a value trusted from a caller-supplied
 argument instead of checked against the object's own stored state; a one-time-witness pattern that can be bypassed or
-whose capability escapes `init`. Note but do not build a whole hypothesis purely around: a private or `public(package)`
-function this harness cannot call directly (a real transaction still could, if it is `entry`, but flag it in `idea`
-rather than relying on it as the attack vector, since `attack` cannot reach it either way).
+whose capability escapes `init`. A private/`public(package)`/`public(friend)` `entry fun` is still callable by any
+real caller, directly as its own PTB command, possibly alongside other commands in the SAME transaction (the `entry`
+marker alone is enough on real Sui, regardless of visibility -- this is NOT restricted to one command per
+transaction) -- intrpt already rewrote every such function it found to plain `public` in the working copy so `attack`
+can call it too, EXCEPT one taking a `Random`/`RandomGenerator` parameter (Sui requires that one to stay non-public
+entry, so it is still tagged "reachable by a real transaction, NOT testable by intrpt" in the index below -- note it
+in `idea`, do not build a hypothesis around calling it). A function the index tags "rewritten `public` by intrpt for
+testing" is NOT genuinely public on the real chain: `attack`'s own generated Move function stands in for the
+attacker's whole PTB, one or more commands, so calling it directly from `attack` (as intrpt's own code now can),
+including using its return value in later statements of the same `attack`, IS the faithful simulation of a real
+attacker sending it. What is NOT realistic: entangling the call with an outstanding hot potato (a value with
+neither `store` nor `drop`, e.g. an unrepaid flash loan, left over from an earlier step) as one of ITS OWN
+arguments -- a real non-public `entry fun` cannot take that argument -- if the finding depends on that, flag the
+assumption explicitly in `idea`. An ordinary, already-`public` function has no such limit.
 
 When you submit `plan`, also fill `checklist_coverage`: go through every item in the "look especially for" list above
 and say in one short clause whether it applies here or why not. A class you silently skip is a class never tested --
@@ -247,7 +264,14 @@ A model-written Move test passed in intrpt's own sandboxed run, on two independe
 most are not.
 
 - invariant_wrong: the condition is not actually a rule of the protocol (misread docs/code, too strict, a technicality).
-- handler_unrealistic: the attack needs something a real permissionless user cannot do.
+- handler_unrealistic: the attack needs something a real permissionless user cannot do -- including a function
+  `attack` calls that intrpt marked as rewritten from a private/`public(package)`/`public(friend)` `entry fun` to
+  `public` purely for testing (an ordinary, already-`public` function has no such limit): `attack` calling it
+  directly, and using its return value in later statements, IS realistic, since `attack`'s own generated Move
+  function stands in for the attacker's whole PTB, one or more commands; it is NOT realistic for the finding to
+  depend on passing it an argument still entangled with an outstanding hot potato (a value with neither `store`
+  nor `drop`, e.g. an unrepaid flash loan) left over from an earlier step -- a real non-public `entry fun` cannot
+  take that argument.
 - setup_broken: the deployment in setup does not match how the protocol is deployed, OR setup gives the attacker a
   role, privilege or ownership (admin, a capability, an object only an admin should hold) that a real deployment never
   would -- the attacker's own address is only ever an unprivileged test_scenario sender in a legitimate setup; a
@@ -332,15 +356,28 @@ def file_index(root: Path, max_chars: int = 40_000) -> str:
                 if not vis and not entry:
                     continue  # private helper: irrelevant to an outside attacker
                 tag = f"[{vis or 'private'}{' ' + entry if entry else ''}]"
-                # A real caller can send ANY `entry fun` as a transaction regardless of visibility -- `attack`
-                # cannot, since it is a separate package, never a deployed transaction sender, so this is real
-                # attack surface intrpt cannot test, not dead code. A non-`entry` private/package function, by
-                # contrast, is genuinely unreachable by anyone outside this module's own package.
-                if not vis or "package" in vis:
+                # A real caller can send ANY `entry fun` as a PTB command regardless of visibility -- `attack`
+                # cannot call it that way, since it is a separate package, never a declared friend, never a
+                # deployed transaction sender, so this is real attack surface intrpt cannot test as written, not
+                # dead code. A non-`entry` private/package/friend function, by contrast, is genuinely unreachable
+                # by anyone outside this module's own package.
+                if not vis or "package" in vis or "friend" in vis:
                     unreachable = (" (reachable by a real transaction, NOT testable by intrpt)" if entry else
                                    " (NOT callable from a separate package)")
                 else:
                     unreachable = ""
+                # `rewrite_private_entry_as_public` turned this specific function's own, narrower visibility into
+                # plain `public` in the working copy, so without the marker it just rewrote in front of the
+                # declaration, `_FN` alone could no longer tell it apart from one that was genuinely `public` from
+                # the start -- the difference matters: `attack`'s own generated Move function stands in for the
+                # attacker's whole PTB, one or more commands, so calling this one directly from `attack`, including
+                # using its return value in later statements, IS the faithful simulation; the finding must not
+                # depend on an outstanding hot potato (a value with neither `store` nor `drop`, e.g. an unrepaid
+                # flash loan) as one of THIS CALL's own arguments.
+                if body[: fm.start()].rstrip().endswith(sui_harness.INTRPT_NONPUBLIC_ENTRY_MARK):
+                    unreachable = (" (rewritten `public` by intrpt for testing -- `attack` calling this one directly "
+                                   "IS realistic, as part of the attacker's own PTB; not realistic if the finding "
+                                   "entangles this call with an outstanding hot potato as its own argument)")
                 args_oneline = " ".join(args.split())  # a multi-line signature must stay one line, or a later
                 # `splitlines()`-based scan (untested_entry_functions) would see only its last line, with no name
                 fns.append(f"{tag} {addr}::{name}::{fname}({args_oneline}){unreachable}")

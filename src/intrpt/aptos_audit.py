@@ -6,7 +6,7 @@ never sharing its prompts, schemas or turn logic: audit.py's EVM prompts/schema 
 The model writes `state`/`setup`/`condition`/`attack` (Move, assembled by aptos_harness into a new, sibling package
 that depends on the target's own and enforces privilege separation by compile mode: see aptos_harness.py). A hit is
 `aptos_harness.run_single` returning `ok=True`: `condition` true after `setup`, false after `attack`. The result is
-a CANDIDATE, not a verified finding. No `victim_step` yet (see docs/ROADMAP.md): every hypothesis here must be
+a CANDIDATE, not a verified finding. No `victim_step` yet: every hypothesis here must be
 demonstrable by `condition` alone.
 """
 

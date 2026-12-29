@@ -51,7 +51,7 @@ _PARTS_FORBIDDEN = re.compile(
 # model that repeats one of those signatures inside its own part text nests a nonexistent second function instead of
 # the intended body: the outer wrapper's tail expression becomes an item declaration (type `()`), which never matches
 # its declared return type and fails with a rustc E0308 that always points at the *wrapper's* line, not the model's
-# text, confusing the model's own retries (see docs/ROADMAP.md, stale_contributor_reuse). Caught here, before compiling.
+# text, confusing the model's own retries. Caught here, before compiling.
 _REDECLARED_WRAPPER = re.compile(r"\bfn\s+(setup|condition|attack|victim_step)\s*\(")
 
 

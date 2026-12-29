@@ -183,6 +183,57 @@ def test_independent_freezes_the_original_state_the_model_cannot_overwrite_it(tm
     assert judge_conditions and "helper" in judge_conditions[0] and "condition() uses helper()" in judge_conditions[0]
 
 
+def test_judge_attack_gets_a_note_only_for_a_real_call_to_a_marked_function(tmp_path, monkeypatch):
+    """`attack` calling a function intrpt rewrote from private/`public(package)` to `public` purely for testing
+    must warn the judge it is not genuinely composable -- a real call (`m::flip(m)`), not just the name present
+    somewhere in the text."""
+    root = tmp_path / "root"
+    root.mkdir()
+    _stub_indep(monkeypatch)
+    monkeypatch.setattr(sui_poc.sui_harness, "marked_entry_functions", lambda package: ["flip"])
+    seen = {}
+
+    def fake_ask(prompt, schema, model):
+        if schema is sui_poc.JUDGE_SCHEMA:
+            return {"demonstrates_harm": True, "note": "yes"}
+        return {"action": "test", "setup": "public fun setup() {}", "attack": "public fun run() { m::flip(m); }", "note": "x"}
+
+    def fake_judge(hyp, setup, attack, condition, trace, model, ask):
+        seen["attack"] = attack
+        return {"demonstrates_harm": True, "note": "yes"}
+
+    monkeypatch.setattr(sui_poc, "ask", fake_ask)
+    monkeypatch.setattr(sui_poc, "judge", fake_judge)
+    res = sui_poc.independent(root, _cand(parts={"inputs": ["vault::Vault"], "condition": "true"}), "", "sonnet")
+    assert res["status"] == "verified"
+    assert "intrpt rewrote" in seen["attack"]
+
+
+def test_judge_attack_note_does_not_match_a_marked_names_substring(tmp_path, monkeypatch):
+    """A marked function's bare name must not match as a mere substring of a longer, unrelated identifier in
+    `attack` (e.g. `bid` inside `forbid_call`) -- only a real call to it should trigger the judge note."""
+    root = tmp_path / "root"
+    root.mkdir()
+    _stub_indep(monkeypatch)
+    monkeypatch.setattr(sui_poc.sui_harness, "marked_entry_functions", lambda package: ["bid"])
+    seen = {}
+
+    def fake_ask(prompt, schema, model):
+        if schema is sui_poc.JUDGE_SCHEMA:
+            return {"demonstrates_harm": True, "note": "yes"}
+        return {"action": "test", "setup": "public fun setup() {}", "attack": "public fun run() { forbid_call(); }", "note": "x"}
+
+    def fake_judge(hyp, setup, attack, condition, trace, model, ask):
+        seen["attack"] = attack
+        return {"demonstrates_harm": True, "note": "yes"}
+
+    monkeypatch.setattr(sui_poc, "ask", fake_ask)
+    monkeypatch.setattr(sui_poc, "judge", fake_judge)
+    res = sui_poc.independent(root, _cand(parts={"inputs": ["vault::Vault"], "condition": "true"}), "", "sonnet")
+    assert res["status"] == "verified"
+    assert "intrpt rewrote" not in seen["attack"]
+
+
 def test_independent_fails_when_the_judge_says_no_harm_shown(tmp_path, monkeypatch):
     root = tmp_path / "root"
     root.mkdir()

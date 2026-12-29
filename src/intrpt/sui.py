@@ -2,7 +2,7 @@
 project copy itself, then compile/test fully offline against that cache (see vendor()) -- the same two-phase shape
 `aptos.py` uses, not the two-container compile-write/execute-read split Solana needs.
 
-Confirmed by hand before any of this was written (see docs/ROADMAP.md for the full proof): the Sui framework is an
+Confirmed by hand before any of this was written: the Sui framework is an
 *implicit* dependency -- a plain `Move.toml` with no `[dependencies]` entry at all still fetches it, pinned by a
 `rev`, the first time a build sees `use sui::...`. Detection (`aptos.is_sui`/`_implicit_sui`) therefore cannot
 assume a `Sui`/`SuiSystem` entry is there. A plain (non-`#[test_only]`) module cannot `use sui::test_scenario` at

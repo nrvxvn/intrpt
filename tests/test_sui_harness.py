@@ -382,3 +382,136 @@ def test_works_with_label_syntax_modules(tmp_path):
     ok, reason, trace, reached, warnings = _run(pkg_dir, tmp_path, parts=PARTS)
     assert ok, reason
     assert reached
+
+
+def test_rewrite_private_entry_as_public_handles_private_package_friend_and_public(tmp_path):
+    """No-Docker, pure text check: a private `entry fun`, a `public(package) entry fun` and a legacy-edition
+    `public(friend) entry fun` are all rewritten to plain, marked `public entry fun`; a bare already-`public entry
+    fun` is left alone. Mirrors aptos_harness's
+    test_rewrite_private_entry_as_public_handles_friend_package_and_sibling_packages."""
+    (tmp_path / "Move.toml").write_text('[package]\nname = "x"\n\n[addresses]\nx = "0x100"\n')
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "x.move").write_text(
+        "module x::m {\n"
+        "    entry fun priv_entry() {}\n"
+        "    public(package) entry fun pkg_entry() {}\n"
+        "    public(friend) entry fun friend_entry() {}\n"
+        "    public entry fun already_public() {}\n"
+        "}\n"
+    )
+    names = sui_harness.rewrite_private_entry_as_public(tmp_path)
+    assert set(names) == {"x::m::priv_entry", "x::m::pkg_entry", "x::m::friend_entry"}
+    text = (tmp_path / "sources" / "x.move").read_text()
+    assert text.count(sui_harness.INTRPT_NONPUBLIC_ENTRY_MARK) == 3
+    assert "public entry fun priv_entry" in text
+    assert "public entry fun pkg_entry" in text
+    assert "public entry fun friend_entry" in text
+    assert text.count("public entry fun already_public") == 1
+    before_already_public = text[: text.index("public entry fun already_public")]
+    assert not before_already_public.rstrip().endswith(sui_harness.INTRPT_NONPUBLIC_ENTRY_MARK)
+
+
+def test_rewrite_private_entry_as_public_skips_a_random_parameter(tmp_path):
+    """Sui requires a function taking `&Random`/`&mut Random` (or a `RandomGenerator`) to stay non-public entry,
+    so a transaction cannot compose it with other code that reads the outcome and aborts on a loss -- rewriting
+    it to `public` would test a shape the real protocol forbids, not a real vulnerability."""
+    (tmp_path / "Move.toml").write_text('[package]\nname = "x"\n\n[addresses]\nx = "0x100"\n')
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "x.move").write_text(
+        "module x::m {\n"
+        "    entry fun lucky(r: &sui::random::Random, ctx: &mut TxContext) {}\n"
+        "    entry fun ordinary(ctx: &mut TxContext) {}\n"
+        "}\n"
+    )
+    names = sui_harness.rewrite_private_entry_as_public(tmp_path)
+    assert names == ["x::m::ordinary"]
+    text = (tmp_path / "sources" / "x.move").read_text()
+    assert "public entry fun lucky" not in text
+    assert "public entry fun ordinary" in text
+
+
+def test_file_index_only_tags_the_function_the_marker_belongs_to(tmp_path, monkeypatch):
+    """`rewrite_private_entry_as_public`'s marker sits directly in front of ITS OWN rewritten function -- a
+    genuinely `public` function declared right after must never inherit the tag (a window-based check, not a
+    line-anchored one, would leak it onto the wrong function and wrongly forbid composing that one atomically)."""
+    from intrpt import sui_audit
+
+    (tmp_path / "Move.toml").write_text('[package]\nname = "x"\n\n[addresses]\nx = "0x100"\n')
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "x.move").write_text(
+        "module x::m {\n"
+        f"    {sui_harness.INTRPT_NONPUBLIC_ENTRY_MARK} public entry fun rewritten() {{}}\n"
+        "    public entry fun genuinely_public() {}\n"
+        "}\n"
+    )
+    idx = sui_audit.file_index(tmp_path)
+    rewritten_line = next(line for line in idx.splitlines() if "rewritten(" in line)
+    public_line = next(line for line in idx.splitlines() if "genuinely_public(" in line)
+    assert "rewritten `public` by intrpt" in rewritten_line
+    assert "rewritten `public` by intrpt" not in public_line
+
+
+_MARKER_TOML = """[package]
+name = "marker"
+edition = "2024.beta"
+
+[addresses]
+marker = "0x0"
+"""
+_MARKER_SRC = """module marker::m {
+    use sui::transfer;  // implicit on real Sui already; named explicitly only so `_implicit_sui` detects this as Sui
+
+    public struct Marker has key { id: UID, flipped: bool }
+
+    fun init(ctx: &mut TxContext) {
+        transfer::share_object(Marker { id: object::new(ctx), flipped: false });
+    }
+
+    entry fun flip(m: &mut Marker) {
+        m.flipped = true;
+    }
+
+    public fun is_flipped(m: &Marker): bool { m.flipped }
+}
+"""
+MARKER_SETUP = """    public fun setup(scenario: &mut test_scenario::Scenario, admin: address, victim: address) {}"""
+MARKER_CONDITION = """    public fun condition(obj: &Marker, admin: address, victim: address, attacker: address, attacker_sui: u64): bool {
+        !m::is_flipped(obj)
+    }"""
+MARKER_ATTACK = """    public fun run(obj: &mut Marker, budget: coin::Coin<SUI>, ctx: &mut TxContext) {
+        m::flip(obj);
+        transfer::public_transfer(budget, ctx.sender());
+    }"""
+MARKER_PARTS = {"inputs": ["m::Marker"], "state": "", "setup": MARKER_SETUP, "condition": MARKER_CONDITION, "attack": MARKER_ATTACK}
+
+
+@docker
+def test_rewrite_private_entry_as_public_lets_attack_call_it(tmp_path):
+    """Docker: proves the rewrite is not just a text transform -- a private `entry fun`, reachable by any real
+    transaction but otherwise untestable since `attack` is a separate package, becomes genuinely callable from a
+    generated attack once `sui_harness.prepare` has rewritten it, and the exploit actually runs end to end."""
+    pkg_dir = tmp_path / "marker_pkg"
+    (pkg_dir / "sources").mkdir(parents=True)
+    (pkg_dir / "Move.toml").write_text(_MARKER_TOML)
+    (pkg_dir / "sources" / "m.move").write_text(_MARKER_SRC)
+    ok, reason, trace, reached, warnings = _run(pkg_dir, tmp_path, parts=MARKER_PARTS)
+    assert ok, reason
+    assert reached
+    # the rewrite only ever touches the WORKING COPY `_run` built under tmp_path/"work" -- never pkg_dir itself.
+    text = (tmp_path / "work" / "sources" / "m.move").read_text()
+    assert sui_harness.INTRPT_NONPUBLIC_ENTRY_MARK in text
+    assert "public entry fun flip" in text
+
+
+def test_rewrite_and_marked_entry_functions_skip_a_move_named_cache_directory(tmp_path):
+    """`*.move` also matches a directory literally named ".move" (a vendored git dependency cache under
+    `sui.HOME_DIR`, present by the time `marked_entry_functions` runs in a real poc flow) -- `.read_text()` on it
+    crashes with `IsADirectoryError`, a real crash confirmed against a live `poc --validate` run after `package`
+    had already been vendored once (same gotcha `aptos._implicit_sui` already documents for its own rglob)."""
+    (tmp_path / "Move.toml").write_text('[package]\nname = "x"\n\n[addresses]\nx = "0x100"\n')
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "x.move").write_text("module x::m {\n    entry fun priv() {}\n}\n")
+    (tmp_path / sui.HOME_DIR / ".move").mkdir(parents=True)
+    names = sui_harness.rewrite_private_entry_as_public(tmp_path)
+    assert names == ["x::m::priv"]
+    assert sui_harness.marked_entry_functions(tmp_path) == ["priv"]

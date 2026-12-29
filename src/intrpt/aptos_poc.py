@@ -35,8 +35,8 @@ INDEP_SCHEMA = {
 }
 
 # ponytail: duplicates aptos_audit.PROMPT's harness-API text instead of importing a shared constant, same reason
-# solana_poc.py gives for duplicating solana_audit.PROMPT's: a future change to that file's prompt (CLAUDE.md gates
-# it behind re-running the fixture pair) never silently changes this one too.
+# solana_poc.py gives for duplicating solana_audit.PROMPT's: a future change to that file's prompt (the project
+# rule is to re-run the fixture pair after any such change) never silently changes this one too.
 INDEP_PROMPT = """\
 Another auditor already broke this Aptos Move package's invariant with a test you cannot see. Read the code
 yourself and write your own, independent proof: a different route to the same broken invariant counts fully, a

@@ -5,7 +5,7 @@ fixed module names (`intrpt_state`/`intrpt_attack`/`intrpt_driver`): the three g
 on every call, so nothing about a previous attempt needs to be named or referenced by the next one, and the model
 can be told the exact names in the prompt instead of having to guess a nonce it was never shown.
 
-Privilege separation (see docs/ROADMAP.md for the full history): `setup` alone lives in a `#[test_only]` driver
+Privilege separation: `setup` alone lives in a `#[test_only]` driver
 module (so it can use test-only helpers like `account::create_account_for_test`, `aptos_coin::mint`, the same way
 the real `audit` turns' `read`/`test` loop gives `setup` an admin's and a victim's signer). `state` (the struct `S`
 and its accessors) and `condition` live together in a PLAIN, non-test-only module: `condition` must only be able to

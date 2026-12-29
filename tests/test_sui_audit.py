@@ -132,6 +132,15 @@ def test_file_index_labels_a_private_entry_function_as_private(tmp_path):
     assert "priv_helper" in idx and "(NOT callable from a separate package)" in idx
 
 
+def test_file_index_labels_a_friend_entry_function_as_untested_too(tmp_path):
+    """A legacy-edition `public(friend) entry fun` is just as untestable from a separate package (`attack`) as a
+    private or `public(package)` one -- `file_index`'s vis check must catch "friend" too, not just "package"."""
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "x.move").write_text("module a::x { public(friend) entry fun friend_entry() {} }\n")
+    idx = sui_audit.file_index(tmp_path)
+    assert "friend_entry" in idx and "(reachable by a real transaction, NOT testable by intrpt)" in idx
+
+
 def test_untested_entry_functions_lists_only_the_transaction_reachable_ones(tmp_path):
     (tmp_path / "sources").mkdir()
     (tmp_path / "sources" / "x.move").write_text(

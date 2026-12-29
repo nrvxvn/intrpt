@@ -18,6 +18,7 @@ equivalent here.
 """
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -42,8 +43,8 @@ INDEP_SCHEMA = {
 }
 
 # ponytail: duplicates sui_audit.PROMPT's harness-API text instead of importing a shared constant, same reason
-# aptos_poc.py gives for duplicating aptos_audit.PROMPT's: a future change to that file's prompt (CLAUDE.md gates
-# it behind re-running the fixture pair) never silently changes this one too.
+# aptos_poc.py gives for duplicating aptos_audit.PROMPT's: a future change to that file's prompt (the project
+# rule is to re-run the fixture pair after any such change) never silently changes this one too.
 INDEP_PROMPT = """\
 Another auditor already broke this Sui Move package's invariant with a test you cannot see. Read the code yourself
 and write your own, independent proof: a different route to the same broken invariant counts fully, a similar one
@@ -99,7 +100,14 @@ Rules, checked before compiling (even inside a comment):
   parameters, never something you compute.
 - `setup` may never mention `intrpt_attack` by name: `attack` is the only place that runs the attack.
 - `attack` can only ever act as the sender it was handed (`ctx.sender()`): it cannot forge a victim's or the
-  admin's identity, and cannot call a `public(package)`/private function of the target.
+  admin's identity, and cannot call a NON-`entry` private/`public(package)`/`public(friend)` function of the
+  target (genuinely unreachable by anyone outside its own package). A private/`public(package)`/`public(friend)`
+  function that IS `entry` is different: intrpt already rewrote it to plain `public` in the working copy, so you
+  CAN call it directly from `attack`, including using its return value in later statements -- `attack`'s own
+  generated Move function stands in for the real attacker's whole PTB, one or more commands, so this IS the
+  faithful simulation. Not realistic: passing it an argument still entangled with an outstanding hot potato (a
+  value with neither `store` nor `drop`, e.g. an unrepaid flash loan) left over from an earlier step -- a real
+  non-public `entry fun` cannot take that argument.
 - intrpt already `use`s EVERY module the target declares under its BARE name in every one of `setup`/`attack`
   -- call every target function as `module_name::function(...)`, NEVER fully qualified as
   `0xABCDEF::module_name::function(...)` (the compiler reads a fully-qualified path through an already-imported
@@ -236,7 +244,24 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print, hint:
             # the judge is shown `state` together with `condition`: a helper `condition` calls (both share one
             # module) is otherwise invisible to it, letting it miss what the condition's own decision depends on.
             judge_condition = (state + "\n" + condition) if state else condition
-            verdict = judge(cand.get("hypothesis", ""), t["setup"], t["attack"], judge_condition, itrace, model, ask)
+            # Same reasoning as aptos_poc.py's judge-attack note: `attack` can now call a function that was never
+            # genuinely `public` on the real chain. `attack`'s own generated Move function stands in for the
+            # attacker's whole PTB, one or more commands, so calling it directly, and using its return value in
+            # later statements, IS realistic; a judge unaware of this could wrongly credit a finding that instead
+            # depends on an outstanding hot potato left over when the call happens as the call's own argument --
+            # a real attacker cannot do that here (a non-public `entry fun` cannot take that argument).
+            judge_attack = t["attack"]
+            marked = [n for n in sui_harness.marked_entry_functions(package) if re.search(rf"\b{re.escape(n)}\s*[<(]", judge_attack)]
+            if marked:
+                judge_attack = (f"# {', '.join(marked)} -- intrpt rewrote these from a private/`public(package)`/"
+                                 "`public(friend)` `entry fun` to `public` purely so this test could call them. "
+                                 "Calling one of these directly from `attack`, and using its return value in later "
+                                 "statements, IS realistic: `attack`'s own generated Move function stands in for "
+                                 "the attacker's whole PTB, one or more commands. NOT realistic: passing it an "
+                                 "argument still entangled with an outstanding hot potato (a value with neither "
+                                 "`store` nor `drop`, e.g. an unrepaid flash loan) left over from an earlier step.\n"
+                                 + judge_attack)
+            verdict = judge(cand.get("hypothesis", ""), t["setup"], judge_attack, judge_condition, itrace, model, ask)
             judge_calls += 1
             if verdict["demonstrates_harm"]:
                 return {"status": "verified", "parts": t, "trace": itrace, "note": note[:300], "warnings": t_warnings}

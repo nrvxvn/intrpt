@@ -38,7 +38,7 @@ uv run intrpt audit <name> --turns 12       # let each hypothesis try longer bef
 ```
 
 1. The model reads README and contracts and writes attack hypotheses to `audit/hypotheses.json`.
-2. For each one it writes a test (a Foundry test for EVM, see [Solana/Anchor](#solanaanchor) below for the other ecosystem); intrpt runs it in the sandbox.
+2. For each one it writes a test (a Foundry test for EVM; see [Solana/Anchor](#solanaanchor), [Aptos Move](#aptos-move) and [Sui Move](#sui-move) below for the other ecosystems); intrpt runs it in the sandbox.
 3. A passing test is rerun on a second clean copy and triaged (impact rule and severity).
 
 You can edit `hypotheses.json` and rerun: the saved plan is reused. Results per hypothesis: `candidate`, `dismissed` (passed but judged not a bug), `no_hit`, `unconfirmed`, `error`, `stopped`.
@@ -91,6 +91,7 @@ Same commands, same `work/<name>/` layout. What differs from Aptos:
 uv run intrpt poc <name>                 # free checks, all candidates
 uv run intrpt poc <name> --id some_id
 uv run intrpt poc <name> --validate      # plus independent validation (about $0.3-1 per candidate)
+uv run intrpt poc <name> --validate --model opus
 ```
 
 Free checks: rerun on a clean copy; rerun on upstream HEAD and list later commits on the files involved (GitHub targets); warnings for privileged-role pranks and huge time jumps; value flows (who gains or loses native coin and ERC20, raw units, informational only; rebasing and fee-on-transfer tokens may be missed).
@@ -103,7 +104,7 @@ Files in `poc/`: `<id>.t.sol`, `<id>.independent.t.sol` (+ `<id>.independent.jud
 
 `fetch`, then `audit`, then `poc`. Stops before spending quota if the code does not compile. Accepts `--commit`, `--note`, `--model`, `--hypotheses`, `--turns`, `--validate`.
 
-## `status`, `usage` and `rm`
+## `status`, `usage`, `rm` and `purge`
 
 `status`: one line per target in `work/` with state, spend and next command. `usage --hours 24`: LLM calls, tokens and cost. `rm <name>`: delete a target (everything under `work/<name>`, plus any of its containers still around after a crash). `rm --all`: delete every target in `work/` the same way. `purge`: remove every intrpt sandbox Docker image and the compiler-download volume. That is the shared environment itself (rebuilt/redownloaded on next use), not any target's data; does not touch `work/`. `--yes` skips the confirmation.
 

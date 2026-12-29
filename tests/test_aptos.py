@@ -66,7 +66,7 @@ def test_has_sui_package_finds_a_sui_manifest_with_no_dependencies_entry(tmp_pat
     routed to the Sui ecosystem past an unrelated `evm-cctp-contracts` Solidity folder elsewhere in the same repo,
     though its own build then failed: its `[addresses]` entry `message_transmitter = "0x1"` collides with
     MoveStdlib's reserved `0x1` under the pinned 1.86.1 CLI (confirmed by hand: `0x0` in a scratch copy compiles
-    clean), a real intrpt compatibility gap for a fixed-address package, not an upstream issue, see ROADMAP;
+    clean), a real intrpt compatibility gap for a fixed-address package, not an upstream issue;
     circlefin/stablecoin-sui's sui_extensions -- vendored and compiled clean). Both pinned Sui explicitly
     instead of using this implicit path, so is_sui() (not _implicit_sui) is what's confirmed against a real,
     found-in-the-wild third-party package so far. Decided from the package's own sources instead."""
@@ -197,7 +197,7 @@ def test_non_test_only_attack_code_cannot_forge_a_signer(tmp_path):
     """The privilege-separation design `aptos_harness.py` will rely on: a plain (non-test-only) module cannot name
     a test-only item like `account::create_signer_for_test`, so an attack fragment can never mint a victim's
     signer -- only the one the (privileged, intrpt-written) test driver explicitly hands it. This closes the
-    *signer* backdoor only, not a hidden `#[test(...)]` smuggled alongside it (see docs/ROADMAP.md)."""
+    *signer* backdoor only, not a hidden `#[test(...)]` smuggled alongside it."""
     work = aptos.prepare_workdir(FIXTURES / "aptos_vault", tmp_path / "work")
     package = aptos.project_root(work)
     toml = (package / "Move.toml").read_text().replace('vault_addr = "0x100"', 'vault_addr = "0x100"\nattacker_addr = "0x300"')

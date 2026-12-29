@@ -1,6 +1,6 @@
 """Assemble and run one generated Sui Move test against a built package: the model's `state`/`setup`/`condition`/
 `attack` fragments, via `sui.py`. Mirrors `aptos_harness.py`'s shape and privilege split, but Sui's object model
-forces three real differences from Aptos, each confirmed by hand first (see docs/ROADMAP.md):
+forces three real differences from Aptos, each confirmed by hand first:
 
 1. **No sibling-with-copied-state design.** Aptos's `S` is a copyable snapshot of global storage a resource-based
    chain needs; Sui's state already lives in the objects the model is handed references to, so there is no `S` --
@@ -106,6 +106,96 @@ _INIT = re.compile(r"\bfun\s+init\s*\(([^)]*)\)")
 _MODULE_DECL = re.compile(r"\bmodule\s+([A-Za-z_][A-Za-z0-9_]*)::([A-Za-z_][A-Za-z0-9_]*)\b")
 _MODULE_BLOCK = re.compile(r"\bmodule\s+[A-Za-z_][A-Za-z0-9_]*::[A-Za-z_][A-Za-z0-9_]*\b(.*?)(?=\bmodule\s+[A-Za-z_][A-Za-z0-9_]*::|\Z)", re.S)
 _INPUT_DECL = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)::([A-Za-z_][A-Za-z0-9_]*)(<[A-Za-z0-9_:,\s]*>)?$")
+
+# A private/`public(package)`/legacy `public(friend)` `entry fun` is still callable by any real caller, directly as
+# its own PTB command (possibly alongside other commands in the SAME transaction -- a real attacker is not limited
+# to one command per transaction), on real Sui (the `entry` marker alone is enough, regardless of visibility) --
+# `attack` cannot reach it as written, since it is a separate package, never a declared friend, and visibility
+# alone already blocks any other module's code from calling it with a normal nested Move call (confirmed against
+# move-book.com/move-advanced/entry-functions: "outside of its own module (or package), the function can be
+# invoked only as a command in a transaction"). Line-anchored (`(?m)^[ \t]*`), the same comment-safety reason as
+# Aptos's `_PRIV_ENTRY`: a commented-out declaration can never be mistaken for a real one.
+_PRIV_ENTRY = re.compile(r"(?m)^[ \t]*(?:public\s*\(\s*(?:package|friend)\s*\)\s+)?entry\s+fun\s+(\w+)\s*(?:<[^>]*>)?\s*\(([^)]*)\)")
+# Sui requires a function taking `&Random`/`&mut Random` (or a `RandomGenerator`) to stay non-public entry,
+# specifically so a transaction cannot compose it with other code that reads the outcome and aborts on a loss
+# (confirmed against docs.sui.io/guides/developer/advanced/randomness-onchain and the Move Book's entry-functions
+# page): skip any such function, the same way Aptos's `#[randomness]` is skipped.
+_RANDOM_PARAM = re.compile(r"\bRandom(?:Generator)?\b")
+# Left in front of every function this call makes `public`, so later code (and a human reading the source) can
+# always tell it apart from a function that genuinely was `public` from the start. The real, narrower limit a
+# marked function still has on the real chain (confirmed against move-book.com/move-advanced/entry-functions,
+# quoted verbatim): a real attacker calls it as its own PTB command, same as any other `entry fun` -- POSSIBLY
+# alongside other commands in the same transaction, that part is NOT restricted (a PTB can chain several commands
+# and pass a result from one into a later one). `attack`'s own generated Move function stands in for the whole
+# sequence of PTB commands the model has in mind (the harness has no other way to express a PTB), so calling the
+# marked function directly from `attack`, and using what it returns in later statements of the same `attack`, is
+# the faithful simulation, not a shortcut. The one thing still off-limits: the call can never be entangled with an
+# outstanding hot potato (a value with neither `store` nor `drop`, e.g. an unrepaid flash loan, left over from an
+# earlier step) specifically as an argument TO this non-public entry function -- PTBs can pass a hot potato
+# between commands in general, this limit is only for a non-`public` `entry` function's own arguments.
+INTRPT_NONPUBLIC_ENTRY_MARK = "/* intrpt: non-public entry on chain -- a real PTB command, not a function another module's code can wrap, never with an outstanding hot potato as its own argument */"
+
+
+def rewrite_private_entry_as_public(package: Path) -> list[str]:
+    """For every non-`public` `entry fun` directly under `package` (same scope `sui_audit.file_index` already
+    covers; no `local = "../x"` sibling traversal here, unlike Aptos -- Sui's own file_index doesn't walk those
+    either), rewrites its visibility to plain `public` in the WORKING COPY only, with `INTRPT_NONPUBLIC_ENTRY_MARK`
+    spliced in front so its real, narrower nature is never lost -- closing the gap where real attack surface
+    (anyone can send an `entry fun` as a transaction, visibility or not) was silently untestable just because
+    `attack` is a separate package, not because the function is actually safe. Mirrors
+    `aptos_harness.rewrite_private_entry_as_public`."""
+    names: list[str] = []
+    for p in sorted(package.rglob("*.move")):
+        # `*.move` also matches a directory literally named ".move" (a vendored git dependency cache, e.g. under
+        # `sui.HOME_DIR`), not just source files -- confirmed as a real crash (`IsADirectoryError` from
+        # `.read_text()`) once `package` had already been vendored once (same gotcha `aptos._implicit_sui` already
+        # documents). `sui._SKIP_DIRS` already excludes `sui.HOME_DIR`/`build`/`intrpt_attacker` by name; the
+        # `is_file()` check also catches any OTHER non-source `.move`-named directory, named or not.
+        if not p.is_file() or not sui._SKIP_DIRS.isdisjoint(p.relative_to(package).parts):
+            continue
+        text = p.read_text(errors="replace")
+        headers = list(_MODULE_DECL.finditer(text))
+        if not headers:
+            continue
+        edits: list[tuple[int, int, str]] = []
+        for i, h in enumerate(headers):
+            body_start = h.end()
+            body_end = headers[i + 1].start() if i + 1 < len(headers) else len(text)
+            for m in _PRIV_ENTRY.finditer(text[body_start:body_end]):
+                if _RANDOM_PARAM.search(m[2]):
+                    continue
+                start = body_start + m.start()
+                edits.append((start, body_start + m.end(1), f"{h[1]}::{h[2]}::{m[1]}"))
+        if not edits:
+            continue
+        new_text = text
+        for start, end_name, qualified in sorted(edits, key=lambda x: x[0], reverse=True):
+            # `start..end_name` spans the whole matched prefix (leading whitespace, the old visibility modifier
+            # if any, `entry fun `, the function name) -- replaced whole with a marked, normalized `public entry
+            # fun <name>`, in reverse offset order so earlier edits in the same file stay valid.
+            fname = qualified.rsplit("::", 1)[1]
+            new_text = new_text[:start] + f"{INTRPT_NONPUBLIC_ENTRY_MARK} public entry fun {fname}" + new_text[end_name:]
+        p.write_text(new_text)
+        names.extend(q for _, _, q in edits)
+    return names
+
+
+_MARKED_ENTRY = re.compile(re.escape(INTRPT_NONPUBLIC_ENTRY_MARK) + r"\s*public\s+entry\s+fun\s+(\w+)")
+
+
+def marked_entry_functions(package: Path) -> list[str]:
+    """Bare names of every function `rewrite_private_entry_as_public` has already marked in the WORKING COPY --
+    pure read, safe any time after `prepare()` ran it once; used to tell whether `attack` calls one of these (not
+    genuinely `public` on the real chain, callable only as its own separate transaction), so the independent judge
+    can be told the same thing `sui_audit`'s own prompts already say. Mirrors `aptos_harness.marked_entry_functions`."""
+    names: list[str] = []
+    for p in sorted(package.rglob("*.move")):
+        # Same `.move`-named-directory gotcha as `rewrite_private_entry_as_public`: this is called AFTER
+        # `package` has already been vendored once, so `sui.HOME_DIR`'s own git cache is reliably present by now.
+        if not p.is_file() or not sui._SKIP_DIRS.isdisjoint(p.relative_to(package).parts):
+            continue
+        names.extend(_MARKED_ENTRY.findall(p.read_text(errors="replace")))
+    return names
 
 
 class GeneratedCodeError(ValueError):
@@ -460,6 +550,7 @@ def prepare(workdir: Path, target_package: Path, attacker_pkg_dir: Path, target_
     before any `run_single`; `run_single` itself never vendors again, only rewrites `sources/`, so `Move.lock`
     stays put and a branch `rev` never silently moves mid-audit."""
     sui.fix_reserved_addresses(target_package)  # a real package can name its own address 0x1/0x2 (reserved); see sui.py
+    rewrite_private_entry_as_public(target_package)
     pkg_name = sui.package_name(target_package)
     shutil.rmtree(attacker_pkg_dir, ignore_errors=True)
     (attacker_pkg_dir / "sources").mkdir(parents=True)
