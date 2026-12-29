@@ -1,6 +1,6 @@
 [project]
 name = "intrpt"
-version = "0.1.0"
+version = "1.0.0"
 description = "Smart contract security scanner: attacks proposed by a model, proven by Foundry tests in a Docker sandbox"
 readme = "README.md"
 authors = [
