@@ -64,7 +64,7 @@ def say(msg: str = "", style: str = "") -> None:
 
 def header(command: str, target: str, **facts: object) -> None:
     out.print()
-    out.print(Text.assemble(("▌ ", "bold cyan"), ("intrpt ", "bold cyan"), (command, "bold"), "  ", (clean(target, 80), "bold white")))
+    out.print(Text.assemble(("- ", "bold cyan"), ("intrpt ", "bold cyan"), (command, "bold"), "  ", (clean(target, 80), "bold white")))
     for k, v in facts.items():
         out.print(Text.assemble((f"  {k.replace('_', ' '):<12}", "dim"), clean(v)), soft_wrap=True)
 
