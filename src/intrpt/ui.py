@@ -34,7 +34,7 @@ SEVERITY_STYLE = {"critical": "bold bright_red", "high": "red", "medium": "yello
 
 # (pattern of a progress message, symbol, style). The engine logs plain strings; this is the only place that styles them.
 _RULES = [
-    (r"^audit: hypothesis ", "▶", "bold magenta"),
+    (r"^audit: hypothesis ", "▶", "bold"),
     (r"^audit: plan", "◇", "blue"),
     (r"test passed", "✔", "bold green"),
     (r"test failed|rejected|refused", "✖", "red"),
