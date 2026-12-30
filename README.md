@@ -181,7 +181,7 @@ Both `rm` and `purge` take `--yes` to skip the confirmation prompt.
 | Value | Uses | Credentials | Isolation | Cost cap |
 |---|---|---|---|---|
 | `claude` (default) | `claude -p` | [Claude Code](https://claude.com/claude-code) login | no tools, MCP, hooks or CLAUDE.md | USD |
-| `anthropic` | Anthropic API (`uv sync --extra api`) | `ANTHROPIC_API_KEY` or `ant auth login` | completion only | USD |
+| `anthropic` | Anthropic API (`intrpt[api]`; from a clone `uv sync --extra api`) | `ANTHROPIC_API_KEY` or `ant auth login` | completion only | USD |
 | `openai` | Chat Completions (`OPENAI_BASE_URL` for compatible servers) | `OPENAI_API_KEY` | completion only | calls |
 | `gemini` | `generateContent` | `GEMINI_API_KEY` / `GOOGLE_API_KEY` | completion only | calls |
 | `codex` | `codex exec` | Codex login | **agent with tools**, read-only sandbox, empty folder | calls |

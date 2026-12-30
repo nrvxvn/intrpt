@@ -95,7 +95,7 @@ def anthropic_(prompt: str, schema: dict, model: str | None, timeout: int, effor
     try:
         import anthropic
     except ImportError as e:
-        raise Failure("the `anthropic` package is missing: uv sync --extra api") from e
+        raise Failure("the `anthropic` package is missing: `uv tool install --force 'intrpt[api]'` (from a clone: `uv sync --extra api`)") from e
     m = ALIASES.get(model or "sonnet", model)
     kw = {"output_config": {"effort": effort}} if effort else {}
     if m in PRICE and m != "claude-haiku-5-5":  # the refusal fallback the API offers for these models (cyber classifier: exploit-writing prompts)
