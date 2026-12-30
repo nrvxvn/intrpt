@@ -1,6 +1,7 @@
 # intrpt
 
 [![Release](https://img.shields.io/github/v/release/nrvxvn/intrpt)](https://github.com/nrvxvn/intrpt/releases)
+[![PyPI](https://img.shields.io/pypi/v/intrpt)](https://pypi.org/project/intrpt/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A CLI security scanner for smart contracts, across four ecosystems: **EVM** (Solidity/Vyper, Foundry), **Solana/Anchor** (Rust), **Aptos Move** and **Sui Move**.
