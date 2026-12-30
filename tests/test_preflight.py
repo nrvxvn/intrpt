@@ -1,4 +1,4 @@
-from intrpt import preflight
+from intrpt.evm import preflight
 
 
 def test_risky_files_found_outside_comments(tmp_path):

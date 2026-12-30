@@ -1,10 +1,10 @@
-"""Hypothesis-driven audit for Aptos Move, mirroring audit.py's flow (plan -> per-hypothesis turns -> triage) but
+"""Hypothesis-driven audit for Aptos Move, mirroring evm/audit.py's flow (plan -> per-hypothesis turns -> triage) but
 never sharing its prompts, schemas or turn logic: audit.py's EVM prompts/schema are pinned by a snapshot test
 (tests/test_audit_prompts.py) and must never change as a side effect of this file. It does reuse audit.read_files
 (the path-validation it does, not its suffix list) since that has nothing to do with EVM's prompt text.
 
 The model writes `state`/`setup`/`condition`/`attack` (Move, assembled by aptos_harness into a new, sibling package
-that depends on the target's own and enforces privilege separation by compile mode: see aptos_harness.py). A hit is
+that depends on the target's own and enforces privilege separation by compile mode: see aptos/harness.py). A hit is
 `aptos_harness.run_single` returning `ok=True`: `condition` true after `setup`, false after `attack`. The result is
 a CANDIDATE, not a verified finding. No `victim_step` yet: every hypothesis here must be
 demonstrable by `condition` alone.
@@ -16,14 +16,12 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from intrpt import aptos, aptos_harness, audit, files
-from intrpt.harness import TRIAGE_SCHEMA, apply_impact_rule
+from intrpt import aptos, files, harness
+from intrpt.aptos import harness as aptos_harness
+from intrpt.harness import AUDIT_TURNS, MAX_HYPOTHESES, READ_BUDGET, TRIAGE_SCHEMA, apply_impact_rule, check_classifier_refusal
 from intrpt.llm import BudgetExceeded, LLMError, ask, sessions
 from intrpt.models import Hypothesis, Triage
 
-AUDIT_TURNS = audit.AUDIT_TURNS  # INTRPT_ATTACK_ATTEMPTS, same env var as EVM
-MAX_HYPOTHESES = audit.MAX_HYPOTHESES  # INTRPT_MAX_HYPOTHESES, same env var as EVM
-READ_BUDGET = 200_000
 READ_SUFFIXES = {".move", ".toml", ".md"}
 
 SCHEMA = {
@@ -377,7 +375,7 @@ def untested_entry_functions(workdir: Path, package: Path) -> list[str]:
 
 
 def read_files(workdir: Path, paths: list[str], budget: int) -> tuple[str, int, list[str]]:
-    return audit.read_files(workdir, paths, budget, suffixes=READ_SUFFIXES)
+    return harness.read_files(workdir, paths, budget, suffixes=READ_SUFFIXES)
 
 
 def triage_files(workdir: Path, package: Path, budget: int = 200_000) -> str:
@@ -451,7 +449,7 @@ def plan(workdir: Path, package: Path, model: str, k: int, log, notes: str = "",
                     plan_.append(Hypothesis(id=hid, description=h["title"], hypothesis=h["idea"]))
             if plan_:
                 return plan_[:k]
-            audit.check_classifier_refusal(out.get("note", ""))
+            check_classifier_refusal(out.get("note", ""))
             # the schema cannot require `hypotheses` (a `read` turn has none), so an empty plan must be asked for again
             last = "\nYour `plan` held no hypotheses. Submit `plan` again with them in the `hypotheses` array, not only in the text.\n"
             continue

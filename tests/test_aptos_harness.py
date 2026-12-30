@@ -1,4 +1,4 @@
-"""Docker-gated: assemble and run a real exploit against the aptos_vault fixture pair through aptos_harness.py's
+"""Docker-gated: assemble and run a real exploit against the aptos_vault fixture pair through aptos/harness.py's
 privilege-separated assembly (state+condition in a plain sibling module, attack compiled alongside them as a plain,
 non-test-only module, setup alone in a #[test_only] driver), not just a hand-written test file. Also the bypass
 attempts the design is meant to stop (a smuggled #[test], a SignerCapability stashed in S, a call from setup into
@@ -10,7 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import aptos, aptos_harness
+from intrpt import aptos
+from intrpt.aptos import harness as aptos_harness
 
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
 

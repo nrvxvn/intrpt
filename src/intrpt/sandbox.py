@@ -3,7 +3,7 @@
 Two phases. `network=True` (forge build/install, npm install --ignore-scripts) only compiles and downloads: no code of the
 target runs there. `network=False` (forge test) executes the target's code with no network at all. In both, the root
 filesystem is read-only, all capabilities are dropped, no host secret or environment variable is passed in, and the only
-writable host path is the working copy. The image is built locally from the Dockerfile next to this file.
+writable host path is the working copy. The image is built locally from each ecosystem's own Dockerfile (evm/, solana/, aptos/, sui/).
 """
 
 import hashlib
@@ -16,10 +16,10 @@ from pathlib import Path
 
 from intrpt import workspace
 
-DOCKERFILE = Path(__file__).with_name("Dockerfile")
-SOLANA_DOCKERFILE = Path(__file__).with_name("Dockerfile.solana")
-APTOS_DOCKERFILE = Path(__file__).with_name("Dockerfile.aptos")
-SUI_DOCKERFILE = Path(__file__).with_name("Dockerfile.sui")
+DOCKERFILE = Path(__file__).with_name("evm") / "Dockerfile"
+SOLANA_DOCKERFILE = Path(__file__).with_name("solana") / "Dockerfile"
+APTOS_DOCKERFILE = Path(__file__).with_name("aptos") / "Dockerfile"
+SUI_DOCKERFILE = Path(__file__).with_name("sui") / "Dockerfile"
 SVM_VOLUME = "intrpt-svm"  # solc downloads, filled in the network phase and read-only while code executes
 MEMORY, CPUS, PIDS = "4g", "4", "512"  # ponytail: fixed limits; make them env vars if a big repo needs more
 
@@ -51,7 +51,7 @@ def _platform() -> list[str]:
 
 
 def image_tag(dockerfile: Path = DOCKERFILE) -> str:
-    name = "intrpt-sandbox" if dockerfile == DOCKERFILE else f"intrpt-sandbox-{dockerfile.suffix.removeprefix('.')}"
+    name = "intrpt-sandbox" if dockerfile == DOCKERFILE else f"intrpt-sandbox-{dockerfile.parent.name}"
     return f"{name}:" + hashlib.sha256(dockerfile.read_bytes()).hexdigest()[:12] + ("-amd64" if _amd64 else "")
 
 

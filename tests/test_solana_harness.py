@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import solana, solana_harness
+from intrpt import solana
+from intrpt.solana import harness as solana_harness
 
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
 
@@ -136,7 +137,7 @@ PARTS_TWO_VICTIMS = {"state": STATE, "setup": SETUP_TWO_VICTIMS, "condition": CO
 
 @docker
 def test_exploit_reaches_a_second_independent_victim(shared_run_dir, buggy_programs):
-    """`VICTIMS = 2` (solana_audit.py): proves the harness actually creates and funds two separate victim keys, and
+    """`VICTIMS = 2` (solana/audit.py): proves the harness actually creates and funds two separate victim keys, and
     that `sc.victim_pubkey(1)`/`sc.send_as_victim(1, ...)` work end to end, not just `sc.victim_count()` reporting
     a bigger number -- a scenario a single victim cannot express at all (one victim's deposit must not be confused
     with another's)."""

@@ -11,10 +11,10 @@ import json
 import shutil
 from pathlib import Path
 
-from intrpt import solana, solana_audit, solana_harness, sources, workspace
-from intrpt.harness import JUDGE_SCHEMA, judge, strip_comments  # shared with validate.py's EVM judge
+from intrpt import solana, sources, workspace
+from intrpt.solana import audit as solana_audit, harness as solana_harness
+from intrpt.harness import JUDGE_SCHEMA, STATUS_TEXT, candidates, judge, strip_comments, upstream_changes  # noqa: F401  (STATUS_TEXT/candidates/upstream_changes reused by cli.py / tests)
 from intrpt.llm import BudgetExceeded, LLMError, QuotaExhausted, ask
-from intrpt.poc import STATUS_TEXT, candidates, upstream_changes  # noqa: F401  (candidates/upstream_changes reused by cli.py / tests)
 
 VICTIMS = solana_audit.VICTIMS
 INDEP_TURNS = solana_audit.AUDIT_TURNS
@@ -216,7 +216,7 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print) -> di
             # `state` ("pub struct S { .. }") is written fresh by the independent model every turn, same trust level
             # as setup/attack -- `condition` alone can hide a helper the model smuggled into `state` (an `impl S`
             # block isn't statically forbidden, only discouraged by the prompt) that `condition`'s own text calls
-            # without the judge ever seeing it. Mirrors sui_poc.py's judge_condition, strip_comments'd like setup/attack.
+            # without the judge ever seeing it. Mirrors sui/poc.py's judge_condition, strip_comments'd like setup/attack.
             judge_condition = (strip_comments(t["state"]) + "\n" + condition) if t["state"] else condition
             verdict = judge(cand.get("hypothesis", ""), t["setup"], attack_for_judge, judge_condition, itrace, model, ask)
             judge_calls += 1

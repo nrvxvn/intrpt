@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-from intrpt import validate
+from intrpt.evm import validate
 
 PARTS = {"state": "SimpleVault vault; address attacker = address(0xA11CE); Token tok;", "body": "vm.prank(attacker);", "condition": "true"}
 
@@ -70,7 +70,8 @@ def test_warnings_flag_privileged_actors_and_far_time_jumps():
 def test_independent_fails_when_the_judge_says_no_harm_shown(tmp_path, monkeypatch):
     """Regression (mirrors the Solana one): breaking `condition` on a clean copy is not enough if the attack does
     not actually show the hypothesis's harm."""
-    from intrpt import audit, forge, poc, workspace
+    from intrpt.evm import audit, forge, poc
+    from intrpt import workspace
 
     monkeypatch.setattr(workspace, "tempdir", lambda prefix, near: tmp_path / "work")
     monkeypatch.setattr(forge, "prepare_workdir", lambda repo, workdir: workdir)
@@ -90,7 +91,8 @@ def test_independent_fails_when_the_judge_says_no_harm_shown(tmp_path, monkeypat
 def test_independent_retries_after_a_judge_rejection_and_verifies_on_the_next_attempt(tmp_path, monkeypatch):
     """A rejection goes back to the model as feedback for a fresh attempt, up to JUDGE_TURNS in a row (mirrors
     Solana's own retry loop)."""
-    from intrpt import audit, forge, poc, workspace
+    from intrpt.evm import audit, forge, poc
+    from intrpt import workspace
 
     monkeypatch.setattr(workspace, "tempdir", lambda prefix, near: tmp_path / "work")
     monkeypatch.setattr(forge, "prepare_workdir", lambda repo, workdir: workdir)
@@ -113,9 +115,10 @@ def test_independent_retries_after_a_judge_rejection_and_verifies_on_the_next_at
 
 def test_independent_shows_the_judge_the_models_own_state(tmp_path, monkeypatch):
     """`condition` alone can hide a helper the independent model smuggled into its own `state` -- the judge must
-    be shown `state` alongside `condition`, not `condition` alone (the same gap fixed for solana_poc.py/
-    aptos_poc.py's judge_condition)."""
-    from intrpt import audit, forge, poc, workspace
+    be shown `state` alongside `condition`, not `condition` alone (the same gap fixed for solana/poc.py/
+    aptos/poc.py's judge_condition)."""
+    from intrpt.evm import audit, forge, poc
+    from intrpt import workspace
 
     monkeypatch.setattr(workspace, "tempdir", lambda prefix, near: tmp_path / "work")
     monkeypatch.setattr(forge, "prepare_workdir", lambda repo, workdir: workdir)
@@ -137,7 +140,8 @@ def test_independent_shows_the_judge_the_models_own_state(tmp_path, monkeypatch)
 
 
 def test_independent_verifies_when_the_judge_agrees(tmp_path, monkeypatch):
-    from intrpt import audit, forge, poc, workspace
+    from intrpt.evm import audit, forge, poc
+    from intrpt import workspace
 
     monkeypatch.setattr(workspace, "tempdir", lambda prefix, near: tmp_path / "work")
     monkeypatch.setattr(forge, "prepare_workdir", lambda repo, workdir: workdir)

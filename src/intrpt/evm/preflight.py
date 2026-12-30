@@ -5,9 +5,10 @@ import re
 import shutil
 from pathlib import Path
 
-from intrpt import forge, workspace
+from intrpt import workspace
+from intrpt.evm import forge
+from intrpt.evm.harness import build_resolving_deps
 from intrpt.files import MAX_CONTEXT_CHARS, collect_files, render_files
-from intrpt.harness import build_resolving_deps
 
 _RISKY = re.compile(r"\bvm\.(createSelectFork|createFork|ffi)\b|\bvm\.getCode\(\s*\"[^\"]*(\.json|/bin/)")
 

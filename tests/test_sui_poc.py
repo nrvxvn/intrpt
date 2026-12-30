@@ -1,5 +1,5 @@
-"""Offline unit tests for sui_poc.py (_prepare/run_single/git calls stubbed, no Docker/model/network), plus a few
-Docker-gated tests at the bottom against the real sui_vault fixture pair -- mirrors test_aptos_poc.py's split."""
+"""Offline unit tests for sui/poc.py (_prepare/run_single/git calls stubbed, no Docker/model/network), plus a few
+Docker-gated tests at the bottom against the real sui_vault fixture pair -- mirrors test_aptos/poc.py's split."""
 
 import json
 import shutil
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import sui_poc
+from intrpt.sui import poc as sui_poc
 
 FIXTURES = Path(__file__).parent / "fixtures"
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")

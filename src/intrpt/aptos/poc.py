@@ -1,8 +1,8 @@
 """`intrpt poc` for Aptos Move: rerun a candidate's parts on a clean copy of the pinned code, rerun the same parts
 on a fresh clone of upstream HEAD, list upstream commits on the package's source files, and (with --validate) a
 second model writes its own `setup`/`attack` around the candidate's own (fixed) `condition`, never seeing the
-original `setup`/`attack`, only the hypothesis text and the earlier test's trace -- mirrors solana_poc.py's design,
-simplified: no `victim_step` (aptos_audit.py does not have one yet either), no SPL-token-equivalent helpers.
+original `setup`/`attack`, only the hypothesis text and the earlier test's trace -- mirrors solana/poc.py's design,
+simplified: no `victim_step` (aptos/audit.py does not have one yet either), no SPL-token-equivalent helpers.
 
 Value flows (poc.py's level 1) stay EVM only: Foundry's `vm.recordLogs()`/`Transfer` decoding has no Move
 equivalent here.
@@ -13,10 +13,10 @@ import re
 import shutil
 from pathlib import Path
 
-from intrpt import aptos, aptos_audit, aptos_harness, sources, workspace
-from intrpt.harness import JUDGE_SCHEMA, judge, strip_comments  # shared with validate.py's EVM judge and solana_poc.py's
+from intrpt import aptos, sources, workspace
+from intrpt.aptos import audit as aptos_audit, harness as aptos_harness
+from intrpt.harness import JUDGE_SCHEMA, STATUS_TEXT, candidates, judge, strip_comments, upstream_changes  # noqa: F401  (STATUS_TEXT/candidates/upstream_changes reused by cli.py / tests)
 from intrpt.llm import BudgetExceeded, LLMError, QuotaExhausted, ask
-from intrpt.poc import STATUS_TEXT, candidates, upstream_changes  # noqa: F401  (reused by cli.py / tests)
 
 INDEP_TURNS = aptos_audit.AUDIT_TURNS
 JUDGE_TURNS = 3  # a rejection goes back to the model with the judge's note; capped so each retry isn't another free shot at a false accept
@@ -35,7 +35,7 @@ INDEP_SCHEMA = {
 }
 
 # ponytail: duplicates aptos_audit.PROMPT's harness-API text instead of importing a shared constant, same reason
-# solana_poc.py gives for duplicating solana_audit.PROMPT's: a future change to that file's prompt (the project
+# solana/poc.py gives for duplicating solana_audit.PROMPT's: a future change to that file's prompt (the project
 # rule is to re-run the fixture pair after any such change) never silently changes this one too.
 INDEP_PROMPT = """\
 Another auditor already broke this Aptos Move package's invariant with a test you cannot see. Read the code
@@ -211,9 +211,9 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print, hint:
                 last = INDEP_LAST.format(turn=turn, result=f"passes on the working copy but not on a clean one: {why}", trace="(none)", **t)
                 continue
             log("poc: independent judging whether the test demonstrates the harm ...")
-            # `state`/`condition` share one module (aptos_harness.py) -- a helper function the independent model's
+            # `state`/`condition` share one module (aptos/harness.py) -- a helper function the independent model's
             # own `state` declares and `condition` calls is otherwise invisible to the judge, which only ever saw
-            # `condition`'s own text (the same gap found and fixed for sui_poc.py's judge_condition). `state` is
+            # `condition`'s own text (the same gap found and fixed for sui/poc.py's judge_condition). `state` is
             # written fresh this turn, same trust level as setup/attack, so it goes through strip_comments too.
             judge_condition = (strip_comments(t["state"]) + "\n" + condition) if t["state"] else condition
             # The shared JUDGE_PROMPT is ecosystem-agnostic, so it has no idea `intrpt_init_module` is a real function
@@ -262,7 +262,7 @@ def _result_text(ok: bool | None, reason: str, reached: bool, upstream: bool = F
 
 
 def final_status(pinned_ok: bool | None, head_result: str, independent: dict | None) -> str:
-    """Same rule as solana_poc.py's: fixed = reproduces on the pinned copy but not on upstream HEAD; verified =
+    """Same rule as solana/poc.py's: fixed = reproduces on the pinned copy but not on upstream HEAD; verified =
     pinned_ok + independent passed; otherwise candidate."""
     if pinned_ok and head_result.startswith("NOT reproduced"):
         return "fixed"

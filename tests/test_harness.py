@@ -1,7 +1,8 @@
 import pytest
 
-from intrpt.forge import GeneratedCodeError, check_generated, gen_dir, prepare_workdir
-from intrpt.harness import _single_test, apply_impact_rule, check_poc_body
+from intrpt.evm.forge import GeneratedCodeError, check_generated, gen_dir, prepare_workdir
+from intrpt.evm.harness import _single_test, check_poc_body
+from intrpt.harness import apply_impact_rule
 from intrpt.models import Triage
 
 

@@ -13,7 +13,8 @@ from pathlib import Path
 
 import tomli_w
 
-from intrpt import aptos, chain, files, forge, solana, sui, workspace
+from intrpt import aptos, files, solana, sui, workspace
+from intrpt.evm import chain, forge
 
 _GITHUB = re.compile(r"(?:https?://|git@)?(?:www\.)?github\.com[/:]([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/(?:tree|blob|commit)/([^/?#]+)(/[^?#]*)?)?/?(?:[?#].*)?$")
 CONTRACT_SUFFIXES = (".sol", ".vy", ".vyi")
@@ -27,6 +28,19 @@ DEFAULT_REMAPPINGS = [
     "v4-core/=lib/v4-core/",
     "@uniswap/v4-periphery/=lib/v4-periphery/",
     "permit2/=lib/permit2/",
+    "@uniswap/v2-core/=lib/v2-core/",
+    "@uniswap/v2-periphery/=lib/v2-periphery/",
+    "@uniswap/v3-core/=lib/v3-core/",
+    "@uniswap/v3-periphery/=lib/v3-periphery/",
+    "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+    "@safe-global/safe-contracts/=lib/safe-contracts/contracts/",
+    "@aave/core-v3/=lib/aave-v3-core/contracts/",
+    "@chainlink/contracts/=lib/chainlink/contracts/",
+    "@layerzerolabs/solidity-examples/=lib/layerzero/",
+    "@pythnetwork/pyth-sdk-solidity/=lib/pyth-sdk-solidity/",
+    "@morpho-org/morpho-blue/=lib/morpho-blue/",
+    "@balancer-labs/v2-interfaces/=lib/balancer-v2-interfaces/pkg/interfaces/",
+    "@balancer-labs/v2-vault/=lib/balancer-v2-vault/pkg/vault/",
 ]
 
 

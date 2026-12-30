@@ -2,7 +2,7 @@ import shutil
 
 import pytest
 
-from intrpt import kb
+from intrpt.evm import kb
 
 
 

@@ -1,14 +1,14 @@
 """Compile untrusted Sui Move repos offline: fetch dependencies (network) once into a cache that lives inside the
 project copy itself, then compile/test fully offline against that cache (see vendor()) -- the same two-phase shape
-`aptos.py` uses, not the two-container compile-write/execute-read split Solana needs.
+`aptos/__init__.py` uses, not the two-container compile-write/execute-read split Solana needs.
 
 Confirmed by hand before any of this was written: the Sui framework is an
 *implicit* dependency -- a plain `Move.toml` with no `[dependencies]` entry at all still fetches it, pinned by a
-`rev`, the first time a build sees `use sui::...`. Detection (`aptos.is_sui`/`_implicit_sui`) therefore cannot
+`rev`, the first time a build sees `use sui::...`. Detection (`intrpt.move.is_sui`/`_implicit_sui`) therefore cannot
 assume a `Sui`/`SuiSystem` entry is there. A plain (non-`#[test_only]`) module cannot `use sui::test_scenario` at
 all -- it is itself a test-only module of a dependency, invisible outside test mode -- which is what gives Sui the
 same compile-mode privilege split Aptos has, for an `attack` fragment that must live in its own sibling package
-(`sui_harness.py`, not written yet) rather than the target's own, since a same-package attack could otherwise call
+(`sui/harness.py`, not written yet) rather than the target's own, since a same-package attack could otherwise call
 a `public(package)` function a real external attacker never could.
 """
 
@@ -18,13 +18,14 @@ import subprocess
 import tomllib
 from pathlib import Path
 
-from intrpt import aptos, sandbox
+from intrpt import sandbox
+from intrpt.move import GeneratedCodeError, is_aptos, is_sui, _implicit_sui
 
 DOCKERFILE = sandbox.SUI_DOCKERFILE
 HOME_DIR = ".sui_home"  # inside the project copy itself, so the git-dependency cache survives offline reuse
 BUILD_ENV = "mainnet"  # `sui move build/test` silently defaults to testnet without --build-env; always pin it
 
-# A directory holding only `sui` and `git` (Dockerfile.sui's /opt/intrpt-bin), not the system PATH: confirmed by
+# A directory holding only `sui` and `git` (sui/Dockerfile's /opt/intrpt-bin), not the system PATH: confirmed by
 # hand that plain /usr/bin, even alone, still has bash/perl/curl and hundreds more -- not a real restriction at
 # all. This one structurally blocks a custom resolver binary (`r.<name> = ...`, possibly in a *transitive*
 # dependency's Move.toml, past what `check_dependencies` can see by scanning text) from running, even by a path
@@ -37,22 +38,19 @@ _PATH = "/opt/intrpt-bin"
 _UNTRUSTED_CONFIG = [".sui"]
 _SKIP_DIRS = {"build", HOME_DIR, "intrpt_attacker"}  # compiled output, a stale cache, and intrpt's own generated package
 
-GeneratedCodeError = aptos.GeneratedCodeError  # same meaning, same class: one static-scan error type across ecosystems
-
-
 def detect(repo: Path) -> bool:
-    """A Sui (not Aptos) Move package: reuses aptos.py's shared Move.toml classification, including the implicit-
+    """A Sui (not Aptos) Move package: reuses intrpt.move's shared Move.toml classification, including the implicit-
     framework fallback, so the two ecosystems can never both claim (or both miss) the same manifest."""
     for p in repo.rglob("Move.toml"):
-        if not _SKIP_DIRS.isdisjoint(p.relative_to(repo).parts) or aptos.is_aptos(p):
+        if not _SKIP_DIRS.isdisjoint(p.relative_to(repo).parts) or is_aptos(p):
             continue
-        if aptos.is_sui(p) or aptos._implicit_sui(p):
+        if is_sui(p) or _implicit_sui(p):
             return True
     return False
 
 
 def _is_sui_manifest(p: Path) -> bool:
-    return not aptos.is_aptos(p) and (aptos.is_sui(p) or aptos._implicit_sui(p))
+    return not is_aptos(p) and (is_sui(p) or _implicit_sui(p))
 
 
 def project_root(repo: Path, hint: str = "") -> Path:
@@ -328,7 +326,7 @@ def build(workdir: Path, package: Path) -> str | None:
 
 def preflight(repo: Path, log=print, hint: str = "") -> dict:
     """Checks that cost no LLM quota: whether the package builds offline once its dependencies are vendored.
-    `audit`/`poc` are not wired yet (see sui_audit.py's absence), and neither is value-flow measurement."""
+    `audit`/`poc` are not wired yet (see sui/audit.py's absence), and neither is value-flow measurement."""
     from intrpt import workspace
 
     problems: list[str] = []

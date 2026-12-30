@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import aptos_audit, aptos_harness
+from intrpt.aptos import audit as aptos_audit, harness as aptos_harness
 
 FIXTURES = Path(__file__).parent / "fixtures"
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
@@ -63,7 +63,7 @@ def test_real_run_rejects_the_fixed_vault(tmp_path, monkeypatch):
 
 @docker
 def test_cli_scan_on_the_buggy_vault_runs_poc_too_and_exits_clean(tmp_path, monkeypatch):
-    """The CLI path end to end: `scan` on an Aptos target now runs `poc` too (aptos_poc.py is wired), with no model
+    """The CLI path end to end: `scan` on an Aptos target now runs `poc` too (aptos/poc.py is wired), with no model
     needed for the non-`--validate` default path, and exits 0 -- this never ran before, every earlier test called
     aptos_audit.run directly."""
     from typer.testing import CliRunner

@@ -1,10 +1,10 @@
-"""Hypothesis-driven audit for Sui Move, mirroring audit.py's/aptos_audit.py's flow (plan -> per-hypothesis turns ->
+"""Hypothesis-driven audit for Sui Move, mirroring evm/audit.py's/aptos/audit.py's flow (plan -> per-hypothesis turns ->
 triage) but never sharing their prompts, schemas or turn logic -- EVM's are pinned by a snapshot test
 (tests/test_audit_prompts.py) and must never change as a side effect of this file. It does reuse audit.read_files
-(the path-validation it does, not its suffix list), the same way aptos_audit.py does.
+(the path-validation it does, not its suffix list), the same way aptos/audit.py does.
 
 The model writes `state`/`setup`/`condition`/`attack` (Move, assembled by sui_harness into a sibling
-`intrpt_attacker` package: see sui_harness.py's own docstring for the full design -- object pinning, the generated
+`intrpt_attacker` package: see sui/harness.py's own docstring for the full design -- object pinning, the generated
 `init` wrappers, and the privilege-separation split). A hit is `sui_harness.run_single` returning `ok=True`:
 `condition` true after `setup`, false after `attack`. The result is a CANDIDATE, not a verified finding. No
 `victim_step` yet (Solana/Anchor-only so far) and no value-flow measurement (EVM/Foundry-only).
@@ -16,14 +16,12 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from intrpt import audit, sui, sui_harness
-from intrpt.harness import TRIAGE_SCHEMA, apply_impact_rule
+from intrpt import harness, sui
+from intrpt.sui import harness as sui_harness
+from intrpt.harness import AUDIT_TURNS, MAX_HYPOTHESES, READ_BUDGET, TRIAGE_SCHEMA, apply_impact_rule, check_classifier_refusal
 from intrpt.llm import BudgetExceeded, LLMError, ask, sessions
 from intrpt.models import Hypothesis, Triage
 
-AUDIT_TURNS = audit.AUDIT_TURNS  # INTRPT_ATTACK_ATTEMPTS, same env var as EVM/Aptos
-MAX_HYPOTHESES = audit.MAX_HYPOTHESES  # INTRPT_MAX_HYPOTHESES, same env var as EVM/Aptos
-READ_BUDGET = 200_000
 READ_SUFFIXES = {".move", ".toml", ".md"}
 
 SCHEMA = {
@@ -404,12 +402,12 @@ def untested_entry_functions(root: Path) -> list[str]:
 
 
 def read_files(workdir: Path, paths: list[str], budget: int) -> tuple[str, int, list[str]]:
-    return audit.read_files(workdir, paths, budget, suffixes=READ_SUFFIXES)
+    return harness.read_files(workdir, paths, budget, suffixes=READ_SUFFIXES)
 
 
 def triage_files(root: Path, budget: int = 200_000) -> str:
     """The whole package source if it fits. Else every .move file truncated by budget, in no particular priority
-    order -- mirrors aptos_audit.py's own triage_files, same rationale (small surface, acceptable simplification)."""
+    order -- mirrors aptos/audit.py's own triage_files, same rationale (small surface, acceptable simplification)."""
     from intrpt import files
 
     mv = sorted(p for p in root.rglob("*.move") if not _SKIP_DIRS & set(p.relative_to(root).parts))
@@ -439,7 +437,7 @@ def _prepare(repo: Path, workdir: Path, hint: str = "") -> Path:
     runs on it with a trivial, no-op attack before any LLM call: a package `sui_harness.run_single` cannot handle for
     a structural reason (an unsafe manifest value, no module declared at all, ...) must fail here, once, not as a
     `GeneratedCodeError` fed back to the model on every turn of every hypothesis. Returns the whole snapshot's
-    workdir (not the package dir): the harness needs the whole snapshot mounted, same as aptos_audit.py's `_prepare`.
+    workdir (not the package dir): the harness needs the whole snapshot mounted, same as aptos/audit.py's `_prepare`.
     `hint` picks the right package in a monorepo with more than one Sui Move package, same as `sui.project_root`'s
     own parameter -- dropped in an earlier version, which fetched the right package but then audited without it."""
     work = sui.prepare_workdir(repo, workdir)
@@ -471,7 +469,7 @@ def plan(root: Path, model: str, k: int, log, notes: str = "", avoid: list[Hypot
                     plan_.append(Hypothesis(id=hid, description=h["title"], hypothesis=h["idea"]))
             if plan_:
                 return plan_[:k]
-            audit.check_classifier_refusal(out.get("note", ""))
+            check_classifier_refusal(out.get("note", ""))
             # the schema cannot require `hypotheses` (a `read` turn has none), so an empty plan must be asked for again
             last = "\nYour `plan` held no hypotheses. Submit `plan` again with them in the `hypotheses` array, not only in the text.\n"
             continue

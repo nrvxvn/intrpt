@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import sui_audit, sui_harness
+from intrpt.sui import audit as sui_audit, harness as sui_harness
 
 FIXTURES = Path(__file__).parent / "fixtures"
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
@@ -65,7 +65,7 @@ def test_real_run_rejects_the_fixed_vault(tmp_path, monkeypatch):
 @docker
 def test_cli_scan_runs_audit_then_poc_for_sui_end_to_end(tmp_path, monkeypatch):
     """The CLI path end to end: `scan` runs `audit` then `poc` for a Sui target (the guard that used to stop `poc`
-    for Sui, before sui_poc.py existed, is gone)."""
+    for Sui, before sui/poc.py existed, is gone)."""
     from typer.testing import CliRunner
 
     from intrpt import workspace

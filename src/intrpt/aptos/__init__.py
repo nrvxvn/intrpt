@@ -7,7 +7,7 @@ hand: it is simply not found, since `#[test_only]` items are excluded from a non
 NOT sufficient for privilege separation: `#[test_only]`/`#[test(...)]` items are *stripped silently*, not rejected,
 by a plain compile, so a model could smuggle its own `#[test(victim = @...)]` function into what looks like a
 harmless attack module -- it would compile fine (the smuggled function is just excluded), then run as an ordinary
-Move unit test the moment the same file is compiled in test mode. aptos_harness.py (not written yet) must therefore
+Move unit test the moment the same file is compiled in test mode. aptos/harness.py (not written yet) must therefore
 also statically reject any attribute (`#[`), and `module`/`script`/`friend` declarations, in a model-supplied
 fragment: the compile-mode split handles the *signer* backdoor, not a hidden test smuggled in alongside it.
 """
@@ -19,6 +19,7 @@ import tomllib
 from pathlib import Path
 
 from intrpt import sandbox
+from intrpt.move import GeneratedCodeError, SKIP_DIRS as _SKIP_DIRS, _addresses_and_deps, is_aptos, is_sui, _implicit_sui
 
 DOCKERFILE = sandbox.APTOS_DOCKERFILE
 HOME_DIR = ".move_home"  # inside the project copy itself, so the git-dependency cache survives offline reuse
@@ -26,67 +27,9 @@ ENV = {"APTOS_DISABLE_TELEMETRY": "1", "GIT_TERMINAL_PROMPT": "0", "GIT_ALLOW_PR
 
 # Config that could point `aptos` at credentials or a different registry/profile than the one intrpt sets up.
 _UNTRUSTED_CONFIG = [".aptos"]  # `aptos init`'s profile dir: can hold a real testnet/mainnet private key
-_SKIP_DIRS = {"build", HOME_DIR, ".sui_home", "intrpt_attacker"}  # compiled output, both ecosystems' dependency caches
-# (".sui_home" duplicates sui.HOME_DIR as a literal: sui.py imports this module, so importing back would cycle), and
-# intrpt's own generated package -- is_aptos/is_sui/_implicit_sui are called by sui.py too, sometimes against an
-# ALREADY-VENDORED Sui workdir (confirmed by hand: a real crash, IsADirectoryError on a directory literally named
-# ".move" inside the vendored Sui framework's own git cache, `*.move` matching any name ending in ".move", the bare
-# directory name included -- without this, _implicit_sui's rglob had no reason to skip that whole cache tree).
-
-
-class GeneratedCodeError(ValueError):
-    pass
-
-
-def _addresses_and_deps(manifest: Path) -> tuple[dict, dict]:
-    try:
-        data = tomllib.loads(manifest.read_text(errors="replace"))
-    except tomllib.TOMLDecodeError:
-        return {}, {}
-    return data.get("addresses", {}), data.get("dependencies", {})
-
-
-def _dep_urls(deps: dict) -> list[str]:
-    return [v["git"] for v in deps.values() if isinstance(v, dict) and "git" in v]
-
-
-def is_aptos(manifest: Path) -> bool:
-    """`MoveStdlib` alone is NOT a signal: every Move dialect, Sui included, has one -- only `AptosFramework`/
-    `AptosStdlib` (names no other dialect uses) and the aptos-core URL/address shapes are Aptos-specific."""
-    addrs, deps = _addresses_and_deps(manifest)
-    if {"AptosFramework", "AptosStdlib"} & deps.keys():
-        return True
-    if any("aptos-labs" in u or "aptos-core" in u for u in _dep_urls(deps)):
-        return True
-    return "aptos_framework" in addrs or "aptos_std" in addrs
-
-
-def is_sui(manifest: Path) -> bool:
-    addrs, deps = _addresses_and_deps(manifest)
-    if {"Sui", "SuiSystem"} & deps.keys():
-        return True
-    if any("mystenlabs" in u.lower() for u in _dep_urls(deps)):
-        return True
-    return "sui" in addrs and "std" in addrs and "aptos_std" not in addrs
-
-
-_USE_SUI_FRAMEWORK = re.compile(r"\bsui::")
-
-
-def _implicit_sui(manifest: Path) -> bool:
-    """A real, common Sui shape neither `is_sui` nor `is_aptos` can see: the framework fetched implicitly, so a
-    package can depend on *other*, third-party things in `[dependencies]` and still name no Sui/Aptos framework
-    entry at all (confirmed by hand). Decided from the package's own `.move` sources instead -- callers only reach
-    this once `is_aptos`/`is_sui` already said no, regardless of whether `[dependencies]` is empty or not."""
-    pkg = manifest.parent
-    for p in pkg.rglob("*.move"):
-        if not _SKIP_DIRS.isdisjoint(p.relative_to(pkg).parts):
-            continue
-        if not p.is_file():
-            continue  # `*.move` also matches a directory literally named ".move" (e.g. a git cache) -- not a source file
-        if _USE_SUI_FRAMEWORK.search(p.read_text(errors="replace")):
-            return True
-    return False
+# is_aptos/is_sui/_implicit_sui/GeneratedCodeError and the shared _SKIP_DIRS live in intrpt.move: Aptos and Sui
+# classification and the one static-scan error type both harnesses raise, used by both ecosystems, neither
+# importing the other's module.
 
 
 def detect(repo: Path) -> bool:
@@ -284,7 +227,7 @@ def preflight(repo: Path, log=print, hint: str = "") -> dict:
     """Checks that cost no LLM quota: whether the package builds offline once its dependencies are vendored.
     `hint`: the Move package's own path inside `repo` (sources.fetch's `package_hint`), so a monorepo with more
     than one Aptos Move.toml checks the one that was actually picked, not whichever sorts first alphabetically.
-    `audit`/`poc` are not wired yet (see aptos_audit.py's absence), and neither is value-flow measurement."""
+    `audit`/`poc` are not wired yet (see aptos/audit.py's absence), and neither is value-flow measurement."""
     from intrpt import workspace
 
     problems: list[str] = []

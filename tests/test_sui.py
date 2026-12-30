@@ -1,4 +1,4 @@
-"""Docker-gated: offline vendor/build of the sui_vault fixture pair through the real Dockerfile.sui sandbox, and a
+"""Docker-gated: offline vendor/build of the sui_vault fixture pair through the real sui/Dockerfile sandbox, and a
 real `sources.fetch`-level run (not just direct sui.py calls)."""
 
 import shutil

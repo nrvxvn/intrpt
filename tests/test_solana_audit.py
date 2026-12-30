@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import solana, solana_audit, solana_poc
+from intrpt import solana
+from intrpt.solana import audit as solana_audit, poc as solana_poc
 from intrpt.models import Hypothesis
 
 FIXTURES = Path(__file__).parent / "fixtures"

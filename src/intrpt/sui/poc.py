@@ -2,7 +2,7 @@
 a fresh clone of upstream HEAD, list upstream commits on the package's source files, and (with --validate) a
 second model writes its own `setup`/`attack` around the candidate's own fixed `inputs`/`state`/`condition`, never
 seeing the original `setup`/`attack`, only the hypothesis text and the earlier test's trace -- mirrors
-aptos_poc.py's design, with two differences: `inputs` is also fixed here (unlike Aptos, which has no such list),
+aptos/poc.py's design, with two differences: `inputs` is also fixed here (unlike Aptos, which has no such list),
 since `condition`'s and `attack`'s own signatures are generated from it -- letting the independent model redeclare
 it would let it narrow or widen the attack surface instead of reproving the same one; and `state` is fixed too
 (Aptos's independent model does get to write its own), confirmed necessary by hand: `condition` and `state` share
@@ -10,7 +10,7 @@ one module, so `condition` may call a helper `state` declares, and a second mode
 could leave `condition` either refusing to compile (an honest proof blocked) or, worse, silently calling a
 same-named helper that means something else -- freezing `state` alongside `condition` closes both. `state` is
 also shown to the judge together with `condition` (not just `condition` alone), so a helper it calls cannot hide a
-decision the judge never sees. No `victim_step` (sui_audit.py does not have one yet either, Solana/Anchor-only
+decision the judge never sees. No `victim_step` (sui/audit.py does not have one yet either, Solana/Anchor-only
 so far).
 
 Value flows (poc.py's level 1) stay EVM only: Foundry's `vm.recordLogs()`/`Transfer` decoding has no Move
@@ -22,10 +22,10 @@ import re
 import shutil
 from pathlib import Path
 
-from intrpt import sources, sui, sui_audit, sui_harness, workspace
-from intrpt.harness import JUDGE_SCHEMA, judge  # noqa: F401  (JUDGE_SCHEMA reused by tests, shared with harness.py's other callers)
+from intrpt import sources, sui, workspace
+from intrpt.sui import audit as sui_audit, harness as sui_harness
+from intrpt.harness import JUDGE_SCHEMA, STATUS_TEXT, candidates, judge, upstream_changes  # noqa: F401  (JUDGE_SCHEMA/STATUS_TEXT/candidates/upstream_changes reused by tests/cli.py)
 from intrpt.llm import BudgetExceeded, LLMError, QuotaExhausted, ask
-from intrpt.poc import STATUS_TEXT, candidates, upstream_changes  # noqa: F401  (reused by cli.py / tests)
 
 INDEP_TURNS = sui_audit.AUDIT_TURNS
 JUDGE_TURNS = 3  # a rejection goes back to the model with the judge's note; capped so each retry isn't another free shot at a false accept
@@ -43,7 +43,7 @@ INDEP_SCHEMA = {
 }
 
 # ponytail: duplicates sui_audit.PROMPT's harness-API text instead of importing a shared constant, same reason
-# aptos_poc.py gives for duplicating aptos_audit.PROMPT's: a future change to that file's prompt (the project
+# aptos/poc.py gives for duplicating aptos_audit.PROMPT's: a future change to that file's prompt (the project
 # rule is to re-run the fixture pair after any such change) never silently changes this one too.
 INDEP_PROMPT = """\
 Another auditor already broke this Sui Move package's invariant with a test you cannot see. Read the code yourself
@@ -244,7 +244,7 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print, hint:
             # the judge is shown `state` together with `condition`: a helper `condition` calls (both share one
             # module) is otherwise invisible to it, letting it miss what the condition's own decision depends on.
             judge_condition = (state + "\n" + condition) if state else condition
-            # Same reasoning as aptos_poc.py's judge-attack note: `attack` can now call a function that was never
+            # Same reasoning as aptos/poc.py's judge-attack note: `attack` can now call a function that was never
             # genuinely `public` on the real chain. `attack`'s own generated Move function stands in for the
             # attacker's whole PTB, one or more commands, so calling it directly, and using its return value in
             # later statements, IS realistic; a judge unaware of this could wrongly credit a finding that instead
@@ -288,7 +288,7 @@ def _result_text(ok: bool | None, reason: str, reached: bool, upstream: bool = F
 
 
 def final_status(pinned_ok: bool | None, head_result: str, independent: dict | None) -> str:
-    """Same rule as aptos_poc.py's/solana_poc.py's: fixed = reproduces on the pinned copy but not on upstream HEAD;
+    """Same rule as aptos/poc.py's/solana/poc.py's: fixed = reproduces on the pinned copy but not on upstream HEAD;
     verified = pinned_ok + independent passed; otherwise candidate."""
     if pinned_ok and head_result.startswith("NOT reproduced"):
         return "fixed"

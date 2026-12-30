@@ -127,13 +127,13 @@ Files in `poc/`: `<id>.t.sol`, `<id>.independent.t.sol` (+ `<id>.independent.jud
 
 ## Sandbox
 
-Build and dependency installation run in a container **with** network (no target code executes there). Tests run in a container **without** network. Both: read-only root, no capabilities, non-root user, memory/CPU/process limits, only the working copy mounted. The image (`src/intrpt/Dockerfile`) is built on first use; downloaded compilers are kept in the `intrpt-svm` Docker volume.
+Build and dependency installation run in a container **with** network (no target code executes there). Tests run in a container **without** network. Both: read-only root, no capabilities, non-root user, memory/CPU/process limits, only the working copy mounted. The image (`src/intrpt/evm/Dockerfile`) is built on first use; downloaded compilers are kept in the `intrpt-svm` Docker volume.
 
 `INTRPT_NO_SANDBOX=1` runs `forge` on the host with no isolation: only for code you wrote. It needs Foundry 1.10.1 installed.
 
-Solana/Anchor uses its own image (`src/intrpt/Dockerfile.solana`) with the same split: `cargo vendor` has network, `cargo build-sbf` and every generated test run without it. A generated test additionally runs in two separate containers, one with a writable `target/` to compile, one fully read-only to execute.
+Solana/Anchor uses its own image (`src/intrpt/solana/Dockerfile`) with the same split: `cargo vendor` has network, `cargo build-sbf` and every generated test run without it. A generated test additionally runs in two separate containers, one with a writable `target/` to compile, one fully read-only to execute.
 
-Aptos and Sui each use their own image (`src/intrpt/Dockerfile.aptos`, `src/intrpt/Dockerfile.sui`), the respective CLI as a release binary pinned by version/tag and sha256 per architecture: vendoring dependencies has network, the compile and test commands run without it.
+Aptos and Sui each use their own image (`src/intrpt/aptos/Dockerfile`, `src/intrpt/sui/Dockerfile`), the respective CLI as a release binary pinned by version/tag and sha256 per architecture: vendoring dependencies has network, the compile and test commands run without it.
 
 ## Files
 

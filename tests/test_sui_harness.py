@@ -1,4 +1,4 @@
-"""Docker-gated: assemble and run a real exploit against the sui_vault fixture pair through sui_harness.py's
+"""Docker-gated: assemble and run a real exploit against the sui_vault fixture pair through sui/harness.py's
 privilege-separated assembly (logic+attack in plain, non-test-only modules; setup alone in a #[test_only] driver,
 which also carries the generated `extend module` init wrapper(s), called automatically before setup runs), not
 just a hand-written test file. Also the bypass attempts the design is meant to stop (a decoy shared object, a
@@ -11,7 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import sui, sui_harness
+from intrpt import sui
+from intrpt.sui import harness as sui_harness
 
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
 
@@ -434,7 +435,7 @@ def test_file_index_only_tags_the_function_the_marker_belongs_to(tmp_path, monke
     """`rewrite_private_entry_as_public`'s marker sits directly in front of ITS OWN rewritten function -- a
     genuinely `public` function declared right after must never inherit the tag (a window-based check, not a
     line-anchored one, would leak it onto the wrong function and wrongly forbid composing that one atomically)."""
-    from intrpt import sui_audit
+    from intrpt.sui import audit as sui_audit
 
     (tmp_path / "Move.toml").write_text('[package]\nname = "x"\n\n[addresses]\nx = "0x100"\n')
     (tmp_path / "sources").mkdir()

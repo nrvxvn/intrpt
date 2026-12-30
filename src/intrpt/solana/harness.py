@@ -4,7 +4,7 @@ The model writes `state`/`setup`/`condition`/`attack` (plain functions; no `use`
 `#[derive]`, no bare `std`/`core`, no printing, no forged pubkeys: see check_generated_parts). intrpt owns
 everything else:
 
-- `intrpt_harness` (src/intrpt/solana_runtime): `SetupChain` can act as the admin and the victims (setup's own
+- `intrpt_harness` (src/intrpt/solana/runtime): `SetupChain` can act as the admin and the victims (setup's own
   legitimate participants); `Chain`, which `condition` and `attack` get, can only act as the attacker (or a key
   minted during the attack) — never exposes a signing key beyond `Key.pubkey()`, never lets `attack` impersonate a
   victim or the admin, and panics on a `send*` signed by a key minted during setup, so a privileged key can't be
@@ -30,8 +30,8 @@ from pathlib import Path
 
 from intrpt import solana
 
-RUNTIME_CRATE = Path(__file__).with_name("solana_runtime")
-RUNNER_LOCKFILE = Path(__file__).with_name("solana_runner_Cargo.lock")
+RUNTIME_CRATE = Path(__file__).with_name("runtime")
+RUNNER_LOCKFILE = Path(__file__).with_name("runner_Cargo.lock")
 _BASE58 = r"[1-9A-HJ-NP-Za-km-z]{32,44}"
 
 # The model writes plain functions, never statements that could read/flip state across them, escape the LiteSVM

@@ -1,11 +1,12 @@
-"""Offline unit tests for solana_poc.py: `_prepare`/`run_single`/git calls are stubbed, like
-test_solana_audit.py's test_plan_attack_triage_offline, so these need no Docker, no model and no network.
+"""Offline unit tests for solana/poc.py: `_prepare`/`run_single`/git calls are stubbed, like
+test_solana/audit.py's test_plan_attack_triage_offline, so these need no Docker, no model and no network.
 A few tests at the bottom are Docker-gated and build the real `solana_vault` fixture pair."""
 
 import json
 from pathlib import Path
 
-from intrpt import harness, solana, solana_poc
+from intrpt import harness, solana
+from intrpt.solana import poc as solana_poc
 from test_solana_harness import DOS_PARTS
 from test_solana_harness import PARTS as VAULT_PARTS
 from test_solana_harness import docker

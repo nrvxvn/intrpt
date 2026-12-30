@@ -5,8 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import forge, sandbox
-from intrpt.forge import LOCKED, harden_config, prepare_workdir, run_forge
+from intrpt import sandbox
+from intrpt.evm import forge
+from intrpt.evm.forge import LOCKED, harden_config, prepare_workdir, run_forge
 
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
 
@@ -229,7 +230,7 @@ def test_compiler_paths_from_the_repo_are_dropped(tmp_path):
 
 
 def test_strip_comments_keeps_code_and_strings():
-    from intrpt import forge
+    from intrpt.evm import forge
 
     assert "etch" not in forge.strip_comments("a(); // vm.etch here\n/* vm.etch */ b();")
     s = 'string u = "http://x"; vm.etch(a, b);'

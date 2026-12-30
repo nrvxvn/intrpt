@@ -1,11 +1,11 @@
-"""Hypothesis-driven audit for Solana/Anchor, mirroring audit.py's flow (plan -> per-hypothesis turns -> triage) but
-never sharing its prompts, schemas or turn logic: audit.py's EVM prompts/schema are pinned by a snapshot test
-(tests/test_audit_prompts.py) and must never change as a side effect of this file. It does reuse audit.read_files
-(the path-validation it does, not its suffix list) since that has nothing to do with EVM's prompt text.
+"""Hypothesis-driven audit for Solana/Anchor, mirroring intrpt.evm.audit's flow (plan -> per-hypothesis turns ->
+triage) but never sharing its prompts, schemas or turn logic: EVM's prompts/schema are pinned by a snapshot test
+(tests/test_audit_prompts.py) and must never change as a side effect of this file. It does reuse intrpt.harness's
+read_files (the path-validation it does, not its suffix list) since that has nothing to do with EVM's prompt text.
 
 The model writes `state`/`setup`/`condition`/`attack` (Rust, assembled by solana_harness into a generated test crate
-and run through intrpt_harness, which enforces privilege separation structurally: see solana_harness.py and
-src/intrpt/solana_runtime). A hit is a test that passes in intrpt's own run: `condition` true after `setup`, false
+and run through intrpt_harness, which enforces privilege separation structurally: see solana/harness.py and
+src/intrpt/solana/runtime). A hit is a test that passes in intrpt's own run: `condition` true after `setup`, false
 after `attack` — or, when `victim_step` is used, `condition` around it on a no-attack baseline and right after the
 attack instead (see solana_harness.run_single), never both checks at once. The result is a CANDIDATE, not a
 verified finding.
@@ -17,19 +17,17 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from intrpt import audit, files, solana, solana_harness
-from intrpt.harness import TRIAGE_SCHEMA, apply_impact_rule
+from intrpt import files, harness
+from intrpt import solana
+from intrpt.solana import harness as solana_harness
+from intrpt.harness import AUDIT_TURNS, MAX_HYPOTHESES, READ_BUDGET, TRIAGE_SCHEMA, apply_impact_rule, check_classifier_refusal
 from intrpt.llm import BudgetExceeded, LLMError, ask, sessions
 from intrpt.models import Hypothesis, Triage
 
-AUDIT_TURNS = audit.AUDIT_TURNS  # INTRPT_ATTACK_ATTEMPTS, same env var as EVM
-MAX_HYPOTHESES = audit.MAX_HYPOTHESES  # INTRPT_MAX_HYPOTHESES, same env var as EVM
-READ_CAP = 50_000
-READ_BUDGET = 200_000
 READ_SUFFIXES = {".rs", ".toml", ".md", ".ts"}
 VICTIMS = 2  # fixed, not exposed to the model: a second victim is needed for a multi-user scenario (one victim's
 # own action affecting another's share/position), which a single victim cannot express at all. The harness
-# (solana_runtime's SetupChain/VictimChain, both `victims: Vec<Key>`) already supported any count generically
+# (solana/runtime's SetupChain/VictimChain, both `victims: Vec<Key>`) already supported any count generically
 # before this change -- 1 was never a structural limit, just an unexercised constant.
 
 SCHEMA = {
@@ -366,7 +364,7 @@ def file_index(workdir: Path, root: Path, max_chars: int = 40_000) -> str:
 
 
 def read_files(workdir: Path, paths: list[str], budget: int) -> tuple[str, int, list[str]]:
-    return audit.read_files(workdir, paths, budget, suffixes=READ_SUFFIXES)
+    return harness.read_files(workdir, paths, budget, suffixes=READ_SUFFIXES)
 
 
 _IX_CALL = re.compile(r'\bix\(\s*[^,]+,\s*"(\w+)"')
@@ -496,7 +494,7 @@ def plan(workdir: Path, root: Path, model: str, k: int, log, notes: str = "", av
                     plan_.append(Hypothesis(id=hid, description=h["title"], hypothesis=h["idea"]))
             if plan_:
                 return plan_[:k]
-            audit.check_classifier_refusal(out.get("note", ""))
+            check_classifier_refusal(out.get("note", ""))
             # the schema cannot require `hypotheses` (a `read` turn has none), so an empty plan must be asked for again
             last = "\nYour `plan` held no hypotheses. Submit `plan` again with them in the `hypotheses` array, not only in the text.\n"
             continue

@@ -8,21 +8,17 @@ and write the standalone test and a report draft. Nothing here is sent anywhere.
 import json
 import re
 import shutil
-import subprocess
 from pathlib import Path
-from urllib.parse import quote
 
-from intrpt import forge, sources, workspace
+from intrpt import sources, workspace
+from intrpt.evm import forge
+from intrpt.evm.harness import build_resolving_deps, replay_trace, run_single
 from intrpt.files import imported_files
-from intrpt.harness import build_resolving_deps, replay_trace, run_single
+from intrpt.harness import STATUS_TEXT, candidates, upstream_changes  # noqa: F401  (reused by cli.py / tests)
 from intrpt.llm import BudgetExceeded, LLMError, QuotaExhausted
 
 _CONTRACT = re.compile(r"contract\s+(Intrpt(?:Audit|PoC)_\d+)\s+is\s+Test")
 _TEST = re.compile(r"function\s+(test_audit_\d+)\s*\(")
-
-
-def candidates(audit_json: Path) -> list[dict]:
-    return [r for r in json.loads(audit_json.read_text()) if r.get("status") == "candidate"]
 
 
 def names(source: str) -> tuple[str, str]:
@@ -45,34 +41,6 @@ def reproduces(root: Path, source: str, log=print, trace: bool = False) -> tuple
         return ok, "" if ok else (reason or "")[:200], (replay_trace(work, contract, test, 12_000) if ok and trace else "")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-
-
-def _gh(path: str, jq: str) -> str:
-    try:
-        r = subprocess.run(["gh", "api", path, "--jq", jq], capture_output=True, text=True, timeout=60)
-    except (subprocess.SubprocessError, OSError):
-        return ""
-    return r.stdout.strip() if r.returncode == 0 else ""
-
-
-def upstream_changes(repo_url: str, since: str, files: list[str], limit: int = 5) -> dict[str, list[str]]:
-    """Commits after `since` (ISO date) per file, from the GitHub API: `date message`."""
-    m = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)", repo_url)
-    if not m:
-        return {}
-    out = {}
-    for f in files:
-        rows = _gh(f"repos/{m[1]}/commits?path={quote(f)}&since={quote(since)}&per_page={limit}", '.[] | .commit.author.date[0:10] + " " + (.commit.message | split("\\n")[0])')
-        if rows:
-            out[f] = rows.splitlines()
-    return out
-
-
-STATUS_TEXT = {
-    "verified": "VERIFIED (two proofs; not seen fixed on HEAD). Not yet a finding to report: read the code",
-    "fixed": "FIXED UPSTREAM: does not reproduce on HEAD",
-    "candidate": "CANDIDATE, not verified",
-}
 
 
 def final_status(ok: bool | None, head_result: str, independent: dict | None) -> str:
@@ -159,7 +127,7 @@ def _check_head(meta: dict, snapshot: Path, root: Path, source: str, head: str, 
 
 def run(slug: str, cand: dict, meta: dict, poc_dir: Path, log=print, validate: bool = False, model: str = "sonnet") -> dict:
     """Check one candidate and write poc/<id>.t.sol, poc/<id>.md and poc/<id>.json. Returns the checks (with `status`)."""
-    from intrpt import validate as v
+    from intrpt.evm import validate as v
 
     snapshot = workspace.tdir(slug) / "repo"
     root = snapshot / (meta.get("root") or ".")

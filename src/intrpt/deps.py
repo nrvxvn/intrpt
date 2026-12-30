@@ -24,6 +24,19 @@ ALLOWLIST = {
     "openzeppelin-uniswap-hooks": "https://github.com/OpenZeppelin/uniswap-hooks",
     "solady": "https://github.com/Vectorized/solady",
     "solmate": "https://github.com/transmissions11/solmate",
+    "v2-core": "https://github.com/Uniswap/v2-core",
+    "v2-periphery": "https://github.com/Uniswap/v2-periphery",
+    "v3-core": "https://github.com/Uniswap/v3-core",
+    "v3-periphery": "https://github.com/Uniswap/v3-periphery",
+    "openzeppelin-contracts-upgradeable": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+    "safe-contracts": "https://github.com/safe-global/safe-contracts",
+    "aave-v3-core": "https://github.com/aave/aave-v3-core",
+    "chainlink": "https://github.com/smartcontractkit/chainlink",
+    "layerzero": "https://github.com/LayerZero-Labs/solidity-examples",
+    "pyth-sdk-solidity": "https://github.com/pyth-network/pyth-sdk-solidity",
+    "morpho-blue": "https://github.com/morpho-org/morpho-blue",
+    "balancer-v2-interfaces": "https://github.com/balancer/balancer-v2-monorepo",
+    "balancer-v2-vault": "https://github.com/balancer/balancer-v2-monorepo",
 }
 CACHE = Path.home() / ".cache" / "intrpt" / "deps"
 MAX_TAGS = 40

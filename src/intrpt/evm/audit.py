@@ -8,23 +8,19 @@ CANDIDATE, not a verified finding: a human reads it, and `intrpt poc` re-checks 
 """
 
 import json
-import os
 import re
 import shutil
 import textwrap
 from pathlib import Path
 
-from intrpt import forge, kb
+from intrpt import harness
+from intrpt.evm import forge, kb
+from intrpt.evm.harness import POC_CHEATCODES, build_resolving_deps, check_no_wrappers, check_poc_body, replay_trace, run_single
 from intrpt.files import NON_SOURCE_DIRS, _src_dir, doc_files, profile, setup_files, triage_files
-from intrpt.harness import POC_CHEATCODES, TRIAGE_SCHEMA, apply_impact_rule, build_resolving_deps, check_no_wrappers, check_poc_body, replay_trace, run_single
+from intrpt.harness import AUDIT_TURNS, MAX_HYPOTHESES, READ_CAP, READ_BUDGET, TRIAGE_SCHEMA, apply_impact_rule, check_classifier_refusal
 from intrpt.llm import BudgetExceeded, LLMError, ask, sessions, shared
 from intrpt.models import Hypothesis, Triage
 
-# The second name of each variable is the one used up to 1.0.0, still honoured.
-AUDIT_TURNS = int(os.environ.get("INTRPT_ATTACK_ATTEMPTS") or os.environ.get("INTRPT_AUDIT_TURNS") or 8)  # model answers per hypothesis
-MAX_HYPOTHESES = int(os.environ.get("INTRPT_MAX_HYPOTHESES") or os.environ.get("INTRPT_MAX_IDEAS") or 12)
-READ_CAP = 50_000  # chars of one file shown to the model (a longer one is cut, and the cut is announced)
-READ_BUDGET = 200_000  # chars of files shown per hypothesis (too low and hypotheses run out before they can test)
 READ_SUFFIXES = {".sol", ".vy", ".vyi", ".md", ".toml", ".txt"}
 
 SCHEMA = {
@@ -223,23 +219,6 @@ Files you have read so far:
 {last}{notes}"""
 
 
-# The model sometimes self-reports that an earlier turn's answer was cut by Anthropic's own output safety
-# classifier (real exploit content against a named, real, live contract can trigger it): with the `claude` CLI
-# backend there is no fallback for that (unlike `--llm anthropic`'s "server-side-fallback" beta, backends.py), so
-# the next turns just repeat the same refusal. Caught here, once, to fail fast with an actionable message instead
-# of spending the remaining turns on an identical outcome.
-CLASSIFIER_REFUSAL_RE = re.compile(r"(?:safety|content) classifier", re.I)
-
-
-def check_classifier_refusal(note: str) -> None:
-    if CLASSIFIER_REFUSAL_RE.search(note or ""):
-        raise LLMError(
-            "the model's own answer was blocked by a safety classifier (this can happen when describing an attack on a "
-            "real, named, live contract): retry with --llm anthropic, which has a fallback configured for this, or "
-            "--model opus"
-        )
-
-
 def plan(workdir: Path, repo: Path, model: str, k: int, log, notes: str = "", avoid: list[Hypothesis] | None = None) -> list[Hypothesis]:
     """The model reads the code and writes the attack hypotheses itself, like a first pass at a terminal.
     `avoid` = hypotheses a previous run already tried (e.g. a prior `--replan`): told apart from `notes` (untrusted
@@ -307,29 +286,8 @@ def file_index(workdir: Path, max_chars: int = 40_000) -> str:
     return "\n".join(lines)[:max_chars]
 
 
-def read_files(workdir: Path, paths: list[str], budget: int, suffixes: set[str] = READ_SUFFIXES) -> tuple[str, int, list[str]]:
-    """Files the model asked for, rendered as <file> data. Only regular text files that resolve INSIDE the repo copy (a symlink
-    or `..` that leaves it is refused)."""
-    root, out, refused = workdir.resolve(), [], []
-    for raw in paths[:6]:
-        m = re.fullmatch(r"(.+?):(\d+)-(\d+)", raw.strip())
-        name, lo, hi = (m[1], int(m[2]), int(m[3])) if m else (raw, None, None)
-        p = (root / name).resolve()
-        if not p.is_relative_to(root) or not p.is_file() or p.suffix not in suffixes or ".git" in p.relative_to(root).parts:
-            refused.append(raw)
-            continue
-        full = p.read_text(errors="replace")
-        if lo is not None:
-            full = "\n".join(full.splitlines()[max(lo, 1) - 1 : hi])
-        text = full[: min(READ_CAP, budget)]
-        if not text:
-            refused.append(raw + " (read budget exhausted)")
-            continue
-        budget -= len(text)
-        cut = f"\n[cut: {len(text)} of {len(full)} chars shown; read the rest with a line range]" if len(text) < len(full) else ""
-        rng = f' lines="{lo}-{hi}"' if lo is not None else ""
-        out.append(f'<file path="{p.relative_to(root).as_posix()}"{rng}>\n{text}{cut}\n</file>')
-    return "\n\n".join(out), budget, refused
+def read_files(workdir: Path, paths: list[str], budget: int) -> tuple[str, int, list[str]]:
+    return harness.read_files(workdir, paths, budget, suffixes=READ_SUFFIXES)
 
 
 def test_source_of(n: int, t: dict, prefix: str = "IntrptAudit", extra: str = "", before: str = "", after: str = "") -> str:

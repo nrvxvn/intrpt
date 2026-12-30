@@ -1,4 +1,4 @@
-"""Docker-gated: offline vendor/build/test of the aptos_vault fixture pair through the real Dockerfile.aptos sandbox,
+"""Docker-gated: offline vendor/build/test of the aptos_vault fixture pair through the real aptos/Dockerfile sandbox,
 the two-compile privilege-separation check the whole aptos_harness design (not yet written) depends on, and a real
 `sources.fetch`-level run (not just direct aptos.py calls)."""
 
@@ -80,7 +80,7 @@ def test_has_sui_package_finds_a_sui_manifest_with_no_dependencies_entry(tmp_pat
 def test_implicit_sui_skips_a_vendored_sui_cache_directory_literally_named_dot_move(tmp_path):
     """Regression: a real crash the first live Sui `audit` run surfaced. `_implicit_sui`'s own `rglob("*.move")`
     is filtered by `aptos._SKIP_DIRS`, which only ever knew Aptos's own cache dir name (`.move_home`) -- called
-    against an ALREADY-VENDORED Sui workdir (new in sui_audit.py's `_prepare`), it recursed into Sui's vendor cache
+    against an ALREADY-VENDORED Sui workdir (new in sui/audit.py's `_prepare`), it recursed into Sui's vendor cache
     (`.sui_home`) and `*.move` matched a directory literally named `.move` inside it (the git-clone cache root),
     crashing with `IsADirectoryError` on `.read_text()`. `_SKIP_DIRS` must also know Sui's cache dir name."""
     (tmp_path / "Move.toml").write_text('[package]\nname = "vault"\nedition = "2024.beta"\n\n[addresses]\nvault = "0x0"\n')
@@ -172,7 +172,7 @@ def test_fixed_vault_also_builds_offline(tmp_path):
 
 @docker
 def test_exploit_passes_on_the_buggy_vault_and_aborts_on_the_fixed_one(tmp_path):
-    """Not yet exercised through `aptos_harness.py` (doesn't exist): a committed exploit module, run through the
+    """Not yet exercised through `aptos/harness.py` (doesn't exist): a committed exploit module, run through the
     real sandbox, standing in for the harness's own pass/fail check until it exists. Checks the exact `[ PASS ]`
     line for the expected test, not just a zero exit code: a file with zero tests discovered also exits 0."""
     buggy = aptos.prepare_workdir(FIXTURES / "aptos_vault", tmp_path / "buggy")
@@ -194,7 +194,7 @@ def test_exploit_passes_on_the_buggy_vault_and_aborts_on_the_fixed_one(tmp_path)
 
 @docker
 def test_non_test_only_attack_code_cannot_forge_a_signer(tmp_path):
-    """The privilege-separation design `aptos_harness.py` will rely on: a plain (non-test-only) module cannot name
+    """The privilege-separation design `aptos/harness.py` will rely on: a plain (non-test-only) module cannot name
     a test-only item like `account::create_signer_for_test`, so an attack fragment can never mint a victim's
     signer -- only the one the (privileged, intrpt-written) test driver explicitly hands it. This closes the
     *signer* backdoor only, not a hidden `#[test(...)]` smuggled alongside it."""

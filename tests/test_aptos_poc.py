@@ -1,5 +1,5 @@
-"""Offline unit tests for aptos_poc.py (_prepare/run_single/git calls stubbed, no Docker/model/network), plus a few
-Docker-gated tests at the bottom against the real aptos_vault fixture pair -- mirrors test_solana_poc.py's split."""
+"""Offline unit tests for aptos/poc.py (_prepare/run_single/git calls stubbed, no Docker/model/network), plus a few
+Docker-gated tests at the bottom against the real aptos_vault fixture pair -- mirrors test_solana/poc.py's split."""
 
 import json
 import shutil
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import aptos_poc
+from intrpt.aptos import poc as aptos_poc
 
 FIXTURES = Path(__file__).parent / "fixtures"
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
@@ -254,7 +254,7 @@ def test_independent_fails_when_done_without_a_passing_test(tmp_path, monkeypatc
 def test_independent_shows_the_judge_the_models_own_state(tmp_path, monkeypatch):
     """`state`/`condition` share one module -- a helper the independent model's own `state` declares and
     `condition` calls is otherwise invisible to a judge shown `condition` alone (the same gap fixed for
-    sui_poc.py's judge_condition)."""
+    sui/poc.py's judge_condition)."""
     root = tmp_path / "root"
     root.mkdir()
     _stub_indep(monkeypatch)

@@ -176,7 +176,7 @@ def build(root: Path, crate: Path) -> str | None:
 
 
 def preflight(repo: Path, log=print) -> dict:
-    """Checks that cost no LLM quota: whether every program builds. `audit` is wired (see solana_audit.py); `poc`
+    """Checks that cost no LLM quota: whether every program builds. `audit` is wired (see solana/audit.py); `poc`
     is not yet: `fetch` and `audit` work, `poc` does not."""
     from intrpt import workspace
 

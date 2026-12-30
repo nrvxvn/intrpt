@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import audit, forge
+from intrpt import harness
+from intrpt.evm import audit, forge
 from intrpt.models import Hypothesis
 
 VAULT = Path(__file__).parent / "fixtures" / "vault"

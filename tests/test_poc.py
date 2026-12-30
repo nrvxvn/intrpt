@@ -1,6 +1,6 @@
 import pytest
 
-from intrpt import poc
+from intrpt.evm import poc
 
 SRC = '''import "forge-std/Test.sol";
 import "../../src/V.sol";
@@ -57,7 +57,8 @@ def test_report_shows_flows_and_the_independent_result():
 def test_rerun_without_validate_keeps_the_verification_and_errors_keep_free_results(tmp_path, monkeypatch):
     import json
 
-    from intrpt import validate, workspace
+    from intrpt.evm import validate
+    from intrpt import workspace
     from intrpt.llm import BudgetExceeded
 
     monkeypatch.setattr(workspace, "HOME", tmp_path)
@@ -94,7 +95,7 @@ def test_an_unmarked_saved_proof_from_before_the_judge_comes_back_as_candidate(t
     meta = {"commit": "a" * 40, "root": ".", "kind": "chain"}
     cand = {"id": "x", "hypothesis": "h", "rationale": "r", "test": SRC, "parts": {}}
     monkeypatch.setattr(poc, "reproduces", lambda *a, **k: (True, "", "trace"))
-    from intrpt import validate
+    from intrpt.evm import validate
     monkeypatch.setattr(validate, "flows", lambda *a, **k: ([], ""))
 
     res = poc.run("s", cand, meta, out)
@@ -108,7 +109,8 @@ def test_a_build_hiccup_on_the_saved_proof_rerun_does_not_delete_it(tmp_path, mo
     the proof is bad). A plain rerun hitting that must not delete the paid proof the model wrote earlier."""
     import json
 
-    from intrpt import validate, workspace
+    from intrpt.evm import validate
+    from intrpt import workspace
 
     monkeypatch.setattr(workspace, "HOME", tmp_path)
     (tmp_path / "s" / "repo").mkdir(parents=True)

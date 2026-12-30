@@ -1,87 +1,65 @@
-"""Running one generated Foundry test on a repo copy, and the rules every model-written test must follow."""
+"""Shared across all four audit engines (EVM, Solana/Anchor, Aptos, Sui): the model's turn/read budget, a
+self-reported safety-classifier refusal, the triage impact rule, the independent-validation judge, and the poc
+reporting utilities. Ecosystem-specific test execution (Foundry, LiteSVM, Move) lives in each ecosystem's own
+harness.py (`intrpt.evm.harness`, `intrpt.solana.harness`, `intrpt.aptos.harness`, `intrpt.sui.harness`).
+"""
 
+import json
+import os
 import re
 import subprocess
 from pathlib import Path
+from urllib.parse import quote
 
-from intrpt import deps, forge
+from intrpt.llm import LLMError
 from intrpt.models import Triage
 
-POC_CHEATCODES = {"prank", "startPrank", "stopPrank", "deal", "warp", "roll", "label", "sign", "addr"}
+# The second name of each variable is the one used up to 1.0.0, still honoured.
+AUDIT_TURNS = int(os.environ.get("INTRPT_ATTACK_ATTEMPTS") or os.environ.get("INTRPT_AUDIT_TURNS") or 8)  # model answers per hypothesis
+MAX_HYPOTHESES = int(os.environ.get("INTRPT_MAX_HYPOTHESES") or os.environ.get("INTRPT_MAX_IDEAS") or 12)
+READ_CAP = 50_000  # chars of one file shown to the model (a longer one is cut, and the cut is announced)
+READ_BUDGET = 200_000  # chars of files shown per hypothesis (too low and hypotheses run out before they can test)
+
+# The model sometimes self-reports that an earlier turn's answer was cut by Anthropic's own output safety
+# classifier (real exploit content against a named, real, live contract can trigger it); the `claude` CLI backend
+# has no fallback for that (unlike `--llm anthropic`'s "server-side-fallback" beta, backends.py), so the next turns
+# just repeat the same refusal. Caught here, once, to fail fast with an actionable message instead of spending the
+# remaining turns on an identical outcome.
+CLASSIFIER_REFUSAL_RE = re.compile(r"(?:safety|content) classifier", re.I)
 
 
-def build_resolving_deps(workdir: Path, log=print) -> str | None:
-    """Build; on `Unable to resolve imports` fetch the missing upstream files (allowlist, network phase) and rebuild.
-    Returns the build error, or None."""
-    for _ in range(3):
-        error = forge.build(workdir)
-        if error is None or "Unable to resolve imports" not in error:
-            return error
-        try:
-            added = deps.resolve_missing(workdir, error, log=log)
-        except (deps.DepsError, subprocess.SubprocessError, OSError) as e:
-            log(f"deps: {e}")
-            return error + f"\n\nintrpt could not fetch the missing dependency: {e}. Use only what exists under lib/ or write a minimal mock."
-        if not added:
-            return error
-        log(f"deps: copied {len(added)} missing files from upstream")
-    return error
+def check_classifier_refusal(note: str) -> None:
+    if CLASSIFIER_REFUSAL_RE.search(note or ""):
+        raise LLMError(
+            "the model's own answer was blocked by a safety classifier (this can happen when describing an attack on a "
+            "real, named, live contract): retry with --llm anthropic, which has a fallback configured for this, or "
+            "--model opus"
+        )
 
 
-def _single_test(results: dict, test: str) -> tuple[bool, str | None]:
-    for suite in results.values():
-        for name, t in suite["test_results"].items():
-            if name.split("(")[0] == test:
-                return t["status"] == "Success", t.get("reason")
-            if name.startswith("setUp") and t["status"] == "Failure":
-                return False, f"setUp failed: {t.get('reason')}"
-    return False, "test not found in forge output"
-
-
-def run_single(workdir: Path, filename: str, source: str, contract: str, test: str) -> tuple[bool, str | None]:
-    """Write `source` into the generated dir, build, run that one test. (passed, reason)."""
-    path = forge.write_generated(workdir, filename, source)
-    error = forge.build(workdir)
-    if error:
-        path.unlink()  # a broken file would break every later build
-        return False, f"compile error:\n{error}"
-    return _single_test(forge.test_json(workdir, "--match-contract", f"^{contract}$", "--match-test", rf"^{test}\(\)"), test)
-
-
-def replay_trace(workdir: Path, contract: str, test: str, max_chars: int = 20_000) -> str:
-    """Decoded call trace of the test body (setUp skipped): concrete callers, amounts and return values."""
-    gen = forge.gen_dir(workdir).relative_to(workdir.resolve())
-    out = forge.run_forge(
-        workdir, "test", "--match-path", f"{gen}/*", "--match-contract", f"^{contract}$", "--match-test", rf"^{test}\(\)",
-        "-vvvv", "--color", "never",
-    ).stdout
-    i = out.find(f"::{test}()")
-    if i < 0:
-        return ""
-    trace = out[out.rfind("\n", 0, i) + 1 :]
-    trace = "\n".join(line for line in trace.splitlines() if "VM::label" not in line)
-    return trace[:max_chars] + ("\n... (truncated)" if len(trace) > max_chars else "")
-
-
-# forge-std helpers that do what a forbidden or unchecked cheatcode does: hoax/startHoax deal ETH and prank (an unmeasured deal and
-# an actor the privileged-account check cannot see), changePrank re-pranks, deployCodeTo etches code. `Vm v = vm;` would dodge
-# every `vm.X` check.
-WRAPPERS = re.compile(r"(?<![.\w])(hoax|startHoax|changePrank|deployCodeTo)\s*\(|\bVm\s+\w+")
-
-
-def check_no_wrappers(code: str) -> None:
-    hit = WRAPPERS.search(forge.strip_comments(code))
-    if hit:
-        raise forge.GeneratedCodeError(f"`{hit.group(0).strip('( ')}` is not allowed: use vm.deal and vm.prank/vm.startPrank directly")
-
-
-def check_poc_body(code: str) -> None:
-    """The attack must use only the cheatcodes a real user could emulate, and no ERC20 `deal`."""
-    bad = {m for m in re.findall(r"\bvm\.(\w+)", code) if m not in POC_CHEATCODES}
-    if re.search(r"(?<![.\w])deal\s*\(", code):
-        bad.add("deal() (forge-std ERC20 deal)")
-    if bad:
-        raise forge.GeneratedCodeError(f"cheatcodes not allowed in PoC: {', '.join(sorted(bad))}")
+def read_files(workdir: Path, paths: list[str], budget: int, suffixes: set[str]) -> tuple[str, int, list[str]]:
+    """Files the model asked for, rendered as <file> data. Only regular text files that resolve INSIDE the repo copy (a symlink
+    or `..` that leaves it is refused)."""
+    root, out, refused = workdir.resolve(), [], []
+    for raw in paths[:6]:
+        m = re.fullmatch(r"(.+?):(\d+)-(\d+)", raw.strip())
+        name, lo, hi = (m[1], int(m[2]), int(m[3])) if m else (raw, None, None)
+        p = (root / name).resolve()
+        if not p.is_relative_to(root) or not p.is_file() or p.suffix not in suffixes or ".git" in p.relative_to(root).parts:
+            refused.append(raw)
+            continue
+        full = p.read_text(errors="replace")
+        if lo is not None:
+            full = "\n".join(full.splitlines()[max(lo, 1) - 1 : hi])
+        text = full[: min(READ_CAP, budget)]
+        if not text:
+            refused.append(raw + " (read budget exhausted)")
+            continue
+        budget -= len(text)
+        cut = f"\n[cut: {len(text)} of {len(full)} chars shown; read the rest with a line range]" if len(text) < len(full) else ""
+        rng = f' lines="{lo}-{hi}"' if lo is not None else ""
+        out.append(f'<file path="{p.relative_to(root).as_posix()}"{rng}>\n{text}{cut}\n</file>')
+    return "\n\n".join(out), budget, refused
 
 
 TRIAGE_SCHEMA = {
@@ -159,3 +137,35 @@ def judge(hypothesis: str, setup: str, attack: str, condition: str, trace: str, 
         JUDGE_PROMPT.format(hypothesis=hypothesis, setup=strip_comments(setup), attack=strip_comments(attack), condition=condition, trace=(trace or "(none)")[:8000]),
         JUDGE_SCHEMA, model=model,
     )
+
+
+def candidates(audit_json: Path) -> list[dict]:
+    return [r for r in json.loads(audit_json.read_text()) if r.get("status") == "candidate"]
+
+
+def _gh(path: str, jq: str) -> str:
+    try:
+        r = subprocess.run(["gh", "api", path, "--jq", jq], capture_output=True, text=True, timeout=60)
+    except (subprocess.SubprocessError, OSError):
+        return ""
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def upstream_changes(repo_url: str, since: str, files: list[str], limit: int = 5) -> dict[str, list[str]]:
+    """Commits after `since` (ISO date) per file, from the GitHub API: `date message`."""
+    m = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)", repo_url)
+    if not m:
+        return {}
+    out = {}
+    for f in files:
+        rows = _gh(f"repos/{m[1]}/commits?path={quote(f)}&since={quote(since)}&per_page={limit}", '.[] | .commit.author.date[0:10] + " " + (.commit.message | split("\\n")[0])')
+        if rows:
+            out[f] = rows.splitlines()
+    return out
+
+
+STATUS_TEXT = {
+    "verified": "VERIFIED (two proofs; not seen fixed on HEAD). Not yet a finding to report: read the code",
+    "fixed": "FIXED UPSTREAM: does not reproduce on HEAD",
+    "candidate": "CANDIDATE, not verified",
+}

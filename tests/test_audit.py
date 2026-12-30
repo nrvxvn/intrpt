@@ -1,6 +1,7 @@
 import pytest
 
-from intrpt import audit, forge
+from intrpt import harness
+from intrpt.evm import audit, forge
 from intrpt.models import Hypothesis
 
 

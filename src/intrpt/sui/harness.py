@@ -1,5 +1,5 @@
 """Assemble and run one generated Sui Move test against a built package: the model's `state`/`setup`/`condition`/
-`attack` fragments, via `sui.py`. Mirrors `aptos_harness.py`'s shape and privilege split, but Sui's object model
+`attack` fragments, via `sui/__init__.py`. Mirrors `aptos/harness.py`'s shape and privilege split, but Sui's object model
 forces three real differences from Aptos, each confirmed by hand first:
 
 1. **No sibling-with-copied-state design.** Aptos's `S` is a copyable snapshot of global storage a resource-based
@@ -59,7 +59,7 @@ cover every `key` type) and holds no `Coin<SUI>` at all.
 
 A `setup` that calls `public_share_object` itself (sharing a capability the real `audit` turns gave it, e.g. an
 `AdminCap`, to make it reachable) is not banned -- a legitimately admin-held capability being shared is common and
-not itself wrong -- but is flagged in `run_single`'s `warnings` for the future `sui_audit.py` triage to weigh
+not itself wrong -- but is flagged in `run_single`'s `warnings` for the future `sui/audit.py` triage to weigh
 (`setup_broken`, not a real finding, if it is what equips the attacker).
 
 The oracle is the same two `#[test]` functions as Aptos, by their own exact PASS line (Sui's own, `[ PASS    ]
@@ -333,7 +333,7 @@ def _imports(target_modules: dict[str, str], inputs: list[dict]) -> str:
     input's module, as an earlier version did, meant the model had to fully qualify every other target module's
     calls through the SAME already-`use`d bare alias once any ONE of its modules was imported -- which the compiler
     reads as a member access on that alias, not a fresh address::module path (`EC03003`, confirmed by hand during
-    `sui_audit.py`'s own first paid run)."""
+    `sui/audit.py`'s own first paid run)."""
     lines = [f"    use {addr}::{mod};" for mod, addr in sorted(target_modules.items()) if mod not in _RESERVED_ALIASES]
     seen = set()
     for inp in inputs:
@@ -540,7 +540,7 @@ def generated_source(parts: dict) -> str:
     file to hold -- not a recompilable single file: the real build (`run_single`) resolves `inputs` against the
     target's own module addresses and pins live object IDs, and writes the three generated modules (logic/attack/
     driver) as separate files in the sibling `intrpt_attacker` package. This is the model's own source text only,
-    shared by sui_audit.py's triage report (`confirm_and_triage`'s `test` field) and sui_poc.py's poc/*.move."""
+    shared by sui/audit.py's triage report (`confirm_and_triage`'s `test` field) and sui/poc.py's poc/*.move."""
     return f"// inputs: {parts.get('inputs', [])}\n\n" + "\n\n".join(f"// {k}\n{parts[k]}" for k in ("state", "setup", "attack", "condition") if parts.get(k))
 
 

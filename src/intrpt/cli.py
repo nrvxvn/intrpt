@@ -103,7 +103,8 @@ def _fetch(reference: str, commit: str, note: Path | None) -> tuple[str, bool]:
 
 
 def _fetch_locked(reference: str, commit: str, note: Path | None) -> tuple[str, bool]:
-    from intrpt import aptos, preflight, solana, sources, sui
+    from intrpt import aptos, solana, sources, sui
+    from intrpt.evm import preflight
 
     ui.step("Get the code")
     try:
@@ -159,7 +160,11 @@ def _audit(slug: str, model: str, hypotheses: int, replan: bool, turns: int = 0)
     """Returns the number of candidates."""
     if turns:
         os.environ["INTRPT_ATTACK_ATTEMPTS"] = str(turns)
-    from intrpt import audit, aptos_audit, llm, solana_audit, sui_audit
+    from intrpt import llm
+    from intrpt.evm import audit
+    from intrpt.solana import audit as solana_audit
+    from intrpt.aptos import audit as aptos_audit
+    from intrpt.sui import audit as sui_audit
 
     meta = load(slug)
     _require(model=True)
@@ -171,7 +176,11 @@ def _audit(slug: str, model: str, hypotheses: int, replan: bool, turns: int = 0)
 
 
 def _audit_locked(slug: str, meta: dict, model: str, hypotheses: int, replan: bool) -> int:
-    from intrpt import audit, aptos_audit, llm, solana_audit, sui_audit
+    from intrpt import llm
+    from intrpt.evm import audit
+    from intrpt.solana import audit as solana_audit
+    from intrpt.aptos import audit as aptos_audit
+    from intrpt.sui import audit as sui_audit
 
     a = {"solana": solana_audit, "aptos": aptos_audit, "sui": sui_audit}.get(meta.get("ecosystem"), audit)
     run_dir = ws.tdir(slug) / "audit"
@@ -267,18 +276,18 @@ def _poc(slug: str, only: str, validate: bool, model: str) -> None:
 
 def _poc_locked(slug: str, only: str, validate: bool, model: str) -> None:
     from intrpt import llm
-    from intrpt import poc as p
+    from intrpt.evm import poc as p
 
     meta = load(slug)
     solana_target = meta.get("ecosystem") == "solana"
     aptos_target = meta.get("ecosystem") == "aptos"
     sui_target = meta.get("ecosystem") == "sui"
     if solana_target:
-        from intrpt import solana_poc as p
+        from intrpt.solana import poc as p
     elif aptos_target:
-        from intrpt import aptos_poc as p
+        from intrpt.aptos import poc as p
     elif sui_target:
-        from intrpt import sui_poc as p
+        from intrpt.sui import poc as p
     report = ws.tdir(slug) / "audit" / "audit.json"
     if not report.exists():
         fail("this target has not been audited", f"intrpt audit {slug}")

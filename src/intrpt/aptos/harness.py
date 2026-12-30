@@ -1,5 +1,5 @@
 """Assemble and run one generated Move test against a built Aptos package: the model's `state`/`setup`/`condition`/
-`attack` fragments (plain text, concatenated into intrpt-controlled module boundaries), via `aptos.py`. Everything
+`attack` fragments (plain text, concatenated into intrpt-controlled module boundaries), via `aptos/__init__.py`. Everything
 generated lives in a new, sibling package that depends on the target's own, under
 fixed module names (`intrpt_state`/`intrpt_attack`/`intrpt_driver`): the three generated files are fully overwritten
 on every call, so nothing about a previous attempt needs to be named or referenced by the next one, and the model

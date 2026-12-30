@@ -4,7 +4,8 @@ import tomllib
 import pytest
 from typer.testing import CliRunner
 
-from intrpt import chain, cli, sources, workspace
+from intrpt import cli, deps, sources, workspace
+from intrpt.evm import chain
 from intrpt.cli import app
 
 run = CliRunner().invoke
@@ -236,7 +237,8 @@ def test_audit_does_not_replan_on_a_legacy_bare_commit_stamp_with_unchanged_code
     that fix must not mistake its own, differently-formatted-but-matching old stamp for "the code changed" --
     confirmed live against a real target: it silently replanned (fewer, different hypotheses) though nothing had
     changed, the day this stamp format changed."""
-    from intrpt import cli, audit as audit_mod
+    from intrpt import cli
+    from intrpt.evm import audit as audit_mod
 
     meta = {"slug": "a", "commit": "deadbeef", "root": ".", "ecosystem": "evm"}
     workspace.save_meta("a", meta)
@@ -258,7 +260,8 @@ def test_audit_does_not_replan_on_a_legacy_bare_commit_stamp_with_unchanged_code
 
 
 def test_audit_does_replan_when_the_commit_actually_changed(home, monkeypatch):
-    from intrpt import cli, audit as audit_mod
+    from intrpt import cli
+    from intrpt.evm import audit as audit_mod
 
     meta = {"slug": "a", "commit": "newcommit", "root": ".", "ecosystem": "evm"}
     workspace.save_meta("a", meta)
@@ -477,6 +480,37 @@ def test_only_what_the_deployed_contract_imports_is_kept(tmp_path):
     d["sources"]["contracts/B.sol"] = {"content": 'import "@missing/M.sol";'}  # an import we cannot follow: drop nothing
     chain.write_project([d], tmp_path / "q")
     assert len(list((tmp_path / "q").rglob("*.sol"))) == 6
+
+
+def test_every_default_remapping_has_a_matching_allowlist_entry():
+    """to_path() builds a lib/<name>/... path from a remapping; deps.split_lib() then needs <name> to be an
+    ALLOWLIST key, or a perfectly valid remapping still can't fetch the file (ALLOWLIST and DEFAULT_REMAPPINGS
+    must grow together, see CLAUDE.md's deps.py note)."""
+    for remap in sources.DEFAULT_REMAPPINGS:
+        _, target = remap.split("=", 1)
+        split = deps.split_lib(target + "x.sol")
+        assert split is not None, remap
+        assert split[0] in deps.ALLOWLIST, f"{remap}: {split[0]!r} missing from deps.ALLOWLIST"
+
+
+@pytest.mark.parametrize(
+    "imp, rel",
+    [
+        ("@morpho-org/morpho-blue/src/interfaces/IMorpho.sol", "src/interfaces/IMorpho.sol"),
+        ("@balancer-labs/v2-interfaces/contracts/vault/IVault.sol", "pkg/interfaces/contracts/vault/IVault.sol"),
+        ("@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol", "contracts/src/v0.8/interfaces/AggregatorV3Interface.sol"),
+        ("@layerzerolabs/solidity-examples/contracts/lzApp/NonblockingLzApp.sol", "contracts/lzApp/NonblockingLzApp.sol"),
+        ("@pythnetwork/pyth-sdk-solidity/IPyth.sol", "IPyth.sol"),
+    ],
+)
+def test_new_library_imports_resolve_to_the_real_upstream_path(imp, rel):
+    """Each new DEFAULT_REMAPPINGS/ALLOWLIST pair, checked against the real import path used in verified contracts
+    and the real file layout of the upstream repo (not guessed: deps.py's own rule)."""
+    maps = sorted((m.split("=", 1) for m in sources.DEFAULT_REMAPPINGS), key=lambda p: -len(p[0]))
+    path = deps.to_path(imp, maps)
+    assert path is not None, f"no remapping resolves {imp!r}"
+    _, got_rel, _ = deps.split_lib(path)
+    assert got_rel == rel
 
 
 def test_uploaded_package_folders_get_a_remapping(tmp_path):

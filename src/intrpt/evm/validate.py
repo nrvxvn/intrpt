@@ -19,8 +19,10 @@ import shutil
 from decimal import Decimal
 from pathlib import Path
 
-from intrpt import audit, forge, workspace
-from intrpt.harness import build_resolving_deps, judge, run_single, strip_comments
+from intrpt import workspace
+from intrpt.evm import audit, forge
+from intrpt.evm.harness import build_resolving_deps, run_single
+from intrpt.harness import judge, strip_comments
 from intrpt.llm import ask
 from intrpt.models import Hypothesis
 
@@ -225,7 +227,7 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print) -> di
     clean copy and convince a judge model it demonstrates the hypothesis's actual harm, not just an unrelated
     `condition` flip (see harness.judge; shared with Solana's solana_poc.independent()). A rejection (judge or
     clean-copy) goes back to the model as feedback for a fresh attempt, up to JUDGE_TURNS in a row."""
-    from intrpt import poc
+    from intrpt.evm import poc
 
     work_dir = workspace.tempdir("intrpt-indep-", near=root)
     try:
@@ -267,7 +269,7 @@ def independent(root: Path, cand: dict, trace: str, model: str, log=print) -> di
             log("poc: independent judging whether the test demonstrates the harm ...")
             # `state` is written fresh by the independent model every attempt, same trust level as setup/body --
             # `condition` alone can hide a helper the model declared in `state` that `condition`'s own text calls,
-            # without the judge ever seeing it (the same gap fixed for solana_poc.py/aptos_poc.py's judge_condition).
+            # without the judge ever seeing it (the same gap fixed for solana/poc.py/aptos/poc.py's judge_condition).
             state = (res["parts"].get("state") or "").strip()
             judge_condition = (strip_comments(state) + "\n" + condition) if state else condition
             verdict = judge(cand.get("hypothesis", ""), res["parts"]["setup"], res["parts"]["body"], judge_condition, itrace, model, ask)
