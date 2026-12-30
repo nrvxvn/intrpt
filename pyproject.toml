@@ -1,18 +1,31 @@
 [project]
 name = "intrpt"
-version = "1.1.0"
-description = "Smart contract security scanner: attacks proposed by a model, proven by Foundry tests in a Docker sandbox"
+version = "1.2.0"
+description = "Smart contract security scanner: attacks proposed by a model, proven by sandboxed tests across EVM, Solana/Anchor, Aptos Move and Sui Move"
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "nrvxvn" }
 ]
 requires-python = ">=3.12"
+keywords = ["security", "smart-contracts", "solidity", "foundry", "solana", "aptos", "sui", "audit", "llm"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
 dependencies = [
     "pydantic>=2.14.4",
     "rich>=13",
     "tomli-w>=1.2.0",
     "typer>=0.29.3",
 ]
+
+[project.urls]
+Homepage = "https://github.com/nrvxvn/intrpt"
+Repository = "https://github.com/nrvxvn/intrpt"
+Issues = "https://github.com/nrvxvn/intrpt/issues"
 
 [project.scripts]
 intrpt = "intrpt.cli:app"
