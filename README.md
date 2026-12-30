@@ -1,5 +1,8 @@
 # intrpt
 
+[![Release](https://img.shields.io/github/v/release/nrvxvn/intrpt)](https://github.com/nrvxvn/intrpt/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A CLI security scanner for smart contracts, across four ecosystems: **EVM** (Solidity/Vyper, Foundry), **Solana/Anchor** (Rust), **Aptos Move** and **Sui Move**.
 
 Point it at a contract (local code, a GitHub URL, a deployed address) and a model proposes attacks, intrpt writes and runs each one as a real, sandboxed test, and you get **candidate** vulnerabilities with a proof of concept to review. Never a bare LLM opinion: always a test that actually ran, in an isolated container, and either broke an invariant or didn't.
