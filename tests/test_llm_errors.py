@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 import urllib.error
 import urllib.request
 
@@ -50,3 +51,14 @@ def test_busy_provider_says_it_is_retrying(monkeypatch):
     with pytest.raises(backends.Failure, match=r"^HTTP 503 from api\.openai\.com: high demand$"):
         backends._post("https://api.openai.com/v1/x", {}, {}, 1)
     assert len(seen) == 2 and "retry 2/2" in seen[1]
+
+
+@pytest.mark.parametrize("name,stdout,stderr,expected", [
+    ("codex", "", "Error: Not logged in. Run `codex login` or set CODEX_API_KEY.", r"^not logged in: run `codex login`$"),
+    ("agy", '{"status": "ERROR", "error": "authentication failed or timed out"}', "", r"^not logged in: run `agy login`$"),
+])
+def test_agent_cli_without_login(monkeypatch, name, stdout, stderr, expected):
+    monkeypatch.setattr(backends.shutil, "which", lambda _: f"/bin/{name}")
+    monkeypatch.setattr(backends.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 1, stdout, stderr))
+    with pytest.raises(backends.Failure, match=expected):
+        backends.RUN[name]("p", {"type": "object"}, None, 1, None)

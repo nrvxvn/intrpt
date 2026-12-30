@@ -188,6 +188,8 @@ def codex(prompt: str, schema: dict, model: str | None, timeout: int, effort: st
         text = out.read_text() if out.exists() else ""
     if r.returncode != 0 or not text.strip():
         err = (r.stderr or r.stdout).strip()[-300:]
+        if re.search(r"not logged in", err, re.I):
+            raise Failure("not logged in: run `codex login`")
         raise Failure(f"codex exited with {r.returncode}: {err}", "quota" if re.search(r"usage limit|rate limit|quota", err, re.I) else "error")
     return parse_json(text, schema), {"input": 0, "output": 0, "cost_usd": None}
 
@@ -208,7 +210,10 @@ def agy(prompt: str, schema: dict, model: str | None, timeout: int, effort: str 
     except json.JSONDecodeError as e:
         raise Failure(f"agy output is not JSON (exit {r.returncode}): {(r.stderr or r.stdout)[:300]}") from e
     if d.get("status") != "SUCCESS":
-        raise Failure(f"agy failed: {str(d)[:300]}", "quota" if re.search(r"quota|rate limit", str(d), re.I) else "error")
+        why = " ".join(str(d.get("error") or d).split())[:200]
+        if re.search(r"authentication", why, re.I):
+            raise Failure("not logged in: run `agy login`")
+        raise Failure(why, "quota" if re.search(r"quota|rate limit", why, re.I) else "error")
     u = d.get("usage") or {}
     out = d.get("structured_output")
     return (out if isinstance(out, dict) else parse_json(str(d.get("response", "")), schema)), {"input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0), "cost_usd": None}
