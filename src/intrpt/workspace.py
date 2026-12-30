@@ -16,7 +16,14 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-HOME = Path(os.environ.get("INTRPT_HOME") or Path(__file__).resolve().parents[2] / "work")  # next to the code, whatever the cwd
+def default_home(module: Path) -> Path:
+    """`work/` next to the code in a source checkout; `~/.intrpt/work` when installed from a package, where "next to the
+    code" is inside the Python environment and is lost on upgrade, uninstall or a cache cleanup."""
+    checkout = module.resolve().parents[2]
+    return checkout / "work" if (checkout / "pyproject.toml").is_file() else Path.home() / ".intrpt" / "work"
+
+
+HOME = Path(os.environ.get("INTRPT_HOME") or default_home(Path(__file__)))  # never depends on the cwd
 
 
 def target_of(path: Path) -> str:

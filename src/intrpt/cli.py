@@ -20,7 +20,7 @@ from intrpt import workspace as ws
 app = typer.Typer(
     no_args_is_help=True,
     add_completion=False,
-    help="Security scanner for smart contracts: a model proposes attacks, Foundry tests in a Docker sandbox prove them.\n\nFlow: fetch → audit → poc (or scan). Guide: docs/USAGE.md",
+    help="Security scanner for smart contracts: a model proposes attacks, real tests in a Docker sandbox prove them.\n\nFlow: fetch → audit → poc (or scan). Guide: docs/USAGE.md",
 )
 Model = typer.Option("sonnet", help="Model: Claude alias (sonnet/opus/haiku) or provider model id. Required with openai/gemini; empty = CLI default with codex/agy.")
 Reference = typer.Argument(..., help="Local directory or .sol/.vy file, GitHub URL, <chain>:<address> or block explorer URL.")

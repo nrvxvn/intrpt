@@ -1,8 +1,12 @@
 # intrpt
 
+![intrpt: smart contract security scanner](https://raw.githubusercontent.com/nrvxvn/intrpt/main/docs/banner.png)
+
 [![Release](https://img.shields.io/github/v/release/nrvxvn/intrpt)](https://github.com/nrvxvn/intrpt/releases)
 [![PyPI](https://img.shields.io/pypi/v/intrpt)](https://pypi.org/project/intrpt/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/nrvxvn/intrpt/blob/main/LICENSE)
+
+> **intrpt**, pronounced *"interrupt"*: it interrupts your contract before an attacker does.
 
 A CLI security scanner for smart contracts, across four ecosystems: **EVM** (Solidity/Vyper, Foundry), **Solana/Anchor** (Rust), **Aptos Move** and **Sui Move**.
 
@@ -61,19 +65,21 @@ flowchart LR
     class X,N,C,R,V outcome
 ```
 
-A **candidate** is not certainty, and **verified** isn't either: it means two independent attempts and a judge model agreed, nothing more. Read the code yourself before acting on a result. Full step-by-step diagram: [`docs/FLOW.md`](docs/FLOW.md).
+A **candidate** is not certainty, and **verified** isn't either: it means two independent attempts and a judge model agreed, nothing more. Read the code yourself before acting on a result. Full step-by-step diagram: [`docs/FLOW.md`](https://github.com/nrvxvn/intrpt/blob/main/docs/FLOW.md).
 
 ## Quick start
 
 You need [`uv`](https://docs.astral.sh/uv/) (it brings Python 3.12), `git`, Docker (or OrbStack/Colima) **running**, and the `claude` CLI logged in (or an API backend, see `--llm`).
 
 ```sh
-git clone <this repository> && cd intrpt
+git clone https://github.com/nrvxvn/intrpt && cd intrpt
 uv sync                                   # for --llm anthropic: uv sync --extra api
 uv run intrpt scan path/to/your/project   # or a single .sol / .vy file
 ```
 
 The first run builds the sandbox image (a few minutes). After `uv tool install --editable .`, plain `intrpt` works from any folder.
+
+Without a clone: `uv tool install intrpt` (or `pip install intrpt`; for `--llm anthropic`, `"intrpt[api]"`), then plain `intrpt scan ...`.
 
 Other references:
 
@@ -86,7 +92,7 @@ uv run intrpt scan https://basescan.org/address/0x...
 
 ## Commands and flags
 
-Data always lives in `<repo>/work/<name>/`: `fetch` picks `<name>` from the reference, every other command takes it as an argument.
+Data lives in `<repo>/work/<name>/` from a clone, `~/.intrpt/work/<name>/` when installed from PyPI: `fetch` picks `<name>` from the reference, every other command takes it as an argument.
 
 ### `fetch <reference>`: get the code (no LLM cost)
 
@@ -226,7 +232,7 @@ work/<name>/
 | `INTRPT_EFFORT` | backend default | `low` to `max`. |
 | `INTRPT_MAX_HYPOTHESES` | `12` | Hypotheses per audit when `--hypotheses` is 0. |
 | `INTRPT_ATTACK_ATTEMPTS` | `8` | Model answers per hypothesis. |
-| `INTRPT_HOME` | `work/` | Data folder. Must be a folder Docker can mount. |
+| `INTRPT_HOME` | `work/` (clone), `~/.intrpt/work/` (PyPI) | Data folder. Must be a folder Docker can mount. |
 | `INTRPT_USAGE_LOG` | `~/.cache/intrpt/llm-usage.jsonl` | Usage log. |
 | `INTRPT_NO_SESSIONS` | unset (conversations on) | Set to `1` for one `claude` call at a time, no conversations. |
 | `INTRPT_NO_SANDBOX` | unset (sandbox on) | Set to `1` to run on the host, unprotected: only for code you wrote. |
@@ -254,4 +260,4 @@ Full command reference: `docs/USAGE.md`.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/nrvxvn/intrpt/blob/main/LICENSE)

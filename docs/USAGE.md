@@ -2,7 +2,7 @@
 
 intrpt takes a smart contract, lets a model (Claude by default) look for attacks, proves them with sandboxed tests (Foundry for EVM, a Rust/LiteSVM harness for Solana/Anchor, a Move harness for Aptos and Sui) and hands you **candidates** with a PoC (full, with independent validation, on all four ecosystems (value-flow measurement is EVM/Foundry only); see [Solana/Anchor](#solanaanchor), [Aptos Move](#aptos-move) and [Sui Move](#sui-move) below for what differs there). A candidate is not a finding: you judge it. Every command says which files it wrote and what to run next.
 
-Examples use `uv run intrpt`; after `uv tool install --editable .` plain `intrpt` works from any folder. Data always lives in `<intrpt repo>/work/`.
+Examples use `uv run intrpt`; after `uv tool install --editable .` plain `intrpt` works from any folder. Data lives in `<intrpt repo>/work/` from a clone, `~/.intrpt/work/` when installed from PyPI (`INTRPT_HOME` overrides both).
 
 ## `fetch <reference>`: get the code (no LLM cost)
 
@@ -164,7 +164,7 @@ Temporary copies are made in `work/.tmp/` and removed afterwards. Delete the fol
 | `INTRPT_EFFORT` | backend default | `low` to `max`. |
 | `INTRPT_MAX_HYPOTHESES` | `12` | Hypotheses per audit when `--hypotheses` is 0. |
 | `INTRPT_ATTACK_ATTEMPTS` | `8` | Model answers per hypothesis. |
-| `INTRPT_HOME` | `work/` | Data folder. Must be a folder Docker can mount. |
+| `INTRPT_HOME` | `work/` (clone), `~/.intrpt/work/` (PyPI) | Data folder. Must be a folder Docker can mount. |
 | `INTRPT_USAGE_LOG` | `~/.cache/intrpt/llm-usage.jsonl` | Usage log. |
 | `--turns`, `INTRPT_AUDIT_TURNS`, `INTRPT_MAX_IDEAS` | | Old names (up to 1.0.0) of `--attempts`, `INTRPT_ATTACK_ATTEMPTS`, `INTRPT_MAX_HYPOTHESES`: still accepted. |
 | `INTRPT_NO_SESSIONS` | unset (conversations on) | Set to `1` for one `claude` call at a time, no conversations. |
