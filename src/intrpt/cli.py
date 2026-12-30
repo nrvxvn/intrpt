@@ -22,7 +22,7 @@ app = typer.Typer(
     add_completion=False,
     help="Security scanner for smart contracts: a model proposes attacks, real tests in a Docker sandbox prove them.\n\nFlow: fetch → audit → poc (or scan). Guide: docs/USAGE.md",
 )
-Model = typer.Option("sonnet", help="Model: Claude alias (sonnet/opus/haiku) or provider model id. Required with openai/gemini; empty = CLI default with codex/agy.")
+Model = typer.Option("sonnet", help="Model: Claude alias (sonnet/opus/haiku) or provider model id. Required with openai/gemini/deepseek; empty = CLI default with codex/agy.")
 Reference = typer.Argument(..., help="Local directory or .sol/.vy file, GitHub URL, <chain>:<address> or block explorer URL.")
 Commit = typer.Option("", help="GitHub only: commit to pin (default: HEAD).")
 Note = typer.Option(None, help="Text file with scope or known issues, given to the model as data.", exists=True, dir_okay=False)
@@ -31,7 +31,7 @@ Turns = typer.Option(0, "--attempts", "--turns", help="Attack attempts per hypot
 
 
 @app.callback()
-def main(ctx: typer.Context, llm_backend: str = typer.Option(None, "--llm", envvar="INTRPT_LLM", help="LLM backend: claude (default, Claude Code login), anthropic|openai|gemini (API key), codex, agy. See docs/USAGE.md.")):
+def main(ctx: typer.Context, llm_backend: str = typer.Option(None, "--llm", envvar="INTRPT_LLM", help="LLM backend: claude (default, Claude Code login), anthropic|openai|gemini|deepseek (API key), codex, agy. See docs/USAGE.md.")):
     from intrpt import llm
 
     if llm_backend:

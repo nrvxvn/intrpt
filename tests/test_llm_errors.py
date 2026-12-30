@@ -62,3 +62,21 @@ def test_agent_cli_without_login(monkeypatch, name, stdout, stderr, expected):
     monkeypatch.setattr(backends.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 1, stdout, stderr))
     with pytest.raises(backends.Failure, match=expected):
         backends.RUN[name]("p", {"type": "object"}, None, 1, None)
+
+
+def test_deepseek_uses_its_own_key_and_url(monkeypatch):
+    sent = {}
+
+    def post(url, headers, body, timeout):
+        sent.update(url=url, headers=headers, body=body)
+        return {"choices": [{"message": {"content": "{}"}}]}
+
+    monkeypatch.setenv("OPENAI_API_KEY", "openai-secret")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://elsewhere.example/v1")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "ds-key")
+    monkeypatch.delenv("DEEPSEEK_BASE_URL", raising=False)
+    monkeypatch.setattr(backends, "_post", post)
+    backends.RUN["deepseek"]("p", {"type": "object"}, "m", 1, "high")
+    assert sent["url"] == "https://api.deepseek.com/v1/chat/completions"
+    assert sent["headers"] == {"authorization": "Bearer ds-key"}
+    assert "reasoning_effort" not in sent["body"]

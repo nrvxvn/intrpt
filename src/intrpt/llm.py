@@ -1,5 +1,5 @@
 """LLM calls. Default backend: the local Claude Code CLI (`claude -p`), the user's login, no API key. INTRPT_LLM picks another:
-claude | anthropic | openai | gemini (API keys) | codex | agy (agent CLIs). Everything else goes through `ask()` unchanged.
+claude | anthropic | openai | gemini | deepseek (API keys) | codex | agy (agent CLIs). Everything else goes through `ask()` unchanged.
 
 The prompt carries untrusted repo content, so the session gets no tools, no MCP servers, no user/project
 settings (hooks, plugins, CLAUDE.md) and an empty working directory. The only output is structured JSON.
@@ -43,7 +43,7 @@ calls = 0  # model invocations since the last reset(); on claude each one uses t
 unmetered = 0  # calls since reset() whose backend reported no cost
 spent = 0.0  # USD spent since the last reset (cli resets it per target); a cap stops runaway targets
 MAX_USD = float(os.environ.get("INTRPT_MAX_USD") or 10)
-MAX_CALLS = int(os.environ.get("INTRPT_MAX_CALLS") or 300)  # the cap when the cost is unknown (openai, gemini, codex, agy): they report tokens at best, no USD
+MAX_CALLS = int(os.environ.get("INTRPT_MAX_CALLS") or 300)  # the cap when the cost is unknown (openai, gemini, deepseek, codex, agy): they report tokens at best, no USD
 TIMEOUT_COST_USD = 1.0  # a call that times out is probably still charged but reports no cost: count a flat estimate against the cap
 
 

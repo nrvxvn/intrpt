@@ -1,7 +1,7 @@
 """LLM backends other than `claude -p`. Each takes (prompt, schema, model, timeout) and returns (output dict, usage dict).
 
 Two families, with different isolation (docs/USAGE.md):
-- API (anthropic, openai, gemini): a plain completion, no tools. As isolated as `claude -p --tools ""`.
+- API (anthropic, openai, gemini, deepseek): a plain completion, no tools. As isolated as `claude -p --tools ""`.
 - Agent CLIs (codex, agy): a coding agent with tools. The prompt carries untrusted repo text, so they run in an empty temp cwd with the
   tightest sandbox their CLI offers, but they CAN still read the disk. Opt-in only, and the CLI warns.
 
@@ -22,9 +22,9 @@ from pathlib import Path
 
 from intrpt import ui
 
-API = ("anthropic", "openai", "gemini")
+API = ("anthropic", "openai", "gemini", "deepseek")
 CLI = ("codex", "agy")
-KEY_ENV = {"anthropic": ("ANTHROPIC_API_KEY",), "openai": ("OPENAI_API_KEY",), "gemini": ("GEMINI_API_KEY", "GOOGLE_API_KEY")}
+KEY_ENV = {"anthropic": ("ANTHROPIC_API_KEY",), "openai": ("OPENAI_API_KEY",), "gemini": ("GEMINI_API_KEY", "GOOGLE_API_KEY"), "deepseek": ("DEEPSEEK_API_KEY",)}
 ALIASES = {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5", "haiku": "claude-haiku-5-5"}  # Claude aliases, resolved only for anthropic
 PRICE = {"claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.1, 0.5)}  # USD per 1M tokens (in, out); others unknown
 ENV_KEEP = ("PATH", "HOME", "LANG", "TMPDIR", "CODEX_HOME", "OPENAI_API_KEY", "SHELL", "USER")  # what an agent CLI gets; nothing else leaks in
@@ -83,9 +83,9 @@ def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
         except urllib.error.HTTPError as e:
             text = e.read().decode(errors="replace")
             if e.code == 401 or re.search(r"API_KEY_INVALID|API key not valid", text):
-                name = "GEMINI_API_KEY or GOOGLE_API_KEY" if "googleapis" in url else "OPENAI_API_KEY"
+                name = "GEMINI_API_KEY or GOOGLE_API_KEY" if "googleapis" in url else "DEEPSEEK_API_KEY" if "deepseek" in url else "OPENAI_API_KEY"
                 raise Failure(f"invalid API key ({name})") from e
-            if e.code == 429 and re.search(r"quota|billing|credit|exhaust", text, re.I):
+            if e.code == 402 or e.code == 429 and re.search(r"quota|billing|credit|exhaust", text, re.I):  # 402: DeepSeek, out of balance
                 raise Failure(f"quota exhausted: {_reason(text)}", "quota") from e
             if e.code in (429, 500, 502, 503, 529) and attempt < 2:
                 ui.log(f"llm: provider busy (HTTP {e.code}), retry {attempt + 1}/2 ...")
@@ -137,20 +137,31 @@ def anthropic_(prompt: str, schema: dict, model: str | None, timeout: int, effor
     return parse_json(text, schema), {"input": r.usage.input_tokens, "output": r.usage.output_tokens, "cost_usd": cost}
 
 
-def openai_(prompt: str, schema: dict, model: str | None, timeout: int, effort: str | None) -> tuple[dict, dict]:
-    if not model:
-        raise Failure("openai needs --model (an OpenAI model id)")
-    base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")  # any OpenAI-compatible server works
-    body = {"model": model, "messages": [{"role": "user", "content": instructed(prompt, schema)}], "response_format": {"type": "json_object"}}
-    if effort in ("low", "medium", "high"):  # xhigh/max are Claude levels: OpenAI would reject them
-        body["reasoning_effort"] = effort
-    d = _post(f"{base}/chat/completions", {"authorization": f"Bearer {need_key('openai')}"}, body, timeout)
+def _chat(provider: str, base: str, prompt: str, schema: dict, model: str, timeout: int, extra: dict) -> tuple[dict, dict]:
+    """The Chat Completions wire format, spoken by OpenAI and by DeepSeek: each with its own key and base URL."""
+    body = {"model": model, "messages": [{"role": "user", "content": instructed(prompt, schema)}], "response_format": {"type": "json_object"}, **extra}
+    d = _post(f"{base.rstrip('/')}/chat/completions", {"authorization": f"Bearer {need_key(provider)}"}, body, timeout)
     u = d.get("usage") or {}
     try:
         text = d["choices"][0]["message"]["content"] or ""
     except (KeyError, IndexError) as e:
-        raise Failure(f"unexpected OpenAI reply: {str(d)[:200]}") from e
+        raise Failure(f"unexpected {provider} reply: {str(d)[:200]}") from e
     return parse_json(text, schema), {"input": u.get("prompt_tokens", 0), "output": u.get("completion_tokens", 0), "cost_usd": None}
+
+
+def openai_(prompt: str, schema: dict, model: str | None, timeout: int, effort: str | None) -> tuple[dict, dict]:
+    if not model:
+        raise Failure("openai needs --model (an OpenAI model id)")
+    base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")  # any OpenAI-compatible server works
+    extra = {"reasoning_effort": effort} if effort in ("low", "medium", "high") else {}  # xhigh/max are Claude levels: OpenAI would reject them
+    return _chat("openai", base, prompt, schema, model, timeout, extra)
+
+
+def deepseek(prompt: str, schema: dict, model: str | None, timeout: int, effort: str | None) -> tuple[dict, dict]:
+    if not model:
+        raise Failure("deepseek needs --model (a DeepSeek model id)")
+    base = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1")
+    return _chat("deepseek", base, prompt, schema, model, timeout, {})
 
 
 def gemini_(prompt: str, schema: dict, model: str | None, timeout: int, effort: str | None) -> tuple[dict, dict]:
@@ -219,4 +230,4 @@ def agy(prompt: str, schema: dict, model: str | None, timeout: int, effort: str 
     return (out if isinstance(out, dict) else parse_json(str(d.get("response", "")), schema)), {"input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0), "cost_usd": None}
 
 
-RUN = {"anthropic": anthropic_, "openai": openai_, "gemini": gemini_, "codex": codex, "agy": agy}
+RUN = {"anthropic": anthropic_, "openai": openai_, "gemini": gemini_, "deepseek": deepseek, "codex": codex, "agy": agy}
