@@ -121,6 +121,8 @@ Files in `poc/`: `<id>.t.sol`, `<id>.independent.t.sol` (+ `<id>.independent.jud
 | `codex` | `codex exec` | Codex login | **agent with tools**, read-only sandbox, empty folder | calls |
 | `agy` | `agy -p` | Antigravity login | **agent with tools**, `--sandbox --mode plan`, empty folder | calls |
 
+Gemini's safety filter can block audit requests (they ask for attack code), even legitimate ones; if it does, use another model or backend.
+
 **Cost cap:** `USD` means intrpt knows what a call costs and stops at `INTRPT_MAX_USD`: `claude` reports it, and for `anthropic` it is computed from a price table that covers only `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-haiku-5-5`. `calls` means no cost is known and the run stops at `INTRPT_MAX_CALLS` (default 300); the same applies to `anthropic` with any other model id.
 
 `openai` and `gemini` require `--model <id>`. Keys are read from the environment only and never saved or logged. The repository text is untrusted (prompt injection): `codex` and `agy` can read your disk, so use them only on code you accept to expose. Detection quality was measured only with Claude.

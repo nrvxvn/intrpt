@@ -24,3 +24,16 @@ def test_invalid_api_key_is_not_a_json_dump(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", reject)
     with pytest.raises(backends.Failure, match=r"^invalid API key \(GEMINI_API_KEY or GOOGLE_API_KEY\)$"):
         backends._post("https://generativelanguage.googleapis.com/x", {}, {}, 1)
+
+
+def test_api_error_shows_the_provider_sentence_only():
+    body = '{"error": {"code": 503, "message": "This model is currently\\nexperiencing high demand.", "status": "UNAVAILABLE"}}'
+    assert backends._reason(body) == "This model is currently experiencing high demand."
+    assert backends._reason("<html>bad gateway</html>") == "<html>bad gateway</html>"
+
+
+def test_gemini_safety_block_is_one_line(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(backends, "_post", lambda *a: {"candidates": [{"content": {}, "finishReason": "SAFETY"}]})
+    with pytest.raises(backends.Failure, match=r"safety filter blocked the request \(SAFETY\)"):
+        backends.gemini_("p", {"type": "object"}, "m", 1, None)

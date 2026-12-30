@@ -208,8 +208,8 @@ def _audit_locked(slug: str, meta: dict, model: str, hypotheses: int, replan: bo
         with ui.working("reading the code and planning ..."):
             hint_kwargs = {"hint": meta["package_hint"]} if meta.get("ecosystem") in ("aptos", "sui") and meta.get("package_hint") else {}
             results = a.run(repo_root(slug, meta), run_dir, model, hypotheses or None, log=ui.log, replan=replan, notes=meta.get("notes", ""), **hint_kwargs)
-    except llm.QuotaExhausted:
-        fail("LLM quota exhausted: retry later", f"intrpt audit {slug}   (resumes from the saved plan)")
+    except llm.QuotaExhausted as e:
+        fail(f"LLM quota exhausted, retry later ({e})", f"intrpt audit {slug}   (resumes from the saved plan)")
     except llm.NotLoggedIn as e:
         fail(str(e), LOGIN_HINT)
     except (llm.LLMError, ValueError, RuntimeError, OSError, subprocess.SubprocessError) as e:
@@ -309,8 +309,8 @@ def _poc_locked(slug: str, only: str, validate: bool, model: str) -> None:
             try:
                 with ui.working("checking ..."):
                     chk = p.run(slug, c, meta, ws.tdir(slug) / "poc", log=lambda m: ui.log(m) if str(m).startswith(("poc:", "audit:", "deps:", "sandbox:")) else None, validate=validate, model=model)
-            except llm.QuotaExhausted:
-                fail("LLM quota exhausted: retry later", f"intrpt poc {slug} --validate")
+            except llm.QuotaExhausted as e:
+                fail(f"LLM quota exhausted, retry later ({e})", f"intrpt poc {slug} --validate")
             except llm.NotLoggedIn as e:
                 fail(str(e), LOGIN_HINT)
             except (llm.LLMError, ValueError, RuntimeError, OSError, subprocess.SubprocessError) as e:

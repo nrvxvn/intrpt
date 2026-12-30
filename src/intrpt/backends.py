@@ -62,6 +62,15 @@ def key(provider: str) -> str | None:
     return next((os.environ[k] for k in KEY_ENV[provider] if os.environ.get(k)), None)
 
 
+def _reason(text: str) -> str:
+    """The provider's own sentence out of an error body ({"error": {"message": ...}} on OpenAI and Gemini), not the raw JSON."""
+    try:
+        text = str(json.loads(text)["error"]["message"])
+    except (ValueError, KeyError, TypeError):
+        pass
+    return " ".join(text.split())[:200]
+
+
 def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
     """POST JSON, retrying 429/5xx twice. The key only travels in `headers`; an error message never echoes them."""
     req = urllib.request.Request(url, json.dumps(body).encode(), {"content-type": "application/json", **headers})
@@ -74,13 +83,12 @@ def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
             if e.code == 401 or re.search(r"API_KEY_INVALID|API key not valid", text):
                 name = "GEMINI_API_KEY or GOOGLE_API_KEY" if "googleapis" in url else "OPENAI_API_KEY"
                 raise Failure(f"invalid API key ({name})") from e
-            text = text[:400]
             if e.code == 429 and re.search(r"quota|billing|credit|exhaust", text, re.I):
-                raise Failure(f"quota exhausted: {text}", "quota") from e
+                raise Failure(f"quota exhausted: {_reason(text)}", "quota") from e
             if e.code in (429, 500, 502, 503, 529) and attempt < 2:
                 time.sleep(4 * (attempt + 1))
                 continue
-            raise Failure(f"HTTP {e.code} from {url.split('?')[0]}: {text}") from e
+            raise Failure(f"HTTP {e.code} from {url.split('/')[2]}: {_reason(text)}") from e
         except (urllib.error.URLError, TimeoutError) as e:
             if attempt < 2:
                 time.sleep(2)
@@ -152,7 +160,11 @@ def gemini_(prompt: str, schema: dict, model: str | None, timeout: int, effort: 
     try:
         text = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
     except (KeyError, IndexError) as e:
-        raise Failure(f"unexpected Gemini reply (blocked or empty): {str(d)[:200]}") from e
+        cand = (d.get("candidates") or [{}])[0]
+        why = cand.get("finishReason") or (d.get("promptFeedback") or {}).get("blockReason")
+        if why in ("SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST"):
+            raise Failure(f"Gemini's safety filter blocked the request ({why}): try another model or backend (--llm)") from e
+        raise Failure(f"empty Gemini reply ({why or 'no reason given'})") from e
     return parse_json(text, schema), {"input": u.get("promptTokenCount", 0), "output": u.get("candidatesTokenCount", 0), "cost_usd": None}
 
 
