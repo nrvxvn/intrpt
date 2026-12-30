@@ -451,6 +451,7 @@ def plan(workdir: Path, package: Path, model: str, k: int, log, notes: str = "",
                     plan_.append(Hypothesis(id=hid, description=h["title"], hypothesis=h["idea"]))
             if plan_:
                 return plan_[:k]
+            audit.check_classifier_refusal(out.get("note", ""))
             # the schema cannot require `hypotheses` (a `read` turn has none), so an empty plan must be asked for again
             last = "\nYour `plan` held no hypotheses. Submit `plan` again with them in the `hypotheses` array, not only in the text.\n"
             continue

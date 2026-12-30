@@ -223,6 +223,23 @@ Files you have read so far:
 {last}{notes}"""
 
 
+# The model sometimes self-reports that an earlier turn's answer was cut by Anthropic's own output safety
+# classifier (real exploit content against a named, real, live contract can trigger it): with the `claude` CLI
+# backend there is no fallback for that (unlike `--llm anthropic`'s "server-side-fallback" beta, backends.py), so
+# the next turns just repeat the same refusal. Caught here, once, to fail fast with an actionable message instead
+# of spending the remaining turns on an identical outcome.
+CLASSIFIER_REFUSAL_RE = re.compile(r"(?:safety|content) classifier", re.I)
+
+
+def check_classifier_refusal(note: str) -> None:
+    if CLASSIFIER_REFUSAL_RE.search(note or ""):
+        raise LLMError(
+            "the model's own answer was blocked by a safety classifier (this can happen when describing an attack on a "
+            "real, named, live contract): retry with --llm anthropic, which has a fallback configured for this, or "
+            "--model opus"
+        )
+
+
 def plan(workdir: Path, repo: Path, model: str, k: int, log, notes: str = "", avoid: list[Hypothesis] | None = None) -> list[Hypothesis]:
     """The model reads the code and writes the attack hypotheses itself, like a first pass at a terminal.
     `avoid` = hypotheses a previous run already tried (e.g. a prior `--replan`): told apart from `notes` (untrusted
@@ -246,6 +263,7 @@ def plan(workdir: Path, repo: Path, model: str, k: int, log, notes: str = "", av
                     plan_.append(Hypothesis(id=hid, description=h["title"], hypothesis=h["idea"], kb_classes=[c for c in h.get("classes") or [] if c in known]))
             if plan_:
                 return plan_[:k]
+            check_classifier_refusal(out.get("note", ""))
             # the schema cannot require `hypotheses` (a `read` turn has none), so an empty plan must be asked for again
             last = "\nYour `plan` held no hypotheses. Submit `plan` again with them in the `hypotheses` array, not only in the text.\n"
             continue

@@ -183,6 +183,16 @@ def test_prompt_without_a_fixed_condition_is_unchanged():
     assert "Classes: c\n\nFile index" in out
 
 
+def test_a_classifier_refusal_fails_fast_instead_of_burning_the_remaining_turns(tmp_path, monkeypatch):
+    refused = {"action": "plan", "note": "My previous response was stopped by a safety classifier.", "checklist_coverage": "not assessed"}
+    (tmp_path / "foundry.toml").write_text("")
+    calls = []
+    monkeypatch.setattr(audit, "ask", lambda *a, **k: calls.append(1) or refused)
+    with pytest.raises(audit.LLMError, match="safety classifier"):
+        audit.plan(tmp_path, tmp_path, "m", 3, lambda m: None)
+    assert len(calls) == 1  # fails on the first refusal, not after PLAN_TURNS identical ones
+
+
 def test_an_empty_plan_is_asked_for_again_and_never_accepted(tmp_path, monkeypatch):
     empty = {"action": "plan", "note": "", "checklist_coverage": "x"}
     full = {**empty, "hypotheses": [{"id": "h1", "title": "t", "idea": "i"}]}
