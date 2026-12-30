@@ -31,6 +31,10 @@ class QuotaExhausted(LLMError):
     """The subscription's spend/usage limit is reached: not a property of the target, so callers must stop and not record it as a result."""
 
 
+class NotLoggedIn(LLMError):
+    """`claude` is installed but has no login: nothing to retry, the user has to log in."""
+
+
 class BudgetExceeded(LLMError):
     """The per-target spend cap (INTRPT_MAX_USD) is reached: the run stops, the plan and results so far are kept."""
 
@@ -66,7 +70,10 @@ def parse_result(stdout: str) -> dict:
         text = str(data.get("result"))
         if re.search(r"spend limit|usage limit|rate limit", text, re.I):
             raise QuotaExhausted(f"claude quota exhausted: {text[:200]}")
-        raise LLMError(f"claude returned an error: {data.get('subtype')}: {str(data.get('result'))[:300]}")
+        if data.get("is_error") and re.search(r"not logged in|please run /login", text, re.I):
+            raise NotLoggedIn("claude is not logged in")
+        kind = "" if data.get("subtype") == "success" else f"{data.get('subtype')}: "  # "success" + is_error reads as nonsense
+        raise LLMError(f"claude returned an error: {kind}{text[:300]}")
     if not isinstance(data.get("structured_output"), dict):
         raise LLMError("claude returned no structured_output")
     return data["structured_output"]

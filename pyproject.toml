@@ -1,6 +1,6 @@
 [project]
 name = "intrpt"
-version = "1.2.1"
+version = "1.2.2"
 description = "Smart contract security scanner: attacks proposed by a model, proven by sandboxed tests across EVM, Solana/Anchor, Aptos Move and Sui Move"
 readme = "README.md"
 license = "MIT"

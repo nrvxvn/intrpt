@@ -49,6 +49,9 @@ def fail(msg: str, hint: str = "") -> None:
     raise typer.Exit(1)
 
 
+LOGIN_HINT = "run `claude`, then /login (or choose another backend with --llm)"
+
+
 def _require(git: bool = False, model: bool = False) -> None:
     """Stop before doing anything if a tool this command cannot work without is missing."""
     from intrpt import llm, sandbox
@@ -207,6 +210,8 @@ def _audit_locked(slug: str, meta: dict, model: str, hypotheses: int, replan: bo
             results = a.run(repo_root(slug, meta), run_dir, model, hypotheses or None, log=ui.log, replan=replan, notes=meta.get("notes", ""), **hint_kwargs)
     except llm.QuotaExhausted:
         fail("LLM quota exhausted: retry later", f"intrpt audit {slug}   (resumes from the saved plan)")
+    except llm.NotLoggedIn as e:
+        fail(str(e), LOGIN_HINT)
     except (llm.LLMError, ValueError, RuntimeError, OSError, subprocess.SubprocessError) as e:
         fail(str(e))
     a.write_report(run_dir, results)
@@ -306,6 +311,8 @@ def _poc_locked(slug: str, only: str, validate: bool, model: str) -> None:
                     chk = p.run(slug, c, meta, ws.tdir(slug) / "poc", log=lambda m: ui.log(m) if str(m).startswith(("poc:", "audit:", "deps:", "sandbox:")) else None, validate=validate, model=model)
             except llm.QuotaExhausted:
                 fail("LLM quota exhausted: retry later", f"intrpt poc {slug} --validate")
+            except llm.NotLoggedIn as e:
+                fail(str(e), LOGIN_HINT)
             except (llm.LLMError, ValueError, RuntimeError, OSError, subprocess.SubprocessError) as e:
                 ui.warn(f"error: {e}")
                 continue

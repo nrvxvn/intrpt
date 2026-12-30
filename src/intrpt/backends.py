@@ -70,7 +70,11 @@ def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            text = e.read().decode(errors="replace")[:400]
+            text = e.read().decode(errors="replace")
+            if e.code == 401 or re.search(r"API_KEY_INVALID|API key not valid", text):
+                name = "GEMINI_API_KEY or GOOGLE_API_KEY" if "googleapis" in url else "OPENAI_API_KEY"
+                raise Failure(f"invalid API key ({name})") from e
+            text = text[:400]
             if e.code == 429 and re.search(r"quota|billing|credit|exhaust", text, re.I):
                 raise Failure(f"quota exhausted: {text}", "quota") from e
             if e.code in (429, 500, 502, 503, 529) and attempt < 2:
