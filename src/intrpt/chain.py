@@ -2,6 +2,7 @@
 Solidity or Vyper). Never touches the chain: only HTTP GETs to Sourcify. Proxies are followed to their implementations."""
 
 import hashlib
+import posixpath
 import json
 import re
 import urllib.error
@@ -91,6 +92,43 @@ def _sources(detail: dict) -> dict[str, str]:
     return {k: v["content"] for k, v in (detail.get("sources") or {}).items() if isinstance(v, dict) and "content" in v}
 
 
+_IMPORT = re.compile(r"""^\s*import\s+(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']""", re.M)
+
+
+def _unused(files: dict[Path, str], roots: list[Path | None], remappings: list[str]) -> set[Path]:
+    """Files a verification uploaded that the deployed contracts do not import (test mocks, second copies of a package):
+    forge builds every file, so one that cannot compile would fail the whole project, and the model would read code that
+    is not on chain. Nothing is dropped unless every root is known and every import they reach is found."""
+    if not roots or not all(r in files for r in roots):
+        return set()
+    maps = [r.split(":", 1)[-1].split("=", 1) for r in remappings if "=" in r]
+
+    def target(source: Path, name: str) -> Path | None:
+        if name.startswith("."):
+            name = posixpath.normpath(posixpath.join(source.parent.as_posix(), name))
+        candidates = [name] + [to + name[len(prefix) :] for prefix, to in maps if name.startswith(prefix)]
+        return next((p for c in candidates if (p := safe_rel(c)) and p in files), None)
+
+    used, todo = set(), list(roots)
+    while todo:
+        if (p := todo.pop()) not in used:
+            used.add(p)
+            for name in _IMPORT.findall(files[p]):
+                if not (found := target(p, name)):
+                    return set()
+                todo.append(found)
+    return files.keys() - used
+
+
+def _own_remappings(files: dict[Path, str], remappings: list[str]) -> list[str]:
+    """`import "@openzeppelin/..."` with those files uploaded at that very path and no remapping: forge would not look
+    there, and the missing-dependency step would fetch another version of them instead."""
+    prefixes = [r.split(":", 1)[-1].split("=", 1)[0] for r in remappings]
+    tops = {p.parts[0] for p in files if len(p.parts) > 1} - {ABSOLUTE}
+    used = {name.split("/")[0] for text in files.values() for name in _IMPORT.findall(text) if "/" in name and not name.startswith(".") and not any(name.startswith(x) for x in prefixes)}
+    return [f"{top}/={top}/" for top in sorted(tops & used)]
+
+
 def write_project(details: list[dict], out: Path) -> str:
     """Write the sources of `details` (first one wins on a path clash) and a foundry.toml; returns a hash of the sources."""
     out.mkdir(parents=True, exist_ok=True)
@@ -105,6 +143,12 @@ def write_project(details: list[dict], out: Path) -> str:
                 absolute.add(rel.parts[1])
     if not files:
         raise ValueError("Sourcify returned no usable source file")
+    roots, maps = [], [f"/{top}/={ABSOLUTE}/{top}/" for top in absolute]
+    for d in details:
+        roots.append(safe_rel(((d.get("compilation") or {}).get("fullyQualifiedName") or "").rsplit(":", 1)[0]))
+        maps += [r for r in ((d.get("metadata") or {}).get("settings") or {}).get("remappings") or [] if isinstance(r, str)]
+    for p in _unused(files, roots, maps + _own_remappings(files, maps)):
+        del files[p]
     h = hashlib.sha256()
     for rel in sorted(files):
         dest = out / rel
@@ -129,5 +173,6 @@ def write_project(details: list[dict], out: Path) -> str:
     if len(versions) == 1 and (v := versions.pop()) and not re.match(r"0\.[0-7]\.", v):
         profile["solc"] = v
         profile["evm_version"] = settings.get("evmVersion") or "paris"
+    profile["remappings"] += _own_remappings(files, maps + profile["remappings"])
     (out / "foundry.toml").write_text(tomli_w.dumps({"profile": {"default": profile}}))
     return h.hexdigest()

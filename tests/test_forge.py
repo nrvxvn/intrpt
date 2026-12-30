@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from intrpt import sandbox
+from intrpt import forge, sandbox
 from intrpt.forge import LOCKED, harden_config, prepare_workdir, run_forge
 
 docker = pytest.mark.skipif(not shutil.which("docker") or subprocess.run(["docker", "info"], capture_output=True).returncode != 0, reason="Docker not running")
@@ -237,3 +237,9 @@ def test_strip_comments_keeps_code_and_strings():
     forge.check_generated("// no vm.etch in this file\nuint a;")
     with __import__("pytest").raises(forge.GeneratedCodeError):
         forge.check_generated('string u = "http://x"; vm.etch(a, b);')
+
+
+@pytest.mark.parametrize("solc, std", [("0.8.4", forge.FORGE_STD_OLD), ("0.8.13", forge.FORGE_STD), (None, forge.FORGE_STD)])
+def test_forge_std_matches_the_pinned_compiler(tmp_path, solc, std):
+    (tmp_path / "foundry.toml").write_text(f'[profile.default]\nsolc = "{solc}"\n' if solc else "[profile.default]\n")
+    assert forge._forge_std_for(tmp_path) == std

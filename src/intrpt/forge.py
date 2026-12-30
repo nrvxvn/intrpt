@@ -19,6 +19,7 @@ from intrpt import sandbox
 # Everything else stays unreadable and nothing is writable.
 LOCKED = {"ffi": False, "fs_permissions": [{"access": "read", "path": "./out"}]}
 FORGE_STD = "foundry-rs/forge-std@v1.17.0"
+FORGE_STD_OLD = "foundry-rs/forge-std@v1.9.7"  # pragma >=0.6.2: for a project pinned below what FORGE_STD accepts
 GEN_DIR = "intrpt"  # generated files live in <test dir>/intrpt/
 
 # Cheatcodes/patterns generated code must never use (escape, network, env, state forging).
@@ -69,7 +70,10 @@ def check_generated(source: str) -> None:
 
 
 def _load(toml_path: Path) -> dict:
-    return tomllib.loads(toml_path.read_text())
+    try:
+        return tomllib.loads(toml_path.read_text())
+    except tomllib.TOMLDecodeError as e:
+        raise ValueError(f"the project's {toml_path.name} is not valid TOML: {e}") from e
 
 
 def _dump(toml_path: Path, data: dict) -> None:
@@ -196,12 +200,26 @@ def run_forge(workdir: Path, *args: str, timeout: int = 1800) -> subprocess.Comp
     return _run(root, ["forge", *args, "--root", str(root)], bool(args) and args[0] in NETWORK, timeout)
 
 
+def _forge_std_for(workdir: Path) -> str:
+    """The forge-std release the project's pinned compiler can build (v1.17 needs 0.8.13)."""
+    profile = _load(workdir / "foundry.toml").get("profile", {}).get("default", {}) if (workdir / "foundry.toml").is_file() else {}
+    pinned = str(profile.get("solc") or profile.get("solc_version") or "")
+    old = re.fullmatch(r"\d+\.\d+\.\d+", pinned) and tuple(map(int, pinned.split("."))) < (0, 8, 13)
+    return FORGE_STD_OLD if old else FORGE_STD
+
+
 def ensure_forge_std(workdir: Path) -> None:
     """Fetch phase (network): install a pinned forge-std if the repo does not vendor one."""
     if not (workdir / "lib" / "forge-std" / "src" / "Test.sol").is_file():
-        r = run_forge(workdir, "install", FORGE_STD, "--no-git", "--shallow", timeout=600)
+        std = _forge_std_for(workdir)
+        partial = workdir / "lib" / "forge-std"  # e.g. verified sources holding a few of its files: the install needs it gone
+        if partial.is_symlink():
+            partial.unlink()
+        else:
+            shutil.rmtree(partial, ignore_errors=True)
+        r = run_forge(workdir, "install", std, "--no-git", "--shallow", timeout=600)
         if r.returncode != 0:
-            raise RuntimeError(f"forge install {FORGE_STD} failed: {(r.stderr or r.stdout)[-1000:]}")
+            raise RuntimeError(f"forge install {std} failed: {(r.stderr or r.stdout)[-1000:]}")
     # forge-std's own tests are never needed, but a project with `src = "."` compiles them: under via_ir they hit
     # Yul stack-too-deep, and they need a solc the project may not pin. Only the workdir copy is touched.
     shutil.rmtree(workdir / "lib" / "forge-std" / "test", ignore_errors=True)

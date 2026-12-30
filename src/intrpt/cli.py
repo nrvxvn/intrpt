@@ -95,9 +95,9 @@ def _fetch(reference: str, commit: str, note: Path | None) -> tuple[str, bool]:
         with ws.lock(slug):
             try:
                 return _fetch_locked(reference, commit, note)
-            finally:  # a failed download must not leave a folder holding only the lock
-                if [p.name for p in ws.tdir(slug).iterdir()] == [".lock"]:
-                    shutil.rmtree(ws.tdir(slug))
+            finally:  # a failed first fetch must leave nothing behind (a failed re-fetch keeps what was there)
+                if not (ws.tdir(slug) / "target.json").exists():
+                    shutil.rmtree(ws.tdir(slug), ignore_errors=True)
     except ws.TargetBusy as e:
         fail(str(e))
 

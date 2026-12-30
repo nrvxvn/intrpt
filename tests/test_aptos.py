@@ -250,5 +250,5 @@ def test_fetch_gives_a_clear_error_for_no_supported_project(tmp_path, monkeypatc
     monkeypatch.setattr(workspace, "HOME", tmp_path / "work")
     empty = tmp_path / "empty"
     empty.mkdir()
-    with pytest.raises(ValueError, match="no Solidity or Vyper source found"):
+    with pytest.raises(ValueError, match="no supported project found"):
         sources.fetch(str(empty), log=lambda *a: None)

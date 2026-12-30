@@ -52,7 +52,7 @@ def run(repo: Path, log=print) -> dict:
         log("build: forge build")
         error = build_resolving_deps(work, log)
         if error:
-            problems.append("forge build fails on the repo itself: " + error.strip().splitlines()[0][:200])
+            problems.append("forge build fails on the repo itself: " + " ".join([line.strip() for line in error.splitlines() if line.strip()][:3])[:300])  # line 1 alone is just a heading
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return {"ok": not problems, "problems": problems, "info": info}

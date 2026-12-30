@@ -116,7 +116,7 @@ def test_local_directory_leaves_secrets_and_the_original_alone(tmp_path, monkeyp
 
 def test_a_folder_without_contracts_is_refused(tmp_path):
     (tmp_path / "x").mkdir()
-    with pytest.raises(ValueError, match="no Solidity or Vyper"):
+    with pytest.raises(ValueError, match="no supported project"):
         sources.project_root(tmp_path / "x")
 
 
@@ -412,3 +412,76 @@ def test_host_mode_does_not_require_docker(monkeypatch):
     monkeypatch.setenv("INTRPT_NO_SANDBOX", "1")
     monkeypatch.setattr(sandbox, "require_docker", lambda: pytest.fail("host mode asked for docker"))
     REQUIRE()
+
+
+def test_a_failed_refetch_keeps_the_snapshot_and_a_failed_first_fetch_leaves_nothing(home, monkeypatch):
+    def fail_midway(url, dest, *a, **k):
+        (dest / ".git").mkdir(parents=True)  # what a real clone leaves when the ref does not exist
+        raise RuntimeError("git fetch: couldn't find remote ref nope")
+
+    monkeypatch.setattr(sources, "clone", fail_midway)
+    url = "https://github.com/org/name"
+    assert run(app, ["fetch", url]).exit_code == 1
+    assert not workspace.tdir("org-name").exists()
+
+    repo = workspace.tdir("org-name") / "repo"
+    repo.mkdir(parents=True)
+    (repo / "A.sol").write_text("contract A {}")
+    workspace.save_meta("org-name", {"slug": "org-name", "commit": "abc"})
+    assert run(app, ["fetch", url]).exit_code == 1
+    assert (repo / "A.sol").exists() and not repo.with_name("repo.new").exists()
+
+
+def test_github_urls_without_a_scheme_and_commit_urls_are_read():
+    sha = "a" * 40
+    assert sources.parse("github.com/org/name")["url"] == "https://github.com/org/name"
+    assert sources.parse(f"https://github.com/org/name/commit/{sha}")["ref"] == sha
+
+
+@pytest.mark.parametrize("ref, words", [("0x" + "ab" * 20, "which chain"), ("https://github.com/org/name/pull/1", "/commit/ URL")])
+def test_a_reference_that_cannot_be_read_says_what_to_give(ref, words):
+    with pytest.raises(ValueError, match=words):
+        sources.parse(ref)
+
+
+def test_a_branch_with_a_slash_is_told_apart_from_the_folder(monkeypatch):
+    monkeypatch.setattr(sources, "_git", lambda *a, **k: "s\trefs/heads/release\ns\trefs/heads/release/v5\ns\trefs/tags/v1^{}")
+    assert sources.split_ref("u", "release", "v5/contracts") == ("release/v5", "contracts")
+    assert sources.split_ref("u", "v1", "src") == ("v1", "src")
+    assert sources.split_ref("u", "nope", "src") == ("nope", "src")
+
+
+def test_a_missing_folder_or_a_short_sha_is_refused(home, monkeypatch):
+    monkeypatch.setattr(sources, "clone", lambda url, dest, *a, **k: dest.mkdir(parents=True) or "c" * 40)
+    monkeypatch.setattr(sources, "split_ref", lambda url, ref, path: (ref, path))
+    with pytest.raises(ValueError, match="has no 'nope'"):
+        sources.fetch("https://github.com/org/name/tree/main/nope")
+    with pytest.raises(ValueError, match="40-character"):
+        sources.fetch("https://github.com/org/name", commit="deadbeef")
+
+
+def test_only_what_the_deployed_contract_imports_is_kept(tmp_path):
+    d = _detail()
+    d["sources"] = {
+        "contracts/A.sol": {"content": 'import {B} from "./B.sol";\nimport "@x/L.sol";\ncontract A {}'},
+        "contracts/B.sol": {"content": "contract B {}"},
+        "lib/x/L.sol": {"content": "library L {}"},
+        "contracts/test/Mock.sol": {"content": 'import "@missing/M.sol";'},
+        "contracts/test/UsesMock.sol": {"content": 'import "./Mock.sol";'},
+        "contracts/Extra.sol": {"content": 'import "./B.sol";'},
+    }
+    d["compilation"]["fullyQualifiedName"] = "contracts/A.sol:A"
+    chain.write_project([d], tmp_path / "p")
+    kept = sorted(f.relative_to(tmp_path / "p").as_posix() for f in (tmp_path / "p").rglob("*.sol"))
+    assert kept == ["contracts/A.sol", "contracts/B.sol", "lib/x/L.sol"]
+    d["sources"]["contracts/B.sol"] = {"content": 'import "@missing/M.sol";'}  # an import we cannot follow: drop nothing
+    chain.write_project([d], tmp_path / "q")
+    assert len(list((tmp_path / "q").rglob("*.sol"))) == 6
+
+
+def test_uploaded_package_folders_get_a_remapping(tmp_path):
+    d = _detail()
+    d["sources"] = {"contracts/A.sol": {"content": 'import "@oz/T.sol";\nimport "@x/L.sol";\ncontract A {}'}, "@oz/T.sol": {"content": "contract T {}"}}
+    chain.write_project([d], tmp_path / "p")
+    remaps = tomllib.loads((tmp_path / "p" / "foundry.toml").read_text())["profile"]["default"]["remappings"]
+    assert remaps == ["@x/=lib/x/", "@oz/=@oz/"]

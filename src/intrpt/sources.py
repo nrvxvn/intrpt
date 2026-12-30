@@ -15,7 +15,7 @@ import tomli_w
 
 from intrpt import aptos, chain, files, forge, solana, sui, workspace
 
-_GITHUB = re.compile(r"(?:https://|git@)github\.com[/:]([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/(?:tree|blob)/([^/?#]+)(/[^?#]*)?)?/?(?:[?#].*)?$")
+_GITHUB = re.compile(r"(?:https?://|git@)?(?:www\.)?github\.com[/:]([\w.-]+)/([\w.-]+?)(?:\.git)?(?:/(?:tree|blob|commit)/([^/?#]+)(/[^?#]*)?)?/?(?:[?#].*)?$")
 CONTRACT_SUFFIXES = (".sol", ".vy", ".vyi")
 # Common packages a loose contract imports: intrpt fetches the missing files from these (deps.py allowlist) at build time.
 DEFAULT_REMAPPINGS = [
@@ -58,6 +58,10 @@ def parse(ref: str) -> dict:
         if old and old.get("ref") != str(path):  # another target with the same name
             slug = f"{slug}-{hashlib.sha256(str(path).encode()).hexdigest()[:6]}"
         return {"kind": "local", "slug": slug, "path": str(path)}
+    if re.fullmatch(r"0x[0-9a-fA-F]{40}", ref):
+        raise ValueError(f"which chain is {ref} on? Give <chain>:<address>, e.g. ethereum:{ref}")
+    if "github.com" in ref:
+        raise ValueError(f"cannot read {ref!r}: of a GitHub repository give its URL, or a /tree/, /blob/ or /commit/ URL")
     raise ValueError(f"cannot read {ref!r}: give a local directory or .sol/.vy file, a GitHub URL, <chain>:<address> or a block explorer URL")
 
 
@@ -131,6 +135,18 @@ def clone(url: str, dest: Path, commit: str | None = None, ref: str | None = Non
     return _git("rev-parse", "HEAD", cwd=dest)
 
 
+def split_ref(url: str, ref: str, path: str) -> tuple[str, str]:
+    """A URL does not say where a branch name ends and the folder starts (`tree/release/v5/contracts`): ask the remote
+    which of the possible names exists. Unchanged when none does (a commit sha, or a wrong name: the fetch reports it)."""
+    full = f"{ref}/{path}" if path else ref
+    try:
+        names = {line.split("refs/", 1)[1].split("/", 1)[1].removesuffix("^{}") for line in _git("ls-remote", "--heads", "--tags", url).splitlines()}
+    except (RuntimeError, IndexError, OSError):
+        return ref, path
+    best = max((n for n in names if full == n or full.startswith(n + "/")), key=len, default="")
+    return (best, full[len(best) + 1 :]) if best else (ref, path)
+
+
 def remote_head(url: str) -> str | None:
     try:
         return _git("ls-remote", url, "HEAD").split()[0]
@@ -201,7 +217,7 @@ def project_root(repo: Path, hint: str = "") -> tuple[Path, bool]:
     if found:
         return found[0], False
     if not any(p for s in CONTRACT_SUFFIXES for p in repo.rglob(f"*{s}") if "node_modules" not in p.parts):
-        raise ValueError("no Solidity or Vyper source found (other languages are not supported yet)")
+        raise ValueError("no supported project found (Solidity/Vyper, Solana/Anchor, Aptos Move or Sui Move)")
     root = base if (base / "package.json").is_file() else repo
     src = next((n for n in ("contracts", "src") if (root / n).is_dir()), ".")
     profile = {"src": src, "libs": ["lib", "node_modules"]}
@@ -224,10 +240,25 @@ def _tree_hash(repo: Path) -> str:
 
 
 def fetch(ref: str, commit: str = "", note: str = "", log=print) -> dict:
-    """Snapshot the code of `ref` into work/<slug>/repo and return the target metadata (not yet saved)."""
+    """Snapshot the code of `ref` into work/<slug>/repo and return the target metadata (not yet saved).
+
+    Downloaded aside and swapped in only when complete: a failed re-fetch (no network, mistyped branch) must not
+    destroy the snapshot the target already has."""
     info = parse(ref)
+    repo = workspace.tdir(info["slug"]) / "repo"
+    new = repo.with_name("repo.new")
+    shutil.rmtree(new, ignore_errors=True)  # left by a killed run
+    try:
+        meta = _snapshot(ref, info, new, commit, note, log)
+        shutil.rmtree(repo, ignore_errors=True)
+        new.rename(repo)
+        return meta
+    finally:
+        shutil.rmtree(new, ignore_errors=True)
+
+
+def _snapshot(ref: str, info: dict, dest: Path, commit: str, note: str, log) -> dict:
     slug, kind = info["slug"], info["kind"]
-    dest = workspace.tdir(slug) / "repo"
     meta = {"slug": slug, "ref": info.get("path") if kind == "local" else ref, "kind": kind, "repo_url": None, "fetched_at": workspace.now()}
     notes = [note] if note else []
     hint = ""
@@ -240,10 +271,16 @@ def fetch(ref: str, commit: str = "", note: str = "", log=print) -> dict:
             log(f"  {proxy['type'] or 'proxy'}: following {len(proxy['implementations'])} implementation(s)")
             notes.append(f"The contract is deployed behind a proxy ({proxy['type']}): state lives in the proxy and is set up through initializers, not constructors.")
     elif kind == "github":
-        log(f"Cloning {info['url']} ({'commit ' + commit if commit else info['ref'] or 'HEAD'}) ...")
-        meta["commit"] = clone(info["url"], dest, commit or None, info["ref"])
+        if commit and not re.fullmatch(r"[0-9a-fA-F]{40}", commit):
+            raise ValueError(f"--commit needs the full 40-character commit sha, not {commit!r}")
+        branch, hint = info["ref"], info["path"]
+        if branch and hint:
+            branch, hint = split_ref(info["url"], branch, hint)
+        log(f"Cloning {info['url']} ({'commit ' + commit if commit else branch or 'HEAD'}) ...")
+        meta["commit"] = clone(info["url"], dest, commit or None, branch)
         meta["repo_url"] = info["url"]
-        hint = info["path"]
+        if hint and not (dest / hint).exists():  # would silently audit the whole repository instead
+            raise ValueError(f"the repository has no {hint!r} at {commit or branch or 'HEAD'}")
         if hint.endswith(CONTRACT_SUFFIXES):
             notes.append(f"Focus the audit on {hint}.")
     else:
