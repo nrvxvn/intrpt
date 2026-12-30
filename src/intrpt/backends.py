@@ -20,6 +20,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from intrpt import ui
+
 API = ("anthropic", "openai", "gemini")
 CLI = ("codex", "agy")
 KEY_ENV = {"anthropic": ("ANTHROPIC_API_KEY",), "openai": ("OPENAI_API_KEY",), "gemini": ("GEMINI_API_KEY", "GOOGLE_API_KEY")}
@@ -86,6 +88,7 @@ def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
             if e.code == 429 and re.search(r"quota|billing|credit|exhaust", text, re.I):
                 raise Failure(f"quota exhausted: {_reason(text)}", "quota") from e
             if e.code in (429, 500, 502, 503, 529) and attempt < 2:
+                ui.log(f"llm: provider busy (HTTP {e.code}), retry {attempt + 1}/2 ...")
                 time.sleep(4 * (attempt + 1))
                 continue
             raise Failure(f"HTTP {e.code} from {url.split('/')[2]}: {_reason(text)}") from e
@@ -119,11 +122,11 @@ def anthropic_(prompt: str, schema: dict, model: str | None, timeout: int, effor
     try:
         r = client.beta.messages.create(model=m, max_tokens=16000, messages=[{"role": "user", "content": instructed(prompt, schema)}], **kw)
     except anthropic.RateLimitError as e:
-        raise Failure(f"rate limit or quota: {e.message}", "quota") from e
+        raise Failure(f"rate limit or quota: {_reason(e.response.text)}", "quota") from e
     except anthropic.AuthenticationError as e:
         raise Failure("invalid Anthropic API key (ANTHROPIC_API_KEY)") from e
     except anthropic.APIStatusError as e:
-        raise Failure(f"Anthropic API {e.status_code}: {e.message}") from e
+        raise Failure(f"Anthropic API {e.status_code}: {_reason(e.response.text)}") from e
     except anthropic.APIConnectionError as e:
         raise Failure(f"network error calling Anthropic: {e}") from e
     if r.stop_reason == "refusal":  # safety classifier declined (exploit-writing prompts can trigger it); no fallback is configured

@@ -37,3 +37,16 @@ def test_gemini_safety_block_is_one_line(monkeypatch):
     monkeypatch.setattr(backends, "_post", lambda *a: {"candidates": [{"content": {}, "finishReason": "SAFETY"}]})
     with pytest.raises(backends.Failure, match=r"safety filter blocked the request \(SAFETY\)"):
         backends.gemini_("p", {"type": "object"}, "m", 1, None)
+
+
+def test_busy_provider_says_it_is_retrying(monkeypatch):
+    def busy(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 503, "busy", {}, io.BytesIO(b'{"error": {"message": "high demand"}}'))
+
+    seen = []
+    monkeypatch.setattr(urllib.request, "urlopen", busy)
+    monkeypatch.setattr(backends.time, "sleep", lambda s: None)
+    monkeypatch.setattr(backends.ui, "log", seen.append)
+    with pytest.raises(backends.Failure, match=r"^HTTP 503 from api\.openai\.com: high demand$"):
+        backends._post("https://api.openai.com/v1/x", {}, {}, 1)
+    assert len(seen) == 2 and "retry 2/2" in seen[1]
