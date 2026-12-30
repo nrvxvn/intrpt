@@ -148,7 +148,7 @@ def log(msg: object) -> None:
     result = _RESULT_RE.search(stripped)
     if result:
         status = result.group(1)
-        row = (f"  {_progress['n']:02}/{_progress['total']:02}  ", "dim"), f"{_progress['id']:<32} "
+        row = (f"  {_progress['n']:02}/{_progress['total']:02}  ", "dim"), f"{_progress['id']:<44} "
         out.print(Text.assemble(*row, (status.replace("_", " "), STATUS_STYLE.get(status, ""))), soft_wrap=True)
     elif not (live and (turn or _progress["total"] or stripped.startswith(("plan ", "checklist ")))):
         if hyp:
