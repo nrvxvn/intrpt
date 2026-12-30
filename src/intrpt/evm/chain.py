@@ -68,9 +68,15 @@ def contract(chain_id: int, address: str, get=http_json) -> dict:
     try:
         d = get(f"{API}/contract/{chain_id}/{address}?fields={FIELDS}")
     except urllib.error.HTTPError as e:
-        if e.code != 404:
-            raise
-        d = {}
+        if e.code == 404:
+            d = {}
+        else:
+            # Sourcify's own message (e.g. a bad checksum) is clearer than the bare HTTP status.
+            try:
+                reason = json.loads(e.read()).get("message") or str(e)
+            except (ValueError, OSError):
+                reason = str(e)
+            raise ValueError(f"Sourcify rejected {address} on chain {chain_id}: {reason}") from e
     if not d.get("sources"):
         raise ValueError(f"{address} on chain {chain_id} is not verified on Sourcify (verify it there, or fetch its GitHub repo instead)")
     return d

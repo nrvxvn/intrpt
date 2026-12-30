@@ -89,6 +89,20 @@ def test_unverified_contract_is_an_error():
         chain.contract(1, ADDR, get=lambda url: {"match": None})
 
 
+def test_sourcify_bad_request_shows_its_own_message_not_the_bare_http_status():
+    import io
+    import urllib.error
+
+    body = io.BytesIO(json.dumps({"message": "Invalid address: not-an-address"}).encode())
+    err = urllib.error.HTTPError("u", 400, "Bad Request", {}, body)
+
+    def boom(url):
+        raise err
+
+    with pytest.raises(ValueError, match="Invalid address: not-an-address"):
+        chain.contract(1, ADDR, get=boom)
+
+
 def test_loose_file_becomes_a_project_with_its_imports(tmp_path, monkeypatch):
     src = tmp_path / "proj"
     (src / "a").mkdir(parents=True)
