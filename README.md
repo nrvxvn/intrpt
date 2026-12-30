@@ -199,9 +199,9 @@ The analysed code is **untrusted**. It is compiled and executed only inside thro
 ## Project layout
 
 ```
-src/intrpt/        the CLI and all ecosystem logic
+src/intrpt/        the CLI and all ecosystem logic (knowledge/ inside it: the hand-curated checklist of vulnerability
+                   classes, rendered into the EVM prompt)
 tests/             pytest suite + the fixtures (planted-bug/fixed pairs) used as negative controls
-knowledge/         the hand-curated checklist of vulnerability classes, rendered into the EVM prompt
 work/              gitignored; everything fetch/audit/poc write, one folder per target
 docs/              USAGE.md, the full command reference
 ```

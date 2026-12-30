@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-KB_DIR = Path(__file__).resolve().parents[3] / "knowledge"
+KB_DIR = Path(__file__).resolve().parents[1] / "knowledge"
 
 
 class ProtocolType(StrEnum):

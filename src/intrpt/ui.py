@@ -53,7 +53,7 @@ def block(text: object) -> str:
     return "\n".join("".join(c for c in line if c.isprintable() or c == "\t") for line in str(text).splitlines())
 
 
-_WIDTH = 20  # one label column for every row, so all values start at the same place
+_WIDTH = 23  # one label column for every row, so all values start at the same place (longest label: "fork or bytecode files")
 
 
 def _row(label: str, value: object, style: str = "", value_style: str = "") -> Text:
