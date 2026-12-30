@@ -4,10 +4,11 @@ import tomllib
 import pytest
 from typer.testing import CliRunner
 
-from intrpt import chain, sources, workspace
+from intrpt import chain, cli, sources, workspace
 from intrpt.cli import app
 
 run = CliRunner().invoke
+REQUIRE = cli._require  # the real one: conftest.py replaces it in every test
 ADDR = "0x" + "ab" * 20
 
 
@@ -142,7 +143,7 @@ def test_status_follows_the_steps_and_sums_the_spend(home):
     workspace.add_spend("a", "audit", 1.5)
     workspace.add_spend("a", "audit", 0.25)
     r = run(app, ["status"])
-    assert workspace.spent("a") == {"audit": 1.75} and "$1.75" in r.output
+    assert workspace.spent("a") == {"audit": 1.75} and "$" not in r.output  # recorded, not shown
 
 
 def test_slug_is_a_safe_folder_name():
@@ -383,3 +384,31 @@ def test_strip_escaping_symlinks_does_not_crash_on_a_symlink_loop(tmp_path):
     sources.strip_escaping_symlinks(repo)  # must not raise
 
     assert (repo / "legit.move").read_text() == "module a::b {}"
+
+
+def test_a_missing_tool_stops_the_command_before_it_does_anything(home, monkeypatch):
+    from intrpt import sandbox
+
+    def no_docker():
+        raise sandbox.SandboxError("docker not found")
+
+    monkeypatch.setattr(cli, "_require", REQUIRE)
+    monkeypatch.setattr(sandbox, "require_docker", no_docker)
+    monkeypatch.setattr(sources, "fetch", lambda *a, **k: pytest.fail("fetched without docker"))
+    r = run(app, ["fetch", str(home.parent)])
+    assert r.exit_code == 1 and "docker not found" in r.output and not home.exists()
+
+
+@pytest.mark.parametrize("flag", ["--attempts", "--turns"])
+def test_both_spellings_of_the_attempts_option_are_accepted(flag, home, monkeypatch):
+    seen = []
+    monkeypatch.setattr(cli, "_audit", lambda slug, model, hypotheses, replan, turns: seen.append(turns) or 0)
+    assert run(app, ["audit", "x", flag, "3"]).exit_code == 0 and seen == [3]
+
+
+def test_host_mode_does_not_require_docker(monkeypatch):
+    from intrpt import sandbox
+
+    monkeypatch.setenv("INTRPT_NO_SANDBOX", "1")
+    monkeypatch.setattr(sandbox, "require_docker", lambda: pytest.fail("host mode asked for docker"))
+    REQUIRE()

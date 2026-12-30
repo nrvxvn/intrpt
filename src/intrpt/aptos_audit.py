@@ -21,8 +21,8 @@ from intrpt.harness import TRIAGE_SCHEMA, apply_impact_rule
 from intrpt.llm import BudgetExceeded, LLMError, ask, sessions
 from intrpt.models import Hypothesis, Triage
 
-AUDIT_TURNS = audit.AUDIT_TURNS  # INTRPT_AUDIT_TURNS, same env var as EVM
-MAX_HYPOTHESES = audit.MAX_HYPOTHESES  # INTRPT_MAX_IDEAS, same env var as EVM
+AUDIT_TURNS = audit.AUDIT_TURNS  # INTRPT_ATTACK_ATTEMPTS, same env var as EVM
+MAX_HYPOTHESES = audit.MAX_HYPOTHESES  # INTRPT_MAX_HYPOTHESES, same env var as EVM
 READ_BUDGET = 200_000
 READ_SUFFIXES = {".move", ".toml", ".md"}
 
@@ -449,11 +449,15 @@ def plan(workdir: Path, package: Path, model: str, k: int, log, notes: str = "",
                 if hid not in seen:
                     seen.add(hid)
                     plan_.append(Hypothesis(id=hid, description=h["title"], hypothesis=h["idea"]))
-            return plan_[:k]
+            if plan_:
+                return plan_[:k]
+            # the schema cannot require `hypotheses` (a `read` turn has none), so an empty plan must be asked for again
+            last = "\nYour `plan` held no hypotheses. Submit `plan` again with them in the `hypotheses` array, not only in the text.\n"
+            continue
         text, budget, refused = read_files(workdir, out.get("paths") or [], budget)
         files_ = (files_ if files_ != "(none yet)" else "") + ("\n\n" + text if text else "")
         last = f"\nYour last `read` was refused for: {', '.join(refused)}.\n" if refused else ""
-    return []
+    raise ValueError("the model returned no attack hypotheses (nothing was tested): run the audit again")
 
 
 def _init_hint(package: Path, workdir: Path) -> str:
@@ -585,7 +589,7 @@ def run(repo: Path, run_dir: Path, model: str, k: int | None = None, log=print, 
         else:
             untested_file.unlink(missing_ok=True)  # a rerun on an edited/fixed target must not leave a stale list
         with sessions():
-            if (run_dir / "hypotheses.json").exists() and not replan:
+            if (run_dir / "hypotheses.json").exists() and not replan and load_hypotheses(run_dir):  # an empty saved plan is planned again
                 todo = load_hypotheses(run_dir)[: k or MAX_HYPOTHESES]
                 log(f"audit: {len(todo)} hypotheses from {run_dir / 'hypotheses.json'}")
             else:
@@ -605,10 +609,12 @@ def run(repo: Path, run_dir: Path, model: str, k: int | None = None, log=print, 
                 except BudgetExceeded as e:
                     results.append({"id": inv.id, "status": "stopped", "note": str(e)})
                     log(f"audit: {e}")
+                    log("audit: result stopped")
                     break
                 except (LLMError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
                     res = {"status": "error", "note": f"{type(e).__name__}: {str(e)[:300]}"}
                 results.append({"id": inv.id, "hypothesis": inv.hypothesis, **res})
+                log(f"audit: result {res['status']}")
     finally:
         shutil.rmtree(work, ignore_errors=True)
         shutil.rmtree(run_dir / ".work2", ignore_errors=True)

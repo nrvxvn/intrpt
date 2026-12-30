@@ -20,8 +20,9 @@ from intrpt.harness import POC_CHEATCODES, TRIAGE_SCHEMA, apply_impact_rule, bui
 from intrpt.llm import BudgetExceeded, LLMError, ask, sessions, shared
 from intrpt.models import Hypothesis, Triage
 
-AUDIT_TURNS = int(os.environ.get("INTRPT_AUDIT_TURNS") or 8)  # model answers per hypothesis
-MAX_HYPOTHESES = int(os.environ.get("INTRPT_MAX_IDEAS") or 12)
+# The second name of each variable is the one used up to 1.0.0, still honoured.
+AUDIT_TURNS = int(os.environ.get("INTRPT_ATTACK_ATTEMPTS") or os.environ.get("INTRPT_AUDIT_TURNS") or 8)  # model answers per hypothesis
+MAX_HYPOTHESES = int(os.environ.get("INTRPT_MAX_HYPOTHESES") or os.environ.get("INTRPT_MAX_IDEAS") or 12)
 READ_CAP = 50_000  # chars of one file shown to the model (a longer one is cut, and the cut is announced)
 READ_BUDGET = 200_000  # chars of files shown per hypothesis (too low and hypotheses run out before they can test)
 READ_SUFFIXES = {".sol", ".vy", ".vyi", ".md", ".toml", ".txt"}
@@ -243,11 +244,15 @@ def plan(workdir: Path, repo: Path, model: str, k: int, log, notes: str = "", av
                 if hid not in seen:
                     seen.add(hid)
                     plan_.append(Hypothesis(id=hid, description=h["title"], hypothesis=h["idea"], kb_classes=[c for c in h.get("classes") or [] if c in known]))
-            return plan_[:k]
+            if plan_:
+                return plan_[:k]
+            # the schema cannot require `hypotheses` (a `read` turn has none), so an empty plan must be asked for again
+            last = "\nYour `plan` held no hypotheses. Submit `plan` again with them in the `hypotheses` array, not only in the text.\n"
+            continue
         text, budget, refused = read_files(workdir, out.get("paths") or [], budget)
         files = (files if files != "(none yet)" else "") + ("\n\n" + text if text else "")
         last = f"\nYour last `read` was refused for: {', '.join(refused)}.\n" if refused else ""
-    return []
+    raise ValueError("the model returned no attack hypotheses (nothing was tested): run the audit again")
 
 
 _FN = re.compile(r"^\s*function\s+(\w+)\s*\(([^)]*)\)([^{;]*)", re.M)
@@ -446,7 +451,7 @@ def run(repo: Path, run_dir: Path, model: str, k: int | None = None, log=print, 
     results = []
     try:
         with sessions():
-            if (run_dir / "hypotheses.json").exists() and not replan:
+            if (run_dir / "hypotheses.json").exists() and not replan and load_hypotheses(run_dir):  # an empty saved plan is planned again
                 todo = load_hypotheses(run_dir)[: k or MAX_HYPOTHESES]
                 log(f"audit: {len(todo)} hypotheses from {run_dir / 'hypotheses.json'}")
             else:
@@ -466,10 +471,12 @@ def run(repo: Path, run_dir: Path, model: str, k: int | None = None, log=print, 
                 except BudgetExceeded as e:
                     results.append({"id": inv.id, "status": "stopped", "note": str(e)})
                     log(f"audit: {e}")
+                    log("audit: result stopped")
                     break
                 except (LLMError, OSError, RuntimeError, ValueError) as e:  # one broken hypothesis must not stop the others
                     res = {"status": "error", "note": f"{type(e).__name__}: {str(e)[:300]}"}
                 results.append({"id": inv.id, "hypothesis": inv.hypothesis, **res})
+                log(f"audit: result {res['status']}")
     finally:
         shutil.rmtree(work, ignore_errors=True)
         shutil.rmtree(run_dir / ".work2", ignore_errors=True)

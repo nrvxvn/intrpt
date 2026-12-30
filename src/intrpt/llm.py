@@ -56,11 +56,6 @@ def reset() -> None:
     calls, spent, unmetered = 0, 0.0, 0
 
 
-def spend_text() -> str:
-    """What to print as "spent": USD when the backend reports a cost, else the number of calls."""
-    return f"${spent:.2f}" if spent or not unmetered else f"{calls} calls (cost not measured: backend {backend()})"
-
-
 def parse_result(stdout: str) -> dict:
     """Extract `structured_output` from `claude -p --output-format json` output."""
     try:

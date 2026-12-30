@@ -181,3 +181,15 @@ def test_forge_std_wrappers_and_vm_aliases_are_refused_in_every_part(code):
 def test_prompt_without_a_fixed_condition_is_unchanged():
     out = audit.PROMPT.format(gen="g", id="i", description="d", hypothesis="h", classes="c", index="ix", files="f", last="", given="")
     assert "Classes: c\n\nFile index" in out
+
+
+def test_an_empty_plan_is_asked_for_again_and_never_accepted(tmp_path, monkeypatch):
+    empty = {"action": "plan", "note": "", "checklist_coverage": "x"}
+    full = {**empty, "hypotheses": [{"id": "h1", "title": "t", "idea": "i"}]}
+    (tmp_path / "foundry.toml").write_text("")
+    answers = iter([empty, full])
+    monkeypatch.setattr(audit, "ask", lambda *a, **k: next(answers))
+    assert [h.id for h in audit.plan(tmp_path, tmp_path, "m", 3, lambda m: None)] == ["h1"]
+    monkeypatch.setattr(audit, "ask", lambda *a, **k: empty)
+    with pytest.raises(ValueError, match="no attack hypotheses"):
+        audit.plan(tmp_path, tmp_path, "m", 3, lambda m: None)

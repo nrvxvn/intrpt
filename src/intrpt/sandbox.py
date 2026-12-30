@@ -58,15 +58,19 @@ def image_tag(dockerfile: Path = DOCKERFILE) -> str:
 _ready_tags: set[str] = set()
 
 
+def require_docker() -> None:
+    if not shutil.which("docker"):
+        raise SandboxError("docker not found: install Docker (or OrbStack/Colima), it is required to run untrusted code")
+    if subprocess.run(["docker", "info"], capture_output=True, timeout=60).returncode != 0:
+        raise SandboxError("the Docker daemon is not running: start it and retry")
+
+
 def ensure_image(dockerfile: Path = DOCKERFILE, log=print) -> str:
     """Build the image on first use (and again whenever its Dockerfile changes)."""
     tag = image_tag(dockerfile)
     if tag in _ready_tags:
         return tag
-    if not shutil.which("docker"):
-        raise SandboxError("docker not found: install Docker (or OrbStack/Colima), it is required to run untrusted code")
-    if subprocess.run(["docker", "info"], capture_output=True, timeout=60).returncode != 0:
-        raise SandboxError("the Docker daemon is not running: start it and retry")
+    require_docker()
     if subprocess.run(["docker", "image", "inspect", tag], capture_output=True, timeout=60).returncode != 0:
         log(f"sandbox: building image {tag} (first run only, a few minutes) ...")
         r = subprocess.run(["docker", "build", *_platform(), "-t", tag, "-"], input=dockerfile.read_bytes(), capture_output=True, timeout=1800)

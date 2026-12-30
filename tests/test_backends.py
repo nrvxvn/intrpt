@@ -43,7 +43,7 @@ def test_openai_request_shape_key_and_cost_unmetered(monkeypatch):
     assert llm.ask("hello", S, model="my-model") == {"a": 7}
     assert seen["url"].endswith("/chat/completions") and seen["headers"]["authorization"] == "Bearer sk-test"
     assert seen["body"]["model"] == "my-model" and "JSON Schema" in seen["body"]["messages"][0]["content"]
-    assert llm.spent == 0 and llm.unmetered == 1 and "1 calls" in llm.spend_text()
+    assert llm.spent == 0 and llm.unmetered == 1
     assert json.loads(llm.USAGE_LOG.read_text())["backend"] == "openai"
 
 

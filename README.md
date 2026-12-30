@@ -4,7 +4,7 @@ A CLI security scanner for smart contracts, across four ecosystems: **EVM** (Sol
 
 Point it at a contract (local code, a GitHub URL, a deployed address) and a model proposes attacks, intrpt writes and runs each one as a real, sandboxed test, and you get **candidate** vulnerabilities with a proof of concept to review. Never a bare LLM opinion: always a test that actually ran, in an isolated container, and either broke an invariant or didn't.
 
-https://github.com/user-attachments/assets/46916293-a69d-4436-b8e6-f60eeb3235c4
+https://github.com/user-attachments/assets/07e46e25-9a02-447b-b5ea-4945bd3cc99d
 
 ```
 intrpt fetch <reference>  →  intrpt audit <name>  →  intrpt poc <name>
@@ -27,7 +27,7 @@ intrpt scan <reference>      runs all three
 
 ## Why a test, not just an opinion
 
-Asking a model "is this contract vulnerable?" gets you guesses with no way to tell a real bug from a hallucinated one. intrpt instead makes the model commit to a falsifiable claim ("this specific sequence of calls breaks this specific invariant") and then **runs it**: a passing test is proof, a failing one is a discarded hypothesis, not a finding to argue about.
+Asking a model "is this contract vulnerable?" gets you guesses with no way to tell a real bug from a hallucinated one. intrpt instead makes the model commit to a falsifiable claim ("this specific sequence of calls breaks this specific invariant") and then **runs it**: a passing test is evidence that the sequence does what was claimed (a candidate, still to be judged), a failing one is a discarded hypothesis, not a finding to argue about.
 
 Every ecosystem gets its own sandboxed harness (Foundry for EVM, a privilege-separated Rust/LiteSVM harness for Solana/Anchor, a Move harness for Aptos and Sui), so "the attack worked" always means a real compiler and a real runtime agreed, not that the model said so.
 
@@ -60,6 +60,8 @@ flowchart LR
 A **candidate** is not certainty, and **verified** isn't either: it means two independent attempts and a judge model agreed, nothing more. Read the code yourself before acting on a result. Full step-by-step diagram: [`docs/FLOW.md`](docs/FLOW.md).
 
 ## Quick start
+
+You need [`uv`](https://docs.astral.sh/uv/) (it brings Python 3.12), `git`, Docker (or OrbStack/Colima) **running**, and the `claude` CLI logged in (or an API backend, see `--llm`).
 
 ```sh
 git clone <this repository> && cd intrpt
@@ -106,15 +108,15 @@ uv run intrpt audit <name>
 uv run intrpt audit <name> --hypotheses 6   # fewer hypotheses, cheaper
 uv run intrpt audit <name> --replan         # discard the saved plan, make a new one steered away from it
 uv run intrpt audit <name> --model opus
-uv run intrpt audit <name> --turns 12       # let each hypothesis try longer before giving up
+uv run intrpt audit <name> --attempts 12       # let each hypothesis try longer before giving up
 ```
 
 | Flag | Meaning |
 |---|---|
-| `--hypotheses <n>` | How many attack hypotheses to try (`0` = 12). |
+| `--hypotheses <n>` | How many attack hypotheses to try (`0` = `INTRPT_MAX_HYPOTHESES`, default 12). |
 | `--replan` | Plan again instead of reusing `audit/hypotheses.json`; the new plan is told which root causes were already tried. |
 | `--model <name>` | Claude alias (`sonnet`/`opus`/`haiku`) or a provider model id. Required with `openai`/`gemini`. |
-| `--turns <n>` | Model turns per hypothesis before giving up (`0` = `INTRPT_AUDIT_TURNS`, default 8). Each turn is one read-the-code or write/fix-the-test step. |
+| `--attempts <n>` | Attack attempts per hypothesis before giving up (`0` = `INTRPT_ATTACK_ATTEMPTS`, default 8). Each attempt is one read-the-code or write/fix-the-test step. |
 
 Edit `hypotheses.json` by hand and rerun to reuse your edits. Per-hypothesis results: `candidate`, `dismissed` (passed but judged not a bug), `no_hit`, `unconfirmed`, `error`, `stopped`.
 
@@ -129,14 +131,14 @@ uv run intrpt poc <name> --validate      # + independent validation, ~$0.3–1 p
 | Flag | Meaning |
 |---|---|
 | `--id <id>` | Only this candidate (default: all). |
-| `--validate` | Independent check: a second model writes its own test around the same condition, then a judge model confirms the harm. |
+| `--validate` | Independent check: a separate model session (same `--model`, default `sonnet`) writes its own test around the same condition, then a judge model confirms the harm. |
 
 Free checks: rerun on a clean copy; rerun on upstream HEAD and list later commits touching the files involved (GitHub targets); warnings for privileged-role pranks and huge time jumps; value flows (who gains/loses native coin and ERC20, raw units, informational only, EVM only).
 
 ### `scan <reference>`: the whole pipeline
 
 ```sh
-uv run intrpt scan <reference> --commit <sha> --note <file> --model opus --hypotheses 8 --turns 10 --validate
+uv run intrpt scan <reference> --commit <sha> --note <file> --model opus --hypotheses 8 --attempts 10 --validate
 ```
 
 `fetch`, then `audit`, then `poc`. Stops before spending any quota if the code doesn't compile. Accepts every flag above.
@@ -145,10 +147,10 @@ uv run intrpt scan <reference> --commit <sha> --note <file> --model opus --hypot
 
 | Command | What it does |
 |---|---|
-| `status` | One line per target in `work/`: state, spend, next command. |
+| `status` | One line per target in `work/`: state, next command. |
 | `usage --hours <n>` | LLM calls, tokens and cost over the window (default 24h). |
 | `rm <name>` | Delete a target: everything under `work/<name>`, plus any of its containers still around after a crash. |
-| `rm --all` | Delete every target in `work/`. |
+| `rm --all` | Delete every target in `work/` and remove every intrpt container (targets with a run in progress are skipped). |
 | `purge` | Remove every intrpt sandbox Docker image and the compiler-download volume: the shared environment, not any target's data. Rebuilt/redownloaded on next use. |
 
 Both `rm` and `purge` take `--yes` to skip the confirmation prompt.
@@ -174,6 +176,8 @@ Both `rm` and `purge` take `--yes` to skip the confirmation prompt.
 | `gemini` | `generateContent` | `GEMINI_API_KEY` / `GOOGLE_API_KEY` | completion only | calls |
 | `codex` | `codex exec` | Codex login | **agent with tools**, read-only sandbox, empty folder | calls |
 | `agy` | `agy -p` | Antigravity login | **agent with tools**, `--sandbox --mode plan`, empty folder | calls |
+
+**Cost cap:** `USD` means intrpt knows what a call costs and stops at `INTRPT_MAX_USD`: `claude` reports it, and for `anthropic` it is computed from a price table that covers only `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-haiku-5-5`. `calls` means no cost is known and the run stops at `INTRPT_MAX_CALLS` (default 300); the same applies to `anthropic` with any other model id.
 
 `openai` and `gemini` require `--model <id>`. Keys are read from the environment only, never saved or logged. The repository text is untrusted (prompt injection): `codex` and `agy` can read your disk, so use them only on code you accept to expose. Detection quality was measured only with Claude.
 
@@ -216,19 +220,19 @@ work/<name>/
 | `INTRPT_MAX_USD` | `10` | Spend cap per audit or poc (`claude`, `anthropic`). |
 | `INTRPT_MAX_CALLS` | `300` | Call cap where cost is unknown. |
 | `INTRPT_EFFORT` | backend default | `low` to `max`. |
-| `INTRPT_MAX_IDEAS` | `12` | Hypotheses per audit when `--hypotheses` is 0. |
-| `INTRPT_AUDIT_TURNS` | `8` | Model answers per hypothesis. |
+| `INTRPT_MAX_HYPOTHESES` | `12` | Hypotheses per audit when `--hypotheses` is 0. |
+| `INTRPT_ATTACK_ATTEMPTS` | `8` | Model answers per hypothesis. |
 | `INTRPT_HOME` | `work/` | Data folder. Must be a folder Docker can mount. |
 | `INTRPT_USAGE_LOG` | `~/.cache/intrpt/llm-usage.jsonl` | Usage log. |
-| `INTRPT_NO_SESSIONS=1` | off | One `claude` call at a time, no conversations. |
-| `INTRPT_NO_SANDBOX=1` | off | Run on the host, unprotected: only for code you wrote. |
+| `INTRPT_NO_SESSIONS` | unset (conversations on) | Set to `1` for one `claude` call at a time, no conversations. |
+| `INTRPT_NO_SANDBOX` | unset (sandbox on) | Set to `1` to run on the host, unprotected: only for code you wrote. |
 | `INTRPT_DEBUG_DIR` | | Save raw `claude` output. |
 
 ## Limits
 
 - **Verified is not certain.** Read the code: the behaviour may be intended or already known.
 - No mainnet fork: the tests deploy the contracts from scratch, so bugs that depend on live state or external liquidity are hard to find.
-- **Cost:** with Claude about $3–5 of quota per average repository, capped by `INTRPT_MAX_USD` (default 10).
+- **Cost:** with Claude about $3–5 of quota per average repository, capped by `INTRPT_MAX_USD` (default 10) for each `audit` and each `poc` run separately: `scan --validate` can spend up to twice that.
 - Detection quality was measured only with Claude.
 
 ## Troubleshooting

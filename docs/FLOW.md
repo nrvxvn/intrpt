@@ -12,7 +12,7 @@ flowchart TD
     subgraph C0["audit — the model plans and attacks"]
         direction TB
         C1["model reads README, docs,<br/>contracts + checklist of<br/>known vulnerability classes"] --> C2["writes attack hypotheses<br/>→ audit/hypotheses.json"]
-        C2 --> C3["for each hypothesis, up to<br/>--turns answers (read / test / done)"]
+        C2 --> C3["for each hypothesis, up to<br/>--attempts answers (read / test / done)"]
         C3 --> C4{"intrpt runs the<br/>test in the sandbox"}
         C4 -->|passes| C5["rerun on a second<br/>clean copy"]
         C4 -->|fails / runs out of turns| C6(["no_hit / error / unconfirmed"])
@@ -52,6 +52,6 @@ flowchart TD
 
 ## Reading the loop back in
 
-`--replan` is the knob for going deeper once the straightforward hypotheses are exhausted: it throws away the current `hypotheses.json` (kept as `hypotheses.previous.json`, never silently lost), and tells the model, by id and description, which root causes it already tried — so the next plan explores new attack paths instead of proposing the same ones again. Editing `hypotheses.json` by hand and rerunning without `--replan` is the other direction: same plan, another attempt (useful after a transient/compile error, a model switch, or a `--turns` increase), no new LLM planning cost.
+`--replan` is the knob for going deeper once the straightforward hypotheses are exhausted: it throws away the current `hypotheses.json` (kept as `hypotheses.previous.json`, never silently lost), and tells the model, by id and description, which root causes it already tried — so the next plan explores new attack paths instead of proposing the same ones again. Editing `hypotheses.json` by hand and rerunning without `--replan` is the other direction: same plan, another attempt (useful after a transient/compile error, a model switch, or a `--attempts` increase), no new LLM planning cost.
 
 A **candidate** is not certainty, and **verified** isn't either — it means two independent attempts and a judge model agreed, nothing more. Read the code yourself before acting on a result.
